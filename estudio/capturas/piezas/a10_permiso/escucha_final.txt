@@ -1,0 +1,1 @@
+a10_permiso {"cortes":[],"tapa_la_voz":[],"limpio":true}

@@ -1,0 +1,18 @@
+Esto es un agente de inteligencia artificial. Su ciclo completo: doce renglones.
+Para entenderlo, mira primero lo que un modelo no puede hacer.
+Le pregunto si va a llover el jueves en la cancha.
+No puede saberlo. Él mismo lo dice: no tiene acceso al pronóstico.
+Un modelo solo lee texto, y escribe texto.
+Ahora le doy una herramienta: una función que consulta el clima de verdad.
+Y aquí está lo que casi nadie explica. El modelo no ejecuta nada. Solo escribe qué quiere: clima, jueves, a las veinte.
+Tu programa la ejecuta, y le devuelve el resultado.
+El modelo lo lee, y decide: ¿ya puedo contestar, o me falta algo?
+Si le falta, pide otra cosa. Otra vuelta.
+Cuando ya no pide nada, contesta.
+Así se ve corriendo. Pide el clima. Recibe quince grados y cero por ciento de lluvia. Y ahora sí contesta: no va a llover.
+Regresa al código. Es un while. Llama al modelo. Si pidió algo, lo ejecuta y le regresa el resultado. Si no pidió nada, termina.
+Eso es un agente: un modelo, herramientas, y un ciclo.
+Anthropic lo dice casi igual: modelos usando herramientas, en un ciclo.
+No es una inteligencia distinta. Es el mismo modelo, con manos, y con permiso de dar otra vuelta.
+En este curso vamos a construir uno completo, pieza por pieza.
+Y todo empieza aquí.

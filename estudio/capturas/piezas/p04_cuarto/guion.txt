@@ -1,0 +1,15 @@
+Pon a tres agentes a programar en la misma carpeta, y se van a pisar.
+Uno cambia un archivo que el otro estaba probando.
+Esta fábrica lo resuelve con una herramienta vieja de Git: el worktree.
+Un worktree es otra copia de trabajo del mismo proyecto. Otra carpeta, con su propia rama. El mismo historial, pero archivos separados.
+Aquí, cada cambio recibe el suyo. Es su cuarto propio.
+Y en ese cuarto vive una sola sesión de Claude Code. La misma, de principio a fin.
+La primera vez, un script la abre y guarda su número.
+Cuando hay que seguir, porque un revisor pidió cambios, no abre una nueva. Retoma esa.
+Así, lo que el agente aprendió al principio, lo sigue sabiendo cuando corrige. Y nada de un cambio le estorba a otro.
+Mientras tanto, la rama principal no se toca.
+Solo cuando el cambio pasa las pruebas y la revisión, un script lo fusiona. Y el cuarto se borra.
+Lo curioso es de dónde salió la idea.
+Así trabajaba ya el dueño de la fábrica, a mano: una rama por tarea, y una sesión por rama.
+La fábrica no inventó una forma nueva de programar.
+Copió una que ya funcionaba.

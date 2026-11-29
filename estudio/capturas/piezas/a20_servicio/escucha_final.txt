@@ -1,0 +1,1 @@
+a20_servicio {"cortes":[{"t":"01:06","que":"corte abrupto en 'trazas de cada conversación' (suena 'trazas de-cada')"}],"tapa_la_voz":[],"limpio":false}

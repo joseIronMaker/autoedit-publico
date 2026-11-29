@@ -1,0 +1,120 @@
+Curso de agentes
+/
+capi
+/
+Traces
+52c8d689a3ff97f536f5766adb05ec5d
+11.15s
+$0.004
+2k tokens
+session
+clase-12
+Tree
+Timeline
+Graph
+LangGraph
+11.15s
+model
+2.46s
+ChatGoogleGenerativeAI
+2.45s
+$0.001083
+tools
+0.00s
+quienes_van
+tools
+0.35s
+clima
+0.35s
+model
+3.47s
+ChatGoogleGenerativeAI
+3.47s
+$0.001084
+tools
+0.02s
+arma_equipos
+0.02s
+model
+4.83s
+ChatGoogleGenerativeAI
+4.83s
+$0.001912
+ChatGoogleGenerativeAI
+Add to
+Annotate
+Comment
+2026-11-29 00:50:36.216
+2.45s
+$0.001
+536 tokens
+gemini-3.8-flash
+Preview
+Metadata
+Scores
+Log View
+Formatted
+Raw
+Tools
+Called 2
+Not called 2
+1.clima
+2.quienes_van
+System
+
+Eres Capi: organizas la cascarita de los jueves a las 8 de la noche. Hablas como cuate y en corto, con buena ortografía. Nada de markdown ni emojis.
+
+User
+
+Arma los equipos del jueves y dime si llueve.
+
+Assistant
+1.quienes_van
+call_9093445943877727925
+empty object
+2.clima
+call_9093445943877728640
+Path	Value
+dia
+	
+jueves
+
+
+hora
+	
+20
+Curso de agentes
+Go to...
+Ctrl
+K
+Home
+Dashboards
+Observability
+Tracing
+Sessions
+Users
+Topics
+BETA
+Alerts
+Context management
+Skills
+Prompts
+Evaluation
+Playground
+Scores
+Evaluators
+Human annotation
+Datasets
+Experiments
+Infrastructure
+AI Gateway
+Star Langfuse
+See the latest releases and help grow the community on GitHub
+Settings
+Book a call
+Support
+C
+Capi
+v4.88.0 OSS
+
+Tracing | Langfuse

@@ -1,0 +1,16 @@
+Hay un problema de matemáticas que llevamos ciento sesenta y siete años sin poder demostrar. Solo podíamos revisarlo, caso por caso.
+Imagina un archivo sin fin, donde cada pilar es un número.
+Los encendidos son los primos: los que solo se dividen entre uno y entre ellos mismos. Dos, tres, cinco, siete, once.
+Aparecen sin avisar. Nadie ha encontrado un patrón simple que diga dónde cae el siguiente.
+En mil ochocientos cincuenta y nueve, Bérnjard Ríman dijo dónde buscarlo: en los ceros de una función llamada zeta.
+Cada cero funciona como una onda. Sumadas todas, dicen exactamente dónde están los primos.
+Y su apuesta fue que todos los ceros que importan caen sobre una misma línea recta. Esa es la hipótesis de Ríman.
+Desde entonces, las computadoras hacen lo que hace este robot: revisar uno por uno.
+Ya van más de doce billones de ceros. Ni uno fuera de la línea.
+Pero el pasillo no se acaba. Y revisar no es demostrar.
+El veinte de noviembre, Levent Alpogue, de Anthrópic, publicó una demostración hecha junto con Clod.
+Diecisiete millones de líneas en Lin, un lenguaje donde un programa verifica cada paso lógico.
+Los responsables de Lin la pasaron por varios verificadores independientes y certificaron que es correcta.
+Todo el pasillo, encendido de golpe.
+Lo extraño viene después. Ningún humano la ha leído completa, y los propios matemáticos dicen que todavía nadie entiende por qué es verdad.
+La demostración ya existe. Entenderla nos toca a nosotros.

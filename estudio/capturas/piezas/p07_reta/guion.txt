@@ -1,0 +1,16 @@
+Quince renglones de texto. Eso fue todo lo que recibió la fábrica.
+Pedían un programa que reparta a los jugadores de la cascarita en equipos parejos.
+Minuto cero. Corre el comando.
+Minuto tres. Recepción acepta la petición. Como no queda ninguna decisión abierta, la manda directo a construir.
+Minuto ocho. El constructor termina. Un script corre las pruebas: pasan.
+Entran tres revisores. Dos aprueban. El tercero encuentra un hueco en las pruebas, y lo regresa.
+Minuto veintiuno. Segunda vuelta, corregida. Ahora los tres aprueban.
+Minuto veintisiete. Un script lo fusiona. Y deja escrito qué se hizo, qué se aprendió, y las pruebas nuevas del verificador.
+El programa pasó de tres pruebas a veinte.
+El trabajo costó once dólares con sesenta y seis centavos, al precio de la API, sin contar a la sesión que coordina. Y fíjate en qué se fueron. Construir: menos de tres. Revisar: más de siete.
+Aquí lo caro no es escribir el código. Es comprobar que está bien.
+¿Y el programa?
+Funciona.
+Quince renglones. Veintisiete minutos. Y cada paso dejó su evidencia.
+Una fábrica de software no es magia.
+Es una carpeta, y un proceso que nadie se puede saltar.

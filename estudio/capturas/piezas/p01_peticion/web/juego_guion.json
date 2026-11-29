@@ -1,0 +1,7 @@
+[{"espera": 1800}, {"marca": "inicio"}, {"pulsa": "Digit1", "ms": 180}, {"marca": "partido"}, {"espera": 500},
+ {"baja": "ArrowRight"}, {"espera": 900}, {"baja": "ArrowDown"}, {"espera": 500}, {"sube": "ArrowDown"}, {"espera": 500},
+ {"pulsa": "Space", "ms": 160}, {"espera": 700}, {"baja": "ArrowUp"}, {"espera": 600}, {"sube": "ArrowUp"}, {"espera": 600},
+ {"pulsa": "Space", "ms": 160}, {"espera": 900}, {"sube": "ArrowRight"}, {"baja": "ArrowLeft"}, {"espera": 700}, {"sube": "ArrowLeft"},
+ {"baja": "ArrowRight"}, {"baja": "ArrowUp"}, {"espera": 800}, {"sube": "ArrowUp"}, {"pulsa": "Space", "ms": 160}, {"espera": 1200},
+ {"baja": "ArrowDown"}, {"espera": 700}, {"sube": "ArrowDown"}, {"pulsa": "Space", "ms": 160}, {"espera": 1500},
+ {"pulsa": "Space", "ms": 160}, {"espera": 1500}, {"sube": "ArrowRight"}, {"espera": 800}, {"marca": "fin"}]

@@ -1,0 +1,1 @@
+a19_rag {"cortes":[{"t":"01:30","que":"En 'Es darle un buscador', la palabra 'darle' suena cortada a la mitad ('dar-le') con un salto o artefacto en la voz."}],"tapa_la_voz":[],"limpio":false}

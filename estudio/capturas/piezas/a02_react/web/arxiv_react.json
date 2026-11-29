@@ -1,0 +1,26 @@
+{
+ "url": "https://arxiv.org/abs/2210.03629",
+ "frase": "Synergizing Reasoning and Acting in Language Models",
+ "titulo": "[2210.03629] ReAct: Synergizing Reasoning and Acting in Language Models",
+ "texto": "[Submitted on 6 Oct 2022 (v1), last revised 10 Mar 2023 (this version, v3)]\nReAct: Synergizing Reasoning and Acting in Language Models\nShunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao\nView PDF\nHTML (experimental)\nWhile large language models (LLMs) have demonstrated impressive capabilities across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics. In this paper, we explore the use of LLMs to ge",
+ "lineas": [
+  {
+   "x": 186.5,
+   "y": 239.03125,
+   "w": 1055.21875,
+   "h": 52
+  },
+  {
+   "x": 23.3125,
+   "y": 295.03125,
+   "w": 160.625,
+   "h": 52
+  }
+ ],
+ "parrafo": {
+  "x": 0,
+  "y": 213.03125,
+  "w": 1280,
+  "h": 1351.40625
+ }
+}

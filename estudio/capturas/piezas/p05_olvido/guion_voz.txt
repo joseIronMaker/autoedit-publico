@@ -1,0 +1,11 @@
+Una sesión larga de Claude Code se llena. Y cuando se llena, se compacta: lo que había leído se convierte en un resumen.
+El problema es que ahí adentro iban sus instrucciones.
+Después de compactar, el agente ya no trabaja con sus reglas. Trabaja con lo que recuerda de ellas.
+Esta fábrica está construida alrededor de ese olvido.
+Uno. Hay un gancho que se dispara justo después de cada compactación. Le dice al agente: tu contexto se acaba de compactar. Antes de cualquier otra cosa, vuelve a leer tu archivo de instrucciones, completo.
+Dos. El orquestador de la fábrica es una eskíl: un archivo de instrucciones que Claude carga cuando lo llamas. Y tras compactar, Claude Code solo conserva los primeros cinco mil tóquens de cada eskíl.
+Así que ese archivo tiene un tope: dieciséis mil báits. Hoy pesa quince mil novecientos noventa y cinco. Y hay una prueba que falla si se pasa.
+Tres. Lo que un trabajo decide, no se queda en la conversación. Al fusionar, un escrípt escribe una página: qué se pidió, qué se construyó, y qué se decidió. El siguiente trabajo empieza leyendo eso.
+Esa página no la redacta un agente de memoria. Sale de los archivos del propio trabajo.
+La fábrica no confía en lo que el modelo recuerda.
+Confía en lo que quedó escrito.

@@ -1,0 +1,1 @@
+f02_leer {"cortes":[{"t":"00:31","que":"La palabra 'diffs' se interrumpe bruscamente y vuelve a empezar: 'tu vida son di- ... tu vida son diffs'."}],"tapa_la_voz":[],"limpio":false}

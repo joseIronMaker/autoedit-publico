@@ -1,0 +1,13 @@
+Alguien escribió en el grupo: ya te deposité mis ciento veinte, anótame.
+Y el agente lo anotó. Sin que nadie confirmara nada.
+Eso no se descubrió usándolo. Se descubrió con una eval.
+Una eval son tres cosas. Casos: doce mensajes como los que llegan de verdad, cada uno con lo que el agente debería hacer. Una tarea: correr al agente con cada caso. Y un juez: aquí, unas líneas de código que comparan las herramientas que usó contra las que debía usar.
+Primera corrida: once de doce. Y el que falla es justo ese: el pago de oídas.
+Así que se cambia el prompt. Una regla nueva: un pago solo se anota si lo confirma el organizador.
+Y aquí está el error más común. Probar ese caso a mano, ver que ya funciona, y darlo por arreglado.
+No. Se corren los doce otra vez. Porque un cambio que arregla un caso puede romper otro, y a mano no te vas a enterar.
+Segunda corrida: doce de doce. Se arregló, y no se rompió nada.
+Las dos corridas quedan guardadas en Langfuse, una junto a la otra: qué versión, con qué casos, y qué resultado.
+Un detalle honesto. Doce casos son pocos, y un modelo no contesta igual dos veces. Esto no prueba que el agente esté bien. Prueba que no empeoró en lo que ya sabías revisar.
+Sin evals no sabes si tu agente mejoró.
+Solo sabes que cambió.

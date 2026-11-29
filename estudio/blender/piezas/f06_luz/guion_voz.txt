@@ -1,0 +1,15 @@
+En julio de dos mil veinticinco, una empresa llamada Jiúman Léyer apagó la luz por completo.
+Agentes escribiendo, agentes revisando, y nadie leyendo el código.
+Meses después, su sitio se cayó.
+Y para arreglarlo, alguien tuvo que entrar a un programa que ninguna persona había leído.
+Su fundador, Dex Jórti, cuenta que pasó casi dos semanas escarbando ahí dentro.
+Volvieron a prender la luz. Hoy revisan otra vez, y deciden más cosas antes de que el agente empiece.
+Y está la cuenta. Strong di em dice que una buena fábrica gasta mil dólares diarios en tóquens por ingeniero. El director de Cód Rábit dice gastar un cuarto de millón al mes.
+Ahora mira dos que sí caminan.
+En Róbin Jud, seis de cada diez cambios a sus datos entran sin revisión humana. Pero los permisos delicados los decide una persona.
+En Uorp, una persona revisa el plan, y una persona revisa el resultado.
+Estas no apagaron todo. Apagaron lo que una máquina puede comprobar, y dejaron luz donde hay que decidir.
+¿Te acuerdas de la fábrica de Fánuc? Trabaja sola hasta treinta días.
+Treinta. No para siempre.
+La pregunta nunca fue si se puede apagar la luz.
+Es cuál dejas prendida.

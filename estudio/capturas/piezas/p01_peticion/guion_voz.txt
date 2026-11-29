@@ -1,0 +1,17 @@
+Este juego lo construyó una fábrica de software.
+Y la fábrica es esto. Una carpeta.
+Adentro no hay máquinas. Hay dieciséis agentes, que son archivos de texto con instrucciones. Y hay escrípts: programas pequeños que deciden quién puede avanzar.
+Se usa así. Escribes lo que quieres en un archivo, con tus palabras, y lo dejas en la cola.
+Corres un comando.
+Ese comando abre Claude Code sin pantalla. Sin chat. Nadie tecleando.
+Tu petición llega a recepción. Ahí, un agente decide si se entiende, y qué tan delicada es.
+Después se construye, en una copia aparte del proyecto.
+Un escrípt corre las pruebas.
+Otros agentes, que no vieron cómo se hizo, lo revisan.
+Y solo entonces entra al programa.
+Con este juego, hizo ese recorrido catorce veces. Trece pasaron la revisión a la primera.
+Ahora fíjate en lo que no hay.
+No hay un prompt gigante. No hay un agente genial que lo hace todo.
+Hay una fila de pasos. Y en cada paso, alguien distinto.
+Una fábrica de software no es una inteligencia más grande.
+Es un proceso.

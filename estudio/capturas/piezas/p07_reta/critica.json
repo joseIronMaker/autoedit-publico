@@ -1,0 +1,93 @@
+{
+  "nivel_vs_listón_0a10": 3,
+  "primer_segundo": "No detiene el pulgar. Abre con una terminal gris sobre negro y un comando `grep`. Cero impacto visual, cero contexto para quien no es programador, y aburrido incluso para quien sí lo es. El Video 1 abre con chispas, movimiento 3D e iluminación dramática; ustedes abren con una captura de pantalla estática.",
+  "momentos_que_funcionan": [
+    {
+      "t": "00:28-00:34",
+      "que": "El zoom al tablero mostrando cómo dos revisores aprueban (verde) y el tercero rechaza y regresa la tarjeta. Es el único momento donde la interfaz cuenta una historia visual con tensión."
+    },
+    {
+      "t": "00:52-01:09",
+      "que": "El desglose de costos y tiempos (`build` $2.86 vs `review` $7.52). El dato es concreto, sorprendente y sostiene la tesis del video."
+    }
+  ],
+  "momentos_donde_se_iria": [
+    {
+      "t": "00:00-00:04",
+      "por_que": "Una ventana de terminal con texto minúsculo no engancha en TikTok. Parecen diapositivas de un curso técnico aburrido.",
+      "arreglo": "Arrancar con una representación visual potente del resultado o del conflicto (ej. 5 agentes debatiendo sobre un código en una interfaz estilizada, o el contraste directo entre los 15 renglones y los 20 tests generados)."
+    },
+    {
+      "t": "00:11-00:13",
+      "por_que": "Aparece un muro de texto de 25 líneas en la terminal (incluyendo un aviso larguísimo de Claude Code sobre carpetas de confianza) que nadie puede ni quiere leer.",
+      "arreglo": "No uses capturas reales de la terminal. Diseña una versión limpia, minimalista y con tipografía grande que solo muestre la línea del comando y una respuesta limpia."
+    },
+    {
+      "t": "00:14-00:27",
+      "por_que": "Son 13 segundos viendo una interfaz web oscura casi estática donde solo cambia una cajita de lugar. Visualmente es plano y monótono.",
+      "arreglo": "Recortar las partes vacías de la interfaz (como 'Spec' y 'Aprobación' cuando no se usan). Hacer que las tarjetas se muevan con física real, brillos, y conectores visuales dinámicos entre etapas."
+    },
+    {
+      "t": "00:43-00:47",
+      "por_que": "Un `git log` crudo con hashes y texto cortado a mitad de palabra (`001-repartir-a-l / os-jugadores`). Es visualmente feo y confuso.",
+      "arreglo": "Reemplazar el texto de consola por una animación gráfica de un árbol de Git donde cada nodo se ilumina con un ícono claro: Memoria, Aprendizaje, Pruebas."
+    }
+  ],
+  "ritmo_visual": "Monótono y claustrofóbico. Todo el video ocurre encerrado dentro de un recuadro con bordes redondeados sobre un fondo negro vacío (desperdiciando el 40% de la pantalla vertical). El Video 1 tiene profundidad, movimientos de cámara, cambios de plano e iluminación. El Video 2 es una presentación de capturas de pantalla con recuadros rojos encima.",
+  "sincronia_voz_imagen": [
+    {
+      "t": "00:11-00:13",
+      "problema": "La voz dice 'Minuto 0, corre el comando', pero en pantalla escrolea un bloque gigante de advertencias de seguridad de Claude Code que distrae por completo de la acción principal."
+    },
+    {
+      "t": "00:25-00:27",
+      "problema": "La voz dice 'Un script corre las pruebas: pasan', mientras en la esquina inferior izquierda aparece en rojo brillante 'Te espera tú', compitiendo por la atención visual sin que la voz lo mencione."
+    },
+    {
+      "t": "01:13-01:15",
+      "problema": "Mientras la voz cierra con '15 renglones, 27 minutos', en la pantalla se sigue tecleando un segundo comando (`--equipos 3`) a toda velocidad que apenas da tiempo de procesar."
+    }
+  ],
+  "legibilidad_en_celular": [
+    {
+      "t": "00:11-00:13",
+      "problema": "El texto de la terminal tiene ~65 caracteres por línea dentro de una caja que ni siquiera ocupa todo el ancho. En un teléfono es ilegible."
+    },
+    {
+      "t": "00:14-00:27",
+      "problema": "La vista completa del tablero ('Fábrica de software') tiene textos diminutos y de bajo contraste (gris oscuro sobre negro, como `verificador y revisores` o `$0.00 1m`)."
+    },
+    {
+      "t": "00:43-00:47",
+      "problema": "El `git log` corta las palabras al final de la línea sin respetar espacios (`reparti / r-a-los-jugadores`), haciendo tortuosa la lectura rápida."
+    }
+  ],
+  "sonido": {
+    "musica": "Cumple con dar pulso, pero es genérica y plana; no tiene acentos ni cambios de intensidad que acompañen los giros del guion (como el rechazo en el minuto 00:31).",
+    "efectos": "Pobres y repetitivos. El sonido de tecleo suena mecánico y falso. Faltan efectos de diseño sonoro que den peso a las acciones (un 'thud' al rechazar, un sonido satisfactorio al aprobar en verde, transiciones).",
+    "mezcla": "La voz está clara y bien posicionada al frente, pero los efectos están tan secos y desconectados de la música que no crean atmósfera.",
+    "problemas": [
+      {
+        "t": "00:00-00:03",
+        "que": "El efecto de tecleo rápido suena a ametralladora de plástico y no coincide con la aparición por bloques del texto."
+      },
+      {
+        "t": "00:31-00:34",
+        "que": "Cuando el tercer revisor encuentra un hueco y regresa el trabajo (el momento de mayor conflicto), no hay ningún efecto de sonido de alerta o retroceso."
+      }
+    ]
+  },
+  "guion": {
+    "claridad": "Se entiende la secuencia general, pero abusa de jerga interna o sin explicar ('vía 2', 'las sondas del verificador', 'la sesión que coordina') que aliena al público general que sí entendió el Video 1.",
+    "afirmaciones_dudosas": [
+      "En 00:00 dice '15 renglones de texto: eso fue todo lo que recibió la fábrica', pero en 00:11 se ve que el archivo `request.md` tiene una lista exhaustiva de especificaciones técnicas, códigos de salida exactos y manejo de errores. No fue un simple pedido casual, fue una especificación técnica detallada.",
+      "Tardar 27 minutos y gastar $11.66 USD para hacer un script básico de 30 líneas en Python (un `random.shuffle` con validación de argumentos) puede sonar a un fracaso de eficiencia para cualquier programador que lo haría en 2 minutos o con un solo prompt gratuito en ChatGPT."
+    ],
+    "final": "La frase 'Una fábrica de software no es magia. Es una carpeta, y un proceso que nadie se puede saltar' es conceptualmente buena, pero visualmente muere porque se dice sobre la misma pantalla estática que ya vimos durante todo el video, terminando en un fundido a negro sin fuerza."
+  },
+  "tres_cambios_de_mayor_impacto": [
+    "Eliminar las capturas reales de terminal y navegador: rediseñar los elementos (código, tarjetas Kanban, git log, tabla de costos) como gráficos en movimiento (motion graphics) limpios, a pantalla completa, con tipografía grande y sin ruido visual ni textos cortados.",
+    "Cambiar el gancho de los primeros 3 segundos: en lugar de abrir con `grep -c`, abrir mostrando visualmente el contraste o la maquinaria en acción, y justificar por qué un ejemplo sencillo ('armar equipos de cascarita') sirve para demostrar un sistema industrial autónomo.",
+    "Agregar diseño sonoro real y dinamismo de cámara: usar zooms, paneos en 2.5D sobre la interfaz y efectos de sonido puntuales para cada estado (aprobación, rechazo, fusión, caja registradora en los costos) para quitarle la sensación de grabación de pantalla."
+  ]
+}

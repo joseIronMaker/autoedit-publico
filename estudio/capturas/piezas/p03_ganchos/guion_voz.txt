@@ -1,0 +1,15 @@
+En esta fábrica, ningún agente puede subir código a internet. Ni borrar el proyecto. Ni leer tu archivo de llaves.
+Y no es porque se lo pidieron por favor.
+Lo que escribes en un prompt es una instrucción. Y una instrucción, el modelo la puede olvidar, o entenderla a su modo.
+Por eso aquí, las reglas que importan no van en el prompt. Van en ganchos. En inglés, hooks.
+Un gancho es un programa tuyo que Claude Code ejecuta siempre en los mismos momentos. El modelo no decide si corre.
+Esta fábrica usa varios. Mira cuatro.
+Antes de cada comando: un escrípt lo lee, y si es peligroso, lo niega.
+Después de cada edición: revisa el archivo que el agente acaba de escribir.
+Cuando el agente quiere terminar: corren todas las pruebas. Si fallan, no puede terminar.
+Y uno para ti: si pegas una contraseña en el chat, el mensaje no se envía.
+Hay un detalle honesto. El propio escrípt que niega los comandos lo dice: es un cinturón de seguridad, no un muro.
+Lo que de verdad protege, es que el agente no tenga con qué hacer daño.
+Pero la idea es la misma en los cuatro.
+Lo que le pides a un modelo, es una sugerencia.
+Lo que escribes en código, se cumple.

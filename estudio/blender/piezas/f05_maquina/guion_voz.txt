@@ -1,0 +1,15 @@
+Treinta y siete veces, un agente se puso a programar sin leer las instrucciones.
+Pasó en Uorp, una empresa que hace su programa con una fábrica de agentes.
+Lo normal sería corregir esos treinta y siete trabajos, uno por uno.
+No hicieron eso.
+Porque en Uorp, la fábrica también es un archivo. Ahí está escrito qué agente hace cada paso, qué herramientas puede usar, y qué instrucciones recibe.
+Otro sistema leyó los registros, encontró el patrón, y propuso un cambio. No al producto. A la fábrica.
+Una persona lo revisa. Y si de verdad sirvió, lo dirán las siguientes corridas.
+Es la regla más vieja de las fábricas. Si la pieza sale mal muchas veces, no arregles la pieza. Arregla la máquina.
+Y la idea llega más lejos.
+Strong di em publicó un programa que no trae código. Trae tres documentos que lo describen. Se los das a tu agente, y él lo construye.
+El producto ya no es el programa. Es el plano.
+Zak Loid, el fundador de Uorp, se lo escribió a su equipo: ya no somos ingenieros de producto. Somos ingenieros de fábrica.
+Y fue honesto. Dijo que funciona a medias. Que automatizan como un tercio de sus tareas.
+El trabajo no desapareció.
+Subió un piso.

@@ -1,0 +1,13 @@
+Capi le escribió a otro agente.
+No a una función. No a una API. A un agente que no es nuestro.
+La cancha tiene el suyo. Con su propio modelo, sus propias reglas, y su agenda. No le vemos el código, y no hace falta.
+Para que dos agentes así se entiendan existe otro protocolo abierto: ei tu ei, de agente a agente. Lo empezó Google, y hoy lo lleva la Linux Foundation.
+Funciona con dos piezas.
+La primera es la tarjeta. Cada agente publica, en una dirección conocida, quién es y qué sabe hacer. Esta es la de la cancha: su nombre, y dos habilidades: consultar disponibilidad, y consultar precio.
+La segunda son los mensajes. Capi no llama una función con parámetros exactos. Le escribe, con palabras: ¿tienen cancha el jueves a las ocho?
+Y el otro agente contesta como él decide: a las ocho está ocupada; hay a las siete y a las nueve; son seiscientos pesos la hora.
+Capi lo lee, y le propone al grupo las dos horas.
+¿En qué se distingue de eme ce pe? Con eme ce pe, tu agente usa una herramienta: él manda, y la herramienta obedece. Con ei tu ei, tu agente le pide algo a otro agente, que resuelve a su manera, y decide qué te cuenta.
+Fíjate: la agenda de la cancha dice quién apartó cada hora. Eso nunca salió.
+eme ce pe es para darle herramientas a tu agente.
+ei tu ei es para presentarle a otros agentes.

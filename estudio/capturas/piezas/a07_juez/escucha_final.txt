@@ -1,0 +1,1 @@
+a07_juez {"cortes":[{"t":"00:02","que":"Deformación de la voz y la palabra en 'con nombre' (suena 'con nombro' con tono alterado)."},{"t":"00:59","que":"Deformación grave de la voz (pitch shift hacia abajo/ralentización) al decir 'cincuenta y cuatro'."}],"tapa_la_voz":[],"limpio":false}

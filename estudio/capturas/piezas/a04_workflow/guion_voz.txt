@@ -1,0 +1,12 @@
+El mismo aviso para el grupo, hecho de dos formas.
+Una gastó más del doble que la otra.
+Y las dos usan el mismo modelo.
+La primera es un uórk-flou. El camino está escrito en código: primero la lista, luego los equipos, luego el clima. Siempre en ese orden. El modelo entra una sola vez, al final, y solo redacta.
+La segunda es un agente. Recibe las mismas herramientas y el mismo encargo. Y él decide qué pedir, y en qué orden. Tres llamadas al modelo en lugar de una. Cerca de dos mil quinientos tóquens, contra menos de mil.
+Esa es toda la diferencia, y Anthropic la define así. En un uórk-flou, el camino está escrito en el código. En un agente, el camino lo decide el modelo.
+¿Cuál conviene? Depende de una sola pregunta: ¿conoces los pasos de antemano?
+El aviso del jueves es igual todas las semanas. Los pasos se saben. Entonces, uórk-flou: más barato, más rápido, y hace lo mismo cada vez.
+Pero si alguien del grupo pregunta cualquier cosa, nadie sabe qué pasos van a hacer falta. Ahí sí: agente.
+La recomendación de quienes más han construido esto es empezar por lo más simple, y subir de complejidad solo cuando haga falta.
+Un agente no es el siguiente nivel de un uórk-flou.
+Es otra herramienta. Y cuesta más.

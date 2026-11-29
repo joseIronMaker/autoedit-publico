@@ -1,0 +1,26 @@
+{
+ "url": "https://www.anthropic.com/engineering/building-effective-agents",
+ "frase": "are systems where LLMs and tools are orchestrated through predefined code paths",
+ "titulo": "Building effective AI agents \\ Anthropic",
+ "texto": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths.",
+ "lineas": [
+  {
+   "x": 288.03125,
+   "y": 432.40625,
+   "w": 766.78125,
+   "h": 40
+  },
+  {
+   "x": 112.40625,
+   "y": 481.78125,
+   "w": 464.09375,
+   "h": 40
+  }
+ ],
+ "parrafo": {
+  "x": 112.40625,
+  "y": 428.40625,
+  "w": 993.59375,
+  "h": 98.75
+ }
+}

@@ -1,0 +1,15 @@
+Este dibujo es un workflow. Y este, un agente.
+La diferencia entre los dos es una flecha.
+Los dos están hechos con Lang-Graf, que sirve justo para eso: escribir tu programa como un grafo.
+Un grafo tiene tres cosas.
+Estado: una hoja compartida, con todo lo que se sabe hasta ahora.
+Nodos: funciones. Cada una lee el estado, hace su parte, y devuelve lo que cambió.
+Y flechas: quién sigue después de quién.
+El aviso del jueves son cuatro nodos en fila: lista, equipos, pronóstico, redacta. El estado pasa de uno a otro, y cada nodo le agrega su parte.
+Ahora el agente. Solo dos nodos: el modelo, y las herramientas.
+Del modelo sale una flecha con condición: si pidió una herramienta, va para allá; si no, termina.
+Y de las herramientas sale la flecha que lo cambia todo. La que regresa al modelo.
+Esa flecha es el ciclo de la primera clase. El mismo uáil, pero dibujado.
+¿Y para qué dibujarlo? Porque un grafo se puede detener en un nodo, guardarse a la mitad, y retomarse después. Con eso se construyen la memoria y los permisos de las siguientes clases.
+Un workflow es un grafo que va derecho.
+Un agente es un grafo con una flecha que regresa.

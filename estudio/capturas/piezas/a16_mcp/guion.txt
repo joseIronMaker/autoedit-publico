@@ -1,0 +1,12 @@
+Esta herramienta no está en el código de Capi.
+Vive en otro programa. Y Capi la usa igual.
+Hasta ahora, cada herramienta era una función dentro del mismo programa que el agente. Eso tiene un límite: si otro agente la quiere, hay que copiarla. Y si está en otro lenguaje, reescribirla.
+MCP resuelve eso. Es un protocolo abierto, que publicó Anthropic: un enchufe estándar entre agentes y herramientas.
+De un lado, un servidor. Este mide dieciocho renglones: dos funciones normales, y una línea que las publica.
+Del otro, un cliente. A Capi solo se le dice dónde está el servidor. Y al conectarse, pregunta: ¿qué ofreces?
+El servidor contesta con la lista: el nombre de cada herramienta, su descripción, y sus parámetros. Sí: las mismas tres cosas de la clase tres.
+Y con eso, Capi ya las puede usar. Pide quiénes van. Pide armar los equipos. Las dos corrieron en el otro programa.
+¿Qué ganas? Que la herramienta se escribe una sola vez. Ese mismo servidor lo puede usar Capi, o cualquier otro agente que hable MCP, sin tocarle una línea.
+¿Y qué arriesgas? Que estás metiendo a tu agente descripciones y código de alguien más. Un servidor que no escribiste se revisa como cualquier dependencia.
+MCP no hace más listo a tu agente.
+Le da un enchufe.

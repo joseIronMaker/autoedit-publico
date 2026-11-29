@@ -1,0 +1,17 @@
+El código estaba bien. Y aun así, un revisor lo regresó.
+Pasó en esta fábrica, con un programa que reparte equipos.
+El agente que lo construyó dijo: listo. Dieciséis pruebas, todas en verde.
+Pero aquí hay una regla. Quien construye, no se califica.
+Lo revisan otros. En Claude Code se llaman subagentes.
+Un subagente es un archivo: su nombre, las herramientas que puede usar, y sus instrucciones.
+Y lo que importa: cada uno trabaja en su propio contexto. No vio cómo se hizo el trabajo. Solo ve el resultado.
+Aquí fueron tres.
+Uno corrió el programa trescientas setenta y cinco veces, criterio por criterio.
+Otro tiene este encargo: asume que el cambio está mal, y demuéstralo. Le lanzó veinte mil entradas al azar. No lo rompió.
+Y el tercero cambió una sola línea del código, a propósito.
+Las dieciséis pruebas siguieron en verde.
+O sea: nadie cuidaba ese borde. Si mañana alguien se equivocaba ahí, ninguna prueba iba a avisar.
+Antes de regresarlo, otro agente repitió el experimento, para confirmar que el hallazgo era real.
+Lo era. El constructor agregó las pruebas. Segunda vuelta: aprobado.
+Si el que construye se revisa solo, revisa con las mismas ideas con las que construyó.
+Por eso aquí, nunca tiene la última palabra.

@@ -1,0 +1,12 @@
+Le digo que esta semana jugamos a las nueve. Y el programa termina.
+Lo abro otra vez, y le pregunto: ¿a qué hora jugamos?
+A las nueve.
+Pero el modelo no se acordó de nada. Los modelos no tienen memoria: cada llamada empieza en blanco.
+Lo que pasó fue esto. La conversación se guardó en un archivo. Y cuando llegó la segunda pregunta, el programa le volvió a mandar al modelo todo lo anterior, completo, más la pregunta nueva.
+Esa es la memoria corta de un agente. No es que recuerde: es que le vuelves a leer la conversación entera, cada vez.
+En Lang-Graf son dos piezas. Un chek-póinter, que guarda el estado después de cada paso. Y el nombre del hilo: mismo nombre, misma conversación.
+Mira: la misma pregunta, en otro hilo. No sabe nada del cambio. Contesta que a las ocho, como siempre.
+Y esto tiene un costo que se puede ver. En el primer mensaje entraron cincuenta y siete tóquens. En el segundo, quinientos ochenta y uno. Cada vuelta carga con todas las anteriores.
+Por eso las conversaciones largas se vuelven lentas y caras. Y por eso llega un momento en que hay que resumir, o recortar.
+La memoria corta de un agente es un archivo, y una regla:
+antes de contestar, vuelve a leerlo todo.

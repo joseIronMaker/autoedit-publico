@@ -1,0 +1,15 @@
+Ochocientos cambios en un solo día.
+Eso llegó a recibir OpenClaw, un proyecto que cuidan entre diez y quince personas.
+Haz la cuenta. Nadie alcanza a leer eso.
+Antes, lo lento era escribir el código. Ya no.
+Un agente escribe en minutos lo que a ti te toma una tarde revisar.
+Dan Shapiro ordenó esto en niveles, como los de los coches autónomos.
+En el nivel tres, el agente escribe y tú lo revisas todo. Él lo resume en una frase: tu vida son diffs. Listas de cambios, una tras otra.
+Y dice que ahí se atora casi todo el mundo.
+Porque el cuello de botella se mudó. Ya no es escribir. Es leer.
+¿Y qué pasa cuando la banda corre más rápido que tus ojos?
+Faros midió a veintidós mil programadores. Donde más se usa inteligencia artificial, los cambios que entran sin que nadie los revise subieron treinta y uno por ciento. Y los errores por programador, cincuenta y cuatro.
+Es una correlación, no una prueba. Pero dibuja el problema.
+Si ya no puedes leerlo todo, quedan dos caminos.
+Frenar la banda.
+O encontrar otra forma de saber que lo que sale, sirve.

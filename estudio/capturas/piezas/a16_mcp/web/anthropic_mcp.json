@@ -1,0 +1,13 @@
+{
+ "url": "https://www.anthropic.com/news/model-context-protocol",
+ "frase": "Introducing the Model Context Protocol",
+ "titulo": "Introducing the Model Context Protocol \\ Anthropic",
+ "texto": "{\"@context\":\"https://schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Introducing the Model Context Protocol\",\"description\":\"MCP is an open standard for connecting AI assistants to the systems where data lives, from content repositories to business tools.\",\"datePublished\":\"2024-11-25T00:00:00.000Z\",\"dateModified\":\"2026-10-06T18:11:42.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Anthropic\",\"url\":\"https://www.anthropic.com\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Anthropic\",\"url\":\"https://www.anthropic.com\"},\"mainEntityOfPage\":\"https://www.anthropic.com/news/model-context-protocol\",\"url\":\"ht",
+ "lineas": [],
+ "parrafo": {
+  "x": 0,
+  "y": 0,
+  "w": 0,
+  "h": 0
+ }
+}

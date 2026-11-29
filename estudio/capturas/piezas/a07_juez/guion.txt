@@ -1,0 +1,11 @@
+El primer aviso que escribió el modelo exhibía, con nombre, a tres personas que deben dinero.
+E iba directo al grupo.
+No salió, porque antes pasó por un juez.
+El patrón se llama evaluador-optimizador, y son dos pasos que se repiten. Uno escribe. Otro revisa contra una lista de reglas. Si no pasa, lo regresa con los motivos, y se vuelve a escribir.
+Aquí las reglas son cuatro. Que diga día, hora y cancha. Que traiga los dos equipos. Cuánto es la cooperacha. Y que no exhiba a nadie que deba.
+Ronda uno. Rechazado, por dos motivos. Mide quinientos dieciséis caracteres, y el tope es trescientos veinte. Y exhibe a Lalo, a Nacho y a Pepe.
+Fíjate quién encontró cada cosa. El largo lo contó el código: para contar no hace falta un modelo. Lo de exhibir a alguien lo juzgó otro modelo, porque eso no se puede contar.
+Ronda dos. El que escribe recibe los motivos, y corrige. Doscientos cincuenta y cuatro caracteres. Nadie exhibido. Aprobado.
+Dos cosas hacen que esto funcione. El juez no opina: compara contra reglas escritas. Y hay un tope de rondas, para que no se quede dando vueltas.
+Quien escribe no debería ser quien aprueba.
+Ni en una fábrica de software. Ni aquí.

@@ -234,6 +234,12 @@ class Mezcla:
         (d / "duracion.json").write_text(json.dumps({"dur": round(self.dur, 3)}), encoding="utf-8")
         return self
 
+    def exporta_blender(self):
+        """Tiempos de la voz YA con pausas, para la rama Blender: `tiempos.json` junto a la pieza."""
+        (self.dir / "tiempos.json").write_text(json.dumps({"dur": round(self.dur, 3), "palabras": [
+            {"w": w["w"], "s": round(w["s"], 3), "e": round(w["e"], 3)} for w in self.W]}, ensure_ascii=False), encoding="utf-8")
+        return self
+
     def cierra(self, salida="mezcla.wav"):
         escribe(self.dir / "_mus.wav", self.mus)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(self.dir / "_mus.wav"), "-af", "equalizer=f=2200:t=q:w=1.1:g=-4", str(self.dir / "_mus2.wav")], check=True)
@@ -248,7 +254,8 @@ class Mezcla:
         mez[-fin:] *= (np.linspace(1, 0, fin) ** 2)[:, None]
         escribe(self.dir / "_mez.wav", mez / max(1.0, np.abs(mez).max() * 1.02))
         s = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(self.dir / "_mez.wav"), "-af", "loudnorm=I=-14:TP=-1.2:LRA=13:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-        m = json.loads(s[s.rindex("{"):])
+        j = s[s.rindex("{"):]                 # ffmpeg 8 escribe más líneas DESPUÉS del JSON de loudnorm
+        m = json.loads(j[: j.index("}") + 1])
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(self.dir / "_mez.wav"), "-af",
                         f"loudnorm=I=-14:TP=-1.2:LRA=13:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}",
                         "-ar", "48000", str(self.dir / salida)], check=True)

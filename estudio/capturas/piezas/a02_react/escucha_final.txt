@@ -1,0 +1,1 @@
+a02_react {"cortes":[{"t":"00:59","que":"Corte brusco y pérdida de sílabas en 'Fíjate en lo que', se come 'en lo' y pega 'Fíjate' con 'que eso significa'."}],"tapa_la_voz":[],"limpio":false}

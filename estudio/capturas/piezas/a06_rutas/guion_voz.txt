@@ -1,0 +1,17 @@
+Llegaron tres mensajes al grupo.
+Dos se resolvieron en menos de un segundo. El tercero tardó más de cinco.
+Porque solo uno necesitaba al agente.
+Esto se llama enrutar. Antes de trabajar, un modelo chico y barato lee el mensaje y contesta una sola cosa: de qué tipo es.
+Yo sí le caigo el jueves. Asistencia. Eso lo anota una función; no hay nada que pensar.
+Ya te deposité. Pago. Eso lo confirma una persona.
+¿Quiénes faltan de pagar? Esa sí es una pregunta. Solo esa llega al agente, con el modelo grande y sus herramientas.
+En el grafo es una flecha con condición: según lo que diga el clasificador, el mensaje toma un camino, y solo uno.
+El segundo patrón es el contrario. No eliges un camino: los tomas todos, al mismo tiempo.
+Para el aviso de la semana hacen falta tres frases: el clima, el cobro, y cuántos van. Ninguna depende de las otras.
+Una tras otra, tardan veintiún segundos. Las tres a la vez: siete.
+Es el mismo trabajo. Solo que nadie espera a nadie.
+Enrutar ahorra dinero: el modelo caro trabaja solo cuando hace falta.
+Paralelizar ahorra tiempo: lo que no se estorba, corre junto.
+Y los dos son la misma figura: un grafo que se abre en ramas.
+En uno eliges una.
+En el otro, las recorres todas.

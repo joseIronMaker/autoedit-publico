@@ -1,0 +1,14 @@
+{
+  "name": "capturas-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Capturas reales para el estudio: páginas reales y sesiones de terminal reales reproducidas en xterm.js",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@xterm/addon-unicode11": "0.8.0",
+    "@xterm/xterm": "5.5.0",
+    "mermaid": "^11.4.1",
+    "puppeteer-core": "24.31.0"
+  }
+}

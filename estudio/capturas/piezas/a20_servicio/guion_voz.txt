@@ -1,0 +1,12 @@
+Hasta hoy, Capi vivía en una terminal.
+Para que le sirva a alguien, tiene que salir de ahí. Y salir son tres cosas.
+Primera: una puerta. Antes de subir cualquier cambio, corre un solo comando: las pruebas de las herramientas, y las ívals de la clase trece. Si algo falla, no sube. Aquí: pruebas bien, doce de doce, listo para subir.
+Segunda: un servicio. El mismo agente, detrás de una dirección. Ya no le escribe una persona en una terminal: le escribe cualquier programa. Un bot de mensajes, una página, otro agente.
+Le mando un mensaje, con el nombre del hilo. Contesta: vamos diez.
+Le pido apartar la cancha. Y el servicio no contesta con texto: contesta que hay una pausa, y qué quiere hacer. La persona aprueba, con otra llamada. Y ahora sí: apartada.
+Todo lo que construimos sigue ahí: el hilo, la libreta, el permiso, el tope.
+Tercera: no soltarlo. Trazas de cada conversación, y ívals cada vez que cambies el prompt, una herramienta, o el modelo.
+Veinte clases. Y este es el mapa completo, en archivos: el ciclo, las herramientas, el grafo, la memoria, los permisos, las trazas, las ívals, los guardarraíles, y las puertas hacia otros.
+Y en el centro, el mismo uáil del primer día.
+Un agente no es un modelo más listo.
+Es un sistema. Y ahora sabes construirlo.

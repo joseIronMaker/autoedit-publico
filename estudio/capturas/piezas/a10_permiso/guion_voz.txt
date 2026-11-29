@@ -1,0 +1,14 @@
+Le pido que aparte la cancha. Y no lo hace.
+Se detiene justo antes, y pregunta: ¿la aparto el jueves a las ocho, por seiscientos pesos?
+Mira el archivo de reservas. No existe. Todavía no se apartó nada.
+Y esto no fue una frase en el prompt. Nadie le escribió: por favor, pregunta antes. Es una línea de código dentro de la herramienta. Se llama interrópt.
+Cuando el grafo llega a esa línea, se detiene. Guarda todo su estado en el hilo. Y el programa termina.
+Termina de verdad. El proceso ya no existe. El agente puede esperar una hora, o tres días, sin gastar nada.
+Cuando la persona contesta, otro proceso lee el hilo, y continúa exactamente donde se quedó.
+Contesto que sí.
+Y ahora sí: la cancha quedó apartada. Y el archivo ya tiene la reserva. Jueves, veinte horas, seiscientos pesos.
+¿Dónde van estas pausas? En todo lo que cueste dinero, mande algo hacia afuera, o no se pueda deshacer.
+Consultar el clima: que lo haga solo. Apartar, cobrar, borrar, enviar: que pregunte.
+Y fíjate que esto solo es posible por lo que vimos antes: el estado guardado después de cada paso.
+Un agente útil no es el que hace todo solo.
+Es el que sabe en qué momento detenerse a preguntar.

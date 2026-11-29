@@ -35,3 +35,19 @@ estudio/remotion/out/
 estudio/**/*.wav
 estudio/**/*.mp4
 scratchpad/_referentes/fuente/
+
+# kit de capturas reales
+estudio/capturas/kit/web/node_modules/
+# lo que se regenera con escena.py (cuadros de cada captura, lista de planos) y las tomas descartadas
+estudio/remotion/public/pordentro/
+estudio/remotion/src/pordentro/p*/
+estudio/capturas/piezas/*/out/
+estudio/capturas/piezas/*/_toma*/
+estudio/capturas/piezas/*/eventos.json
+estudio/capturas/piezas/*/tiempos.json
+# p07: la materia prima capturada de ~/factory (estado interno de la fábrica, miles de archivos): no se publica
+estudio/capturas/piezas/p07_reta/snap/
+estudio/capturas/piezas/p07_reta/tablero/
+# texto copiado de una página del Langfuse local (trae su llave pública) y una foto no usada con caras de terceros
+estudio/capturas/piezas/a12_trazas/web/lista.txt
+estudio/capturas/piezas/a17_a2a/web/a2a_que_es.png

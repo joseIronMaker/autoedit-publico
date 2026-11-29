@@ -1,0 +1,1 @@
+p04_cuarto {"cortes":[],"tapa_la_voz":[],"limpio":true}

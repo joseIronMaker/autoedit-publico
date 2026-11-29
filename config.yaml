@@ -212,3 +212,9 @@ estudio:
   voz_estilo: "Narradora de documental: voz limpia, cálida y segura. Ritmo tranquilo con intención. Sin susurrar."
   critica: gemini-4-argon             # ve y oye: crítica y revisión de tomas
   musica: lyria-3.5
+  # Rama Blender del estudio (21-nov-2026). El render va por el Blender de WINDOWS llamado desde WSL:
+  # es el único que ve la GPU para dibujar (EEVEE 0.74 s/cuadro contra 26 s/cuadro del de WSL, medido).
+  blender:
+    exe: "/mnt/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"
+    procesos: 2          # Blenders a la vez repartiéndose los cuadros
+    cache: ""            # vacío = %LOCALAPPDATA%\autoedit-blender (cuadros PNG, en disco de Windows)

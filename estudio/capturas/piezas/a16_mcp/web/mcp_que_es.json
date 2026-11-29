@@ -1,0 +1,26 @@
+{
+ "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+ "frase": "open-source standard for connecting AI applications to external systems",
+ "titulo": "What is the Model Context Protocol (MCP)? - Model Context Protocol",
+ "texto": "MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\nUsing MCP, AI applications like Claude or ChatGPT can connect to data sources (e.g. local files, databases), tools (e.g. search engines, calculators) and workflows (e.g. specialized prompts)—enabling them to access key information and perform tasks.\nThink of MCP like a USB-C port for AI applications. Just as USB-C provides a standardized way to connect electronic devices, MCP provides a standardized way to connect AI applications to external systems.\nWhat can MCP enable?\nAgents can acces",
+ "lineas": [
+  {
+   "x": 589.5,
+   "y": 672,
+   "w": 387.71875,
+   "h": 40
+  },
+  {
+   "x": 40,
+   "y": 728,
+   "w": 703.9375,
+   "h": 40
+  }
+ ],
+ "parrafo": {
+  "x": 40,
+  "y": 664,
+  "w": 1000,
+  "h": 5433.9375
+ }
+}

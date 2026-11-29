@@ -1,0 +1,8 @@
+[{"ir": "/project/capi/experiments"}, {"espera": 3500}, {"clic_en": "button[aria-label='Collapse sidebar']"}, {"espera": 1200},
+ {"foto": "experimentos", "cajas": ["prompt-v1", "prompt-v2", "camino", "Experiments"]},
+ {"ir": "/project/capi/experiments/results?baseline=0f56f7a898f1c076&c=92b766128d7508f5"}, {"espera": 4500},
+ {"clic_en": "button[aria-label='Collapse filters']"}, {"espera": 1200},
+ {"foto": "compara", "cajas": ["0.92", "+0.08", "prompt-v1", "prompt-v2", "SUMMARY"]},
+ {"trae": "Soy Lalo"}, {"espera": 600}, {"foto": "compara_lalo", "cajas": ["Soy Lalo", "0.00"]}, {"texto": "compara_lalo"},
+ {"ir": "/project/capi/datasets"}, {"espera": 2500}, {"clic_texto": "capi-casos"}, {"espera": 3500},
+ {"foto": "casos", "cajas": ["capi-casos", "pago-de-oidas", "Soy Lalo", "Expected Output"]}]

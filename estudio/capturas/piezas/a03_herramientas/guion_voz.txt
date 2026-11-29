@@ -1,0 +1,16 @@
+Le pregunto si va a llover el jueves a las ocho.
+Y pide el clima de las ocho… de la mañana.
+La cascarita es de noche. Eso lo sabe cualquiera del grupo. El modelo, no.
+Y el error no fue del modelo. Fue de una línea: la descripción de la herramienta decía una sola palabra. Clima.
+Porque el modelo nunca ve tu código. Lo único que recibe de tu función es esto: el nombre, una descripción, y los parámetros.
+Con eso decide cuándo usarla, y qué mandarle.
+Ahora mira la otra descripción. Dice: la reta es de noche; veinte son las ocho.
+Misma pregunta, mismo modelo. Ahora manda veinte.
+La descripción de una herramienta no es documentación. Es parte del prompt.
+Y hay una segunda mitad: lo que la herramienta contesta, el modelo también lo lee.
+Le pido apartar la cancha a las once de la noche. A esa hora está cerrada. Pero la herramienta no truena: contesta con un mensaje escrito para el modelo. Qué pasó, y qué puede hacer: la cancha abre de seis a diez; propón otra hora.
+El modelo lo lee, y hace justo eso: explica que está cerrada, y ofrece otra hora.
+Un error bien escrito también es una instrucción.
+Así que, si tu agente usa mal una herramienta, antes de cambiar de modelo, lee lo que le escribiste.
+Escríbela como se la explicarías a alguien nuevo en el equipo.
+Porque eso es exactamente lo que es.

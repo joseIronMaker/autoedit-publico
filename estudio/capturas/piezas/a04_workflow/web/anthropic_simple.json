@@ -1,0 +1,26 @@
+{
+ "url": "https://www.anthropic.com/engineering/building-effective-agents",
+ "frase": "we recommend finding the simplest solution possible",
+ "titulo": "Building effective AI agents \\ Anthropic",
+ "texto": "When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all. Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.",
+ "lineas": [
+  {
+   "x": 664.53125,
+   "y": 503.84375,
+   "w": 405.4375,
+   "h": 40
+  },
+  {
+   "x": 64,
+   "y": 553.21875,
+   "w": 389.25,
+   "h": 40
+  }
+ ],
+ "parrafo": {
+  "x": 64,
+  "y": 499.84375,
+  "w": 1042,
+  "h": 246.875
+ }
+}

@@ -1,0 +1,16 @@
+El primer día, esta fábrica le dio el trabajo delicado al modelo más caro. Parecía lo obvio.
+Escribir una sola especificación tardó cincuenta y seis minutos. Y costó treinta y seis dólares.
+Más grande no fue mejor.
+En cinco días, la regla de qué modelo hace qué se reescribió seis veces. Está en el historial.
+Y quedó así.
+La sesión principal, la que coordina y decide, corre con el modelo más capaz. Se llama Féibol.
+Todo lo demás, construir, revisar, verificar, corre con Ópus. Cuesta la mitad por token.
+En Claude Code, eso se escribe en dos lugares.
+En el archivo de cada agente, hay una línea con su modelo.
+Y el escrípt que abre cada sesión, le pasa el modelo y el esfuerzo. El esfuerzo es cuánto razona antes de contestar.
+Hay dos reglas más.
+Ningún revisor corre con un modelo más débil que el que construyó.
+Y el modelo caro entra a construir solo si el dueño lo pide, con una línea en la petición: crítico, sí.
+Ningún agente puede tomar esa decisión.
+Porque elegir el modelo no es un asunto técnico.
+Es decidir cuánto cuesta equivocarse. Y eso lo decide una persona.

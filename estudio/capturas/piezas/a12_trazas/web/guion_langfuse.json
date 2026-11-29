@@ -1,0 +1,6 @@
+[{"ir": "/project/capi/traces/52c8d689a3ff97f536f5766adb05ec5d"}, {"espera": 4500}, {"clic_en": "button[aria-label='Collapse sidebar']"}, {"espera": 1500},
+ {"foto": "arbol", "cajas": ["LangGraph", "ChatGoogleGenerativeAI", "quienes_van", "clima", "arma_equipos", "Tree", "Timeline", "tokens"]}, {"texto": "arbol"},
+ {"clic_texto": "Timeline"}, {"espera": 2500}, {"foto": "linea", "cajas": ["LangGraph", "ChatGoogleGenerativeAI", "quienes_van", "clima", "arma_equipos"]}, {"texto": "linea"},
+ {"clic_texto": "Tree"}, {"espera": 1500}, {"clic_texto": "ChatGoogleGenerativeAI", "n": 0}, {"espera": 3000},
+ {"foto": "generacion", "cajas": ["ChatGoogleGenerativeAI", "gemini-3.8-flash", "tokens", "$"]}, {"texto": "generacion"},
+ {"ir": "/project/capi/traces"}, {"espera": 4000}, {"foto": "lista", "cajas": ["LangGraph", "Tracing"]}, {"texto": "lista"}]

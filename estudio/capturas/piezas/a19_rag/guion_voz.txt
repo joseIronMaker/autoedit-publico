@@ -1,0 +1,15 @@
+¿Hasta qué hora se puede sacar el coche del estacionamiento?
+Capi contestó sin dudar: a las diez y media.
+Lo inventó. El reglamento dice otra cosa.
+Un modelo no sabe lo que dicen tus documentos. Y cuando no sabe, completa con lo que suena razonable.
+La salida se llama rak: que busque antes de contestar. Son tres pasos.
+Uno: partir el documento en trozos. Aquí, veintiocho reglas.
+Dos: convertir cada trozo en un vector, una lista de números que guarda de qué habla. Los trozos que hablan de lo mismo quedan cerca.
+Tres: cuando llega una pregunta, se buscan los trozos más cercanos, y solo esos entran al contexto.
+Primera prueba. Capi busca… y contesta que a las nueve y media. Otra vez mal. Y ahora con una regla en la mano.
+¿Qué pasó? Buscó con una sola palabra: estacionamiento. Y le llegó la regla del estacionamiento gratis, no la del cierre. Contestó con lo que le trajeron.
+Ese es el punto débil de rak: el modelo le cree al buscador.
+Segunda prueba, con la herramienta mejor descrita: pásale la pregunta completa. Ahora sí llega la regla veintiséis: la puerta cierra a las diez y cuarto.
+Y leyó ciento ochenta y cinco caracteres, de casi tres mil.
+rak no es darle más memoria al modelo.
+Es darle un buscador. Y un agente contesta tan bien como busca.

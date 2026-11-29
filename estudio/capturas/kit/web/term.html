@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@xterm/xterm/css/xterm.css">
+<style>
+@font-face { font-family: "JBM"; font-weight: 400; src: url("node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "JBM"; font-weight: 400; src: url("node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JBM"; font-weight: 700; src: url("node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "JBM"; font-weight: 700; src: url("node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-ext-700-normal.woff2") format("woff2"); }
+/* Los símbolos de la interfaz de Claude Code (⎿ ⏵ ✻) no están en JetBrains Mono ni en ninguna fuente instalada en WSL:
+   salían como cuadritos. Segoe UI Symbol, de Windows, los trae todos; solo se usa para lo que la principal no tiene. */
+@font-face { font-family: "Simbolos"; src: url("file:///mnt/c/Windows/Fonts/seguisym.ttf") format("truetype"); }
+html, body { margin: 0; background: #0e1014; }
+#t { display: inline-block; padding: 0; }
+.xterm-viewport { overflow: hidden !important; }
+.xterm, .xterm-rows, .xterm-rows span { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
+</style></head>
+<body><div id="t"></div>
+<script src="node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="node_modules/@xterm/addon-unicode11/lib/addon-unicode11.js"></script>
+<script>
+window.monta = async (o) => {
+  await Promise.all([document.fonts.load(`400 ${o.fuente}px "JBM"`), document.fonts.load(`700 ${o.fuente}px "JBM"`), document.fonts.load(`400 ${o.fuente}px "Simbolos"`, "⎿⏵✻").catch(() => null)]);
+  const term = new Terminal({
+    cols: o.cols, rows: o.filas, fontFamily: '"JBM", "Simbolos", "DejaVu Sans Mono", "Noto Sans Mono", monospace', fontSize: o.fuente, lineHeight: o.interlinea,
+    letterSpacing: 0, cursorBlink: false, cursorStyle: "block", cursorInactiveStyle: "block", disableStdin: true, scrollback: 20000,
+    allowProposedApi: true, customGlyphs: true, drawBoldTextInBrightColors: false,
+    theme: { background: "#0e1014", foreground: "#d5d9e0", cursor: "#c9ced8", cursorAccent: "#0e1014", selectionBackground: "#33415580",
+      black: "#1b1e25", red: "#e06c75", green: "#8fc27a", yellow: "#d9b064", blue: "#6ea3e0", magenta: "#b78ad6", cyan: "#62b6c2", white: "#c8ccd4",
+      brightBlack: "#5d6470", brightRed: "#f0858d", brightGreen: "#a6d892", brightYellow: "#ecc67c", brightBlue: "#8bb8ef", brightMagenta: "#cba2e6", brightCyan: "#7fcfda", brightWhite: "#eef0f4" },
+  });
+  const u = new Unicode11Addon.Unicode11Addon(); term.loadAddon(u); term.unicode.activeVersion = "11";
+  term.open(document.getElementById("t"));
+  term.focus();
+  window.term = term;
+  window.escribe = (s) => new Promise((r) => term.write(s, r));
+  await new Promise((r) => setTimeout(r, 150));
+  const pantalla = document.querySelector(".xterm-screen").getBoundingClientRect();
+  return { x: pantalla.x, y: pantalla.y, w: pantalla.width, h: pantalla.height };
+};
+// Renglones visibles como texto: sirve para ubicar una palabra (fila, columna) sin medir a ojo.
+window.texto = () => { const b = term.buffer.active, out = []; for (let i = 0; i < term.rows; i++) { const l = b.getLine(b.viewportY + i); out.push(l ? l.translateToString(true) : ""); } return out; };
+</script></body></html>

@@ -1,0 +1,19 @@
+El veinte de noviembre, un matemático y una inteligencia artificial entregaron la demostración del problema abierto más famoso de las matemáticas.
+Diecisiete millones de líneas. Y ningún humano la ha leído completa.
+El problema empieza aquí, con los números primos: los que solo se dividen entre uno y entre ellos mismos.
+Dos, tres, cinco, siete, once. Aparecen sin avisar.
+Nadie ha encontrado un patrón simple que diga dónde cae el siguiente.
+En mil ochocientos cincuenta y nueve, Bérnjard Ríman vio algo raro.
+Si vas contando los primos, se forma una escalera.
+Y esa escalera se puede construir sumando ondas, como las notas de un acorde. Mientras más ondas sumas, más se le parece.
+Cada onda sale de un punto donde una función, llamada zeta, vale cero.
+Piénsalo como un pozo en un terreno.
+Ríman calculó unos cuantos, y todos caían sobre la misma línea recta.
+Esa es la hipótesis: que todos los ceros que importan, hasta el infinito, están en esa línea.
+Las computadoras ya revisaron más de doce billones. Ni uno fuera.
+Pero revisar no es demostrar.
+Ahora Levent Alpogue, de Anthrópic, dice que la demostró trabajando con Clod.
+La entregó en Lin, un lenguaje donde un programa revisa cada paso lógico.
+Los responsables de Lin la pasaron por varios verificadores independientes y certificaron que es correcta.
+Lo extraño viene después. Los propios matemáticos dicen que todavía nadie entiende por qué es verdad.
+La demostración ya existe. Entenderla nos toca a nosotros.

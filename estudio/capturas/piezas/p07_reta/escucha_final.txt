@@ -1,0 +1,1 @@
+p07_reta {"cortes":[{"t":"00:59","que":"La palabra 'fueron' se corta a la mitad ('fue-'), interrumpida por un silencio abrupto."}],"tapa_la_voz":[],"limpio":false}

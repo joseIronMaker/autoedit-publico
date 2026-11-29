@@ -1,0 +1,11 @@
+Para contestar una pregunta, Capi tuvo que leer ciento veinte mensajes del chat del grupo.
+Su contexto se fue a casi dos mil setecientos tokens. Y todo eso se queda ahí, estorbando, por el resto de la conversación.
+Segunda forma. Capi ya no lee el chat. Se lo encarga a otro agente: un lector.
+El lector abre el chat, lee los ciento veinte mensajes, y regresa una sola línea: Rafa y Toño llegan tarde.
+Ahora el contexto de Capi no llega a quinientos tokens. El del lector sí pasó de dos mil quinientos. Pero ese se tira cuando termina.
+Eso es un sistema multiagente. Y fíjate en lo que no es. No son dos inteligencias discutiendo. Es el mismo modelo, dos veces, con dos contextos separados.
+Para Capi, el lector es una herramienta más: le manda una duda, y recibe una respuesta corta.
+¿Cuándo vale la pena? Cuando una parte del trabajo mete mucha información que después ya no sirve: leer un chat, buscar en documentos, revisar un archivo largo.
+¿Y cuándo no? Casi siempre. Mira el gasto total: con dos agentes se usaron más tokens, no menos. Y el lector no sabe nada de lo que Capi venía platicando: solo lo que le escriban en el encargo.
+Un segundo agente no te da más inteligencia.
+Te da un contexto limpio. Y a veces, eso es justo lo que hace falta.

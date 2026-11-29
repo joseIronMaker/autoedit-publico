@@ -1,0 +1,1 @@
+a18_ontologia {"cortes":[],"tapa_la_voz":[],"limpio":true}

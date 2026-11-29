@@ -1,0 +1,13 @@
+El martes le conté que el Chino se lastimó.
+El jueves, en otra conversación, le pregunté quién va de portero.
+Y no puso al Chino.
+La clase pasada vimos que el hilo guarda una conversación. Pero esto fue en otro hilo: la plática del martes no estaba ahí.
+Esta es otra memoria. La larga. Y son dos movimientos.
+Uno: escribir. Capi tiene una herramienta que se llama apunta. Cuando oye algo que va a seguir siendo cierto otras semanas, lo guarda en una libreta. Aquí está el renglón: el Chino se lastimó y ya no va de portero.
+Dos: leer. Antes de cada llamada al modelo, el programa abre la libreta, y mete sus renglones en el prompt.
+Así que el jueves el modelo no recordó nada. Leyó. Otra vez.
+En LangGraph esa libreta se llama store. Y a diferencia del hilo, no pertenece a una conversación: está disponible en todas.
+La parte difícil no es guardar. Es decidir qué merece guardarse. Que el Chino se lastimó, sí. Que hoy hizo frío, no.
+Esa decisión la toma el modelo, guiado por la descripción de la herramienta. Sí: otra vez la descripción.
+El hilo es lo que se dijo en esta conversación.
+La libreta es lo que se sabe en todas.

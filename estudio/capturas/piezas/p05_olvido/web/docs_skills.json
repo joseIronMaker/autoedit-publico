@@ -1,0 +1,20 @@
+{
+ "url": "https://code.claude.com/docs/en/skills",
+ "frase": "5,000 tokens",
+ "titulo": "Extend Claude with skills - Claude Code Docs",
+ "texto": "Skills extend what Claude can do. Create a SKILL.md file with instructions, and Claude adds it to its toolkit. Claude uses skills when relevant, or you can invoke one directly with /skill-name.\nCreate a skill when you keep pasting the same instructions, checklist, or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact. Unlike CLAUDE.md content, a skill’s body loads only when it’s used, so long reference material costs almost nothing until you need it.\nFor built-in commands like /help and /compact, and bundled skills like /debug and /code",
+ "lineas": [
+  {
+   "x": 583.875,
+   "y": 672.9375,
+   "w": 193.375,
+   "h": 40
+  }
+ ],
+ "parrafo": {
+  "x": 40,
+  "y": -76794.375,
+  "w": 1000,
+  "h": 128245.8125
+ }
+}

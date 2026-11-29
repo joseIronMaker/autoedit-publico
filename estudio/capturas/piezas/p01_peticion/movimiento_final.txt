@@ -1,0 +1,1 @@
+estudio/capturas/piezas/p01_peticion/final.mp4: parados 24.0% | mediana 0.71 | primeros 3 s 2.33 | tramo parado máx 3.8 s

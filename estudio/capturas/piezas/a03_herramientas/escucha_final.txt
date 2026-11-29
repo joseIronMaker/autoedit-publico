@@ -1,0 +1,1 @@
+a03_herramientas {"cortes":[{"t":"00:59","que":"La palabra 'herramienta' está partida por un silencio: 'herramien... ta'"}],"tapa_la_voz":[],"limpio":false}

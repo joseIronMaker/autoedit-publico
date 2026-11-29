@@ -1,0 +1,11 @@
+Un modelo lee ciento veinte mensajes de un chat, con un solo encargo: decir qué cosas existen aquí.
+Contesta esto. Hay jugadores. Hay objetos. Hay horas. Hay un partido. Y entre ellos, tres relaciones: lleva, llega a, falta a.
+Eso es una ontología: la lista de las clases de cosas que le importan a tu sistema, y de cómo se relacionan. Antes la escribía una persona, a mano. Aquí la propone el modelo. Y tú la revisas.
+¿Para qué sirve? Para el segundo paso: sacar hechos del chat, pero solo con esas relaciones. Nada de texto libre.
+De ciento veinte mensajes quedan siete hechos. Rafa llega a las ocho y media. Kike lleva el balón. El Güero falta. Todo lo demás era plática.
+Cada hecho es una flecha entre dos cosas. Y muchas flechas juntas son un grafo de conocimiento.
+Ahora, la misma pregunta de la clase once: ¿quién llega tarde, y quién lleva el balón? Capi ya no lee el chat. Le pregunta al grafo, por relación.
+Cuatrocientos veinticuatro tokens. Leyendo el chat fueron casi dos mil setecientos.
+Y hay algo mejor que el ahorro: el grafo se puede revisar. Un hecho mal sacado es una flecha que alguien puede ver, y corregir.
+Una libreta guarda frases.
+Un grafo guarda quién, qué, y con quién. Pero antes hay que decidir qué cosas existen.

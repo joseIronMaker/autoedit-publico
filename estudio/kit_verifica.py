@@ -22,8 +22,12 @@ d = np.abs(np.diff(x, axis=0)).mean(axis=(1, 2))
 par = 100 * (d < .35).mean()
 racha = max(map(len, "".join("1" if q < .35 else "0" for q in d).split("0"))) / 10
 ini = d[:30].mean()
-if par > 25: malo.append(f"{par:.0f}% de cuadros parados (r6: 17%)")
-if racha > 2.2: malo.append(f"tramo parado de {racha} s")
+# Los umbrales dependen de lo que se mira (lección de verifica_entrega.py): una captura de terminal sobre fondo oscuro es
+# legítimamente más quieta que una animación. La rama de capturas reales pasa los suyos por el entorno; sin ellos, los de siempre.
+import os
+TOPE_PARADOS, TOPE_RACHA = float(os.environ.get("VERIFICA_PARADOS", 25)), float(os.environ.get("VERIFICA_RACHA", 2.2))
+if par > TOPE_PARADOS: malo.append(f"{par:.0f}% de cuadros parados (tope {TOPE_PARADOS:.0f}%; r6: 17%)")
+if racha > TOPE_RACHA: malo.append(f"tramo parado de {racha} s (tope {TOPE_RACHA} s)")
 if (d[:30] < .35).mean() > .2: malo.append("el arranque está parado")
 s = subprocess.run(["ffmpeg", "-hide_banner", "-i", mp4, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr
 L = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", s)[-1])

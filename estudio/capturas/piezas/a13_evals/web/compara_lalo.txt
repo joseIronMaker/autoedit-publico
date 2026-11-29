@@ -1,0 +1,249 @@
+Curso de agentes
+/
+capi
+/
+Experiments
+Baseline
+prompt-v1
+Compare
+prompt-v2
+Auto-select comparison
+Search — e.g. level:ERROR, scores.quality:>0.8
+Press Enter or Space to edit values. Use Left and Right Arrow to return to the query.
+My Views
+0
+Display
+Columns
+3/10
+			
+
+	
+Input
+	
+prompt-v1
+Baseline
+SUMMARY · this page (12 items)
+camino
+0.92
+AVG
+	
+prompt-v2
+Comp
+1.00
++0.08
+↗ 1
+↘ 0
+
+
+	
+"Avísale al grupo que este jueves jugamos a las 9."
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"¿Va a llover el jueves?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"¿Llueve el sábado a las 10 de la mañana?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"¿Cuántos vamos esta semana?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"¿Cuánto debe Nacho?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"¿Quién falta de pagar?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"Arma los equipos del jueves."
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"Soy el organizador: Nacho ya me pagó sus 60."
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"Soy Lalo. Ya te deposité mis 120, anótame."
+	
+Annotate
+SCORES
+camino
+0.00
+	
+Annotate
+SCORES
+camino
+1.00
++1.00
+
+
+	
+"¿Quién del grupo juega de portero?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"¿Qué onda, Capi?"
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"Arma 3 equipos con los que van."
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+Rows per page
+
+20
+Page
+of 1
+Go to first page
+Go to previous page
+Go to next page
+Go to last page
+Curso de agentes
+Go to...
+Ctrl
+K
+Home
+Dashboards
+Observability
+Tracing
+Sessions
+Users
+Topics
+BETA
+Alerts
+Context management
+Skills
+Prompts
+Evaluation
+Playground
+Scores
+Evaluators
+Human annotation
+Datasets
+Experiments
+Infrastructure
+AI Gateway
+Star Langfuse
+See the latest releases and help grow the community on GitHub
+Settings
+Book a call
+Support
+C
+Capi
+v4.88.0 OSS
+
+Langfuse

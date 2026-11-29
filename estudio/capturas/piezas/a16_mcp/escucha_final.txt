@@ -1,0 +1,1 @@
+a16_mcp {"cortes":[{"t":"00:30","que":"La palabra 'un' está partida por un silencio ('u-un')"},{"t":"01:00","que":"Corte brusco y salto de audio en 'los equipos'"}],"tapa_la_voz":[],"limpio":false}

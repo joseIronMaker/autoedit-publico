@@ -1,0 +1,16 @@
+Le pido una sola cosa: arma los equipos del jueves.
+Y para hacerlo, el modelo trabaja tres veces.
+Mira por qué.
+Primera vuelta. Razona: lo primero es saber quiénes van. Y actúa: pide la lista.
+Observa el resultado. Van diez.
+Segunda vuelta. Con la lista enfrente, razona otra vez, y ahora sí actúa: pide armar dos equipos.
+Observa. Ahí están los equipos.
+Tercera vuelta. Ya no le falta nada. Responde.
+Lo que ves ahí es el resumen que entrega el propio modelo de lo que pensó. Sale en inglés, aunque le hablé en español.
+Razonar, actuar, observar. Y otra vez.
+A esto se le llama ReAct: de reason y act, razonar y actuar. Lo propuso un artículo de dos mil veintidós, y la idea era intercalar las dos cosas: pensar un poco, hacer un poco, y volver a pensar con lo que encontraste.
+Fíjate en lo que eso significa. El agente no trae un plan completo desde el principio. Decide el siguiente paso cuando ve cómo salió el anterior.
+Por eso puede con tareas que nadie le explicó paso por paso.
+Y por eso cada paso cuesta: en cada vuelta, el modelo vuelve a leer todo lo anterior.
+Un agente no adivina el camino.
+Lo va descubriendo, una vuelta a la vez.

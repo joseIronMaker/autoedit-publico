@@ -1,0 +1,83 @@
+{
+  "nivel_vs_listón_0a10": 5.5,
+  "primer_segundo": "No detiene el pulgar en un feed generalista. Una ventana de terminal negra con código Python estático es árida y ahuyenta a cualquiera que no esté ya buscando un tutorial. El Video 1 abre con movimiento físico, chispas, luz volumétrica y contraste de color inmediato. Al Video 2 le falta un gancho visual cinético en el segundo 00:00.",
+  "momentos_que_funcionan": [
+    {
+      "t": "00:26-00:48",
+      "que": "El diagrama conceptual con tarjetas físicas color crema ('MODELO' vs 'TU PROGRAMA') y el contador de vueltas en el centro. Es el único tramo con verdadera dirección de arte y diseño de movimiento que traduce una abstracción en algo tangible."
+    },
+    {
+      "t": "01:07-01:10",
+      "que": "El barrido rápido de cajas naranjas resaltando 'solo', 'clima' y 'while True' al ritmo de la frase 'Un modelo, herramientas y un ciclo'. Sintetiza visualmente el código sin obligar a leerlo todo."
+    }
+  ],
+  "momentos_donde_se_iria": [
+    {
+      "t": "00:06-00:20",
+      "por_que": "14 segundos mirando una terminal estática esperando que salga un párrafo de texto plano. En TikTok/Reels esto es tiempo muerto visual.",
+      "arreglo": "No muestres la escritura en tiempo real en la consola. Haz zoom directo a la pregunta y estampa un sello visual o tarjeta roja que diga 'SIN ACCESO A INTERNET / SOLO TEXTO' en 4 segundos máximo."
+    },
+    {
+      "t": "00:49-00:56",
+      "por_que": "Vuelve a la terminal con una fuente diminuta para mostrar exactamente lo mismo que acabas de explicar de forma brillante con el diagrama de tarjetas.",
+      "arreglo": "Elimina este regreso a la consola o intégralo dentro del mismo lenguaje visual de las tarjetas (ej. la terminal escupiendo los datos en grande sobre las tarjetas)."
+    },
+    {
+      "t": "01:11-01:15",
+      "por_que": "Insertar una captura de pantalla blanca del blog de Anthropic en inglés rompe toda la estética oscura del video, deslumbra y nadie alcanza a leer el párrafo subrayado en 4 segundos.",
+      "arreglo": "Redibuja el esquema de Anthropic con tu propio sistema gráfico oscuro y traduce la cita clave en tipografía gigante."
+    }
+  ],
+  "ritmo_visual": "Plano y demasiado dependiente de una sola composición (la ventana cuadrada en el centro superior y subtítulos abajo). El Video 1 cambia de encuadre, distancia focal e iluminación cada 3-4 segundos. El Video 2 es una grabación de pantalla embellecida; salvo por el diagrama del 00:26, no hay trabajo de cámara (zooms dramáticos, paneos sobre el código, profundidad).",
+  "sincronia_voz_imagen": [
+    {
+      "t": "00:06-00:09",
+      "problema": "La voz dice 'Para entenderlo, mira primero lo que un modelo no puede hacer', pero en pantalla solo vemos cómo se teclea 'python lecciones/01_agente.py'. La acción visual es burocrática, no ilustra la frase."
+    },
+    {
+      "t": "01:18-01:22",
+      "problema": "La voz usa una gran metáfora visual: 'Es el mismo modelo, con manos, y con permiso de dar otra vuelta'. En pantalla solo hay un rectángulo naranja estático sobre texto de terminal. Desperdicio total de una oportunidad de animación."
+    }
+  ],
+  "legibilidad_en_celular": [
+    {
+      "t": "00:12-00:20",
+      "problema": "El bloque de texto de la terminal tiene ~55 caracteres por línea. En la pantalla de un teléfono a distancia normal es ilegible sin forzar la vista, y compite con los subtítulos inferiores."
+    },
+    {
+      "t": "01:11-01:15",
+      "problema": "El texto del artículo de Anthropic y su diagrama interno son microscópicos en formato vertical."
+    },
+    {
+      "t": "01:24-01:27",
+      "problema": "La salida del comando 'ls lecciones/' a tres columnas tiene texto demasiado pequeño para escaneado rápido; además, la tercera columna ('10_permiso.py', etc.) queda cortada por el borde derecho de la ventana."
+    }
+  ],
+  "sonido": {
+    "musica": "Beat electrónico funcional y discreto, pero plano. No tiene cambios de intensidad ni cortes dramáticos que marquen los giros de la explicación (como sí hace el Video 1 en 00:14 o 00:50).",
+    "efectos": "Ausencia crítica de diseño sonoro (SFX). Las cajas naranjas, las tarjetas de 'MODELO', las flechas del ciclo y el tipeo en consola ocurren en absoluto silencio. En el Video 1 cada chispazo, brazo robótico y aparición de texto tiene peso acústico.",
+    "mezcla": "La voz está limpia y bien comprimida al frente, pero al no haber efectos de sonido, se siente desconectada de lo que ocurre en la imagen.",
+    "problemas": [
+      {
+        "t": "00:26-00:47",
+        "que": "Las tarjetas y flechas entran y rotan sin ningún 'whoosh', 'click' o golpe sordo que les dé fisicalidad."
+      },
+      {
+        "t": "00:06-00:09",
+        "que": "Se escribe un comando en la terminal sin sonido de teclado mecánico o pitido de ejecución."
+      }
+    ]
+  },
+  "guion": {
+    "claridad": "Sobresaliente. La explicación desmitifica el concepto de 'agente' con una precisión pedagógica impecable ('El modelo no ejecuta nada. Solo pide').",
+    "afirmaciones_dudosas": [
+      "Ninguna técnica; el código y la lógica expuestos son 100% precisos."
+    ],
+    "final": "Funciona bien como cierre de lección 1 y gancho de curso ('Todo empieza aquí' regresando al while True), pero visualmente se queda sin fuerza por no hacer un zoom extremo a esa línea de código."
+  },
+  "tres_cambios_de_mayor_impacto": [
+    "Romper el encuadre estático de la terminal: usar cámara virtual 2.5D para hacer zooms agresivos a las líneas de código exactas que se mencionan, desenfocando el resto, para que sea legible en móvil y tenga dinamismo cinematográfico.",
+    "Añadir diseño sonoro (foley/SFX) a toda la interfaz: sonidos táctiles de papel/cartón para el diagrama de las tarjetas (00:26), clicks sutiles al activarse los recuadros naranjas y sonido de teletipo/teclado rápido en las salidas de consola.",
+    "Extender el lenguaje visual de las tarjetas (00:26-00:48) al resto del video: que el código y la terminal no sean texto plano, sino bloques que interactúan físicamente con esas tarjetas, eliminando la captura de pantalla blanca de Anthropic (01:11) y los tiempos muertos de lectura en consola (00:10-00:20)."
+  ]
+}

@@ -1,0 +1,15 @@
+En Japón hay una fábrica donde robots construyen robots, con la luz apagada.
+Es de Fanuc. Trabaja así desde dos mil uno, hasta treinta días seguidos sin supervisión.
+Le dicen fábrica oscura.
+Y en dos mil veintiséis, la palabra de moda entre programadores es esa misma: fábrica. De software.
+Funciona como una banda. Por un lado entra un pedido, escrito en palabras.
+Un agente lo ordena. Otro escribe el plan. Otro escribe el código. Otro lo revisa. Otro lo prueba.
+Y por el otro lado sale un programa.
+Así describe Warp la suya, y ya la ofrece a otras empresas. Factory y Augment tienen la propia. StrongDM publicó las reglas de la suya.
+Y la idea ni siquiera es nueva.
+En mil novecientos sesenta y ocho, un ingeniero de General Electric ya pedía una fábrica de software. Un año después, Hitachi abrió la suya.
+Pero en aquellas bandas había programadores.
+Lo nuevo es quién está en la banda.
+¿Y las personas? El fundador de Warp se lo escribió a su equipo: nuestro trabajo ya no es escribir código.
+Ya no construyen el producto.
+Construyen la fábrica que lo construye.

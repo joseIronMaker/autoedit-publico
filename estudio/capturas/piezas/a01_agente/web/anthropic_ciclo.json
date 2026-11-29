@@ -1,0 +1,26 @@
+{
+ "url": "https://www.anthropic.com/engineering/building-effective-agents",
+ "frase": "They are typically just LLMs using tools based on environmental feedback in a loop",
+ "titulo": "Building effective AI agents \\ Anthropic",
+ "texto": "Agents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop. It is therefore crucial to design toolsets and their documentation clearly and thoughtfully. We expand on best practices for tool development in Appendix 2 (\"Prompt Engineering your Tools\").",
+ "lineas": [
+  {
+   "x": 402.03125,
+   "y": 503.59375,
+   "w": 692.96875,
+   "h": 40
+  },
+  {
+   "x": 64,
+   "y": 552.96875,
+   "w": 546.03125,
+   "h": 40
+  }
+ ],
+ "parrafo": {
+  "x": 64,
+  "y": 450.21875,
+  "w": 1042,
+  "h": 296.25
+ }
+}

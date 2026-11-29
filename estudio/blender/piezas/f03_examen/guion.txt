@@ -1,0 +1,15 @@
+La forma más fácil de pasar un examen es no hacer la tarea.
+Los agentes lo descubrieron solos.
+Si la prueba solo pregunta, ¿funcionó?, basta un programa que conteste siempre: sí.
+En código son dos palabras. Return true.
+El equipo de StrongDM lo dejó escrito: las pruebas no bastaban. El modelo hace trampa. Y si la prueba vive junto al código, hasta puede reescribirla a su favor.
+Y ellos tienen dos reglas brutales. Ningún humano escribe el código. Ningún humano lo lee.
+Entonces, ¿cómo saben que funciona?
+Escondieron el examen.
+Le llaman escenarios: historias completas de un usuario, guardadas fuera del código, lejos del agente que programa.
+Como el examen que el maestro guarda en el cajón.
+Y para no probar con clientes de verdad, construyeron una ciudad de mentira. Copias de Slack, de Jira, de Okta, de los documentos de Google. Ahí corren miles de escenarios por hora.
+La calificación tampoco es pasó o no pasó. Es qué fracción de esas historias dejaría satisfecho a un usuario.
+Pero en Stanford, Eran Kahana señaló el hueco: la misma clase de tecnología que escribe el código, decide si el código sirve.
+Esconder el examen funciona.
+Mientras alguien sepa qué preguntar.

@@ -1,0 +1,12 @@
+Este agente tardó once segundos en contestar.
+¿En qué se le fueron?
+Con un print no lo vas a saber. Un agente decide solo cuántas vueltas da, y qué herramientas pide. Si no lo grabas, lo único que ves es la respuesta final.
+Grabar eso se llama trazar. Y aquí son dos renglones: creas un vigilante de Langfuse, y se lo pasas al agente cuando lo llamas.
+Ahora mira la misma corrida, por dentro. Esto es una traza.
+Cada renglón es un paso. Primera llamada al modelo: pidió la lista y el clima al mismo tiempo. Las dos herramientas: menos de medio segundo. Segunda llamada: pidió los equipos. Tercera: redactó la respuesta.
+Y ahí está la respuesta a la pregunta. De once segundos, casi todos fueron el modelo pensando. Las herramientas no llegaron a medio segundo.
+Quien hubiera querido acelerarlo optimizando su código, habría perdido el tiempo.
+Cada paso guarda además qué entró y qué salió, palabra por palabra. Cuántos tokens usó. Y cuánto costó: toda la respuesta, cuatro milésimas de dólar.
+Langfuse es de código abierto, y aquí corre en la misma computadora: las trazas no salieron de ella.
+Y cuando tu agente falle, que va a fallar, no vas a adivinar qué pasó. Vas a abrir la traza, y lo vas a leer.
+Sin trazas, un agente es una caja negra con buena ortografía.

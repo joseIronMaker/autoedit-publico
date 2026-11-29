@@ -1,0 +1,17 @@
+Tres mil cambios en un mes. Los mandó a producción una sola persona.
+Se llama Lauren Tan, y trabaja en el equipo de Grok Bot.
+Su equipo completo metió once mil ese mes, hechos con agentes.
+Y hubo que deshacer más o menos uno de cada doscientos.
+Su plática se llama: todo el código es basura, menos el mío.
+¿El truco? No es leer más rápido.
+En las fábricas de coches hay una idea vieja. En Toyota le dicen poka-yoke: a prueba de errores.
+La pieza solo entra de una forma. No dependes de que alguien se acuerde.
+Ella hizo eso con el código.
+Cada regla del equipo dejó de ser un comentario, o un documento que nadie lee, y se volvió una revisión automática.
+Si el agente la rompe, la máquina lo frena, y le dice cuál es el problema.
+Prohibieron casi todos los comentarios. Lo que importa vive en reglas que se ejecutan solas.
+Dos avisos honestos.
+Ese uno de cada doscientos cuenta lo que se deshizo, no lo que se corrigió después.
+Y a ella le tomó seis meses confiar en ese ritmo.
+No revisa cada pieza.
+Construyó una banda donde la pieza mala no cabe.

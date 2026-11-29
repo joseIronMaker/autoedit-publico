@@ -1,0 +1,13 @@
+Se cayó el servicio del clima. Y el agente siguió insistiendo. Veintiún intentos.
+Nadie le puso un alto. Y cada intento es una llamada al modelo, que se paga.
+Un agente decide solo cuántas vueltas da. Eso lo hace útil. Y eso mismo lo hace peligroso.
+Primer límite: un tope de vueltas. Es una línea. Con el tope en cuatro, el mismo agente, con la misma herramienta caída, se detuvo al cuarto intento.
+Segundo límite. La clase pasada, el pago de oídas se arregló con el prompt. Pero un prompt es una petición. El modelo casi siempre la cumple. Casi.
+Así que la regla también va en código: anotar un pago necesita el permiso de una persona.
+Mismo mensaje: ya te deposité, anótame. Y aquí el prompt ni siquiera trae la regla. El modelo intenta anotarlo. Y el grafo lo detiene: en pausa, esperando al organizador. Pagos anotados: ninguno.
+Lo que pides en el prompt es una sugerencia. Lo que escribes en código, se cumple.
+Y con eso, Capi ya se sostiene solo. Mira lo que lleva. Un modelo y sus herramientas. Un hilo para cada conversación. Una libreta para lo que aprende. Permiso para gastar. Y un tope de vueltas.
+Catorce clases. Y en el centro sigue el mismo ciclo del primer día.
+Un agente no es un modelo más listo.
+Es todo lo que le pones alrededor.
+Y todavía falta lo de afuera: con quién habla, y de qué hay que cuidarlo.

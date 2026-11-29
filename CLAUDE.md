@@ -17,6 +17,99 @@ José lo aprobó con el capítulo 3 de «Cómo aprende una máquina»: "es una j
 Referencia de nivel: `estudio/remotion/src/serie/c03/Pieza.tsx`. Listón externo: `scratchpad/_referentes/fuente/r6.mp4`
 y `r2.mp4`. Y lo que José oyó y yo no: pausas a media palabra, finales en suspenso. Por eso existe `kit_escucha.py`.
 
+## Rama de capturas reales: `estudio/capturas/` (28-nov-2026)
+
+Para explicar algo que EXISTE (una herramienta, un proyecto, un sistema). José, al pedir la serie de su fábrica de software:
+**"no uses blender, usa cosas reales, capturas reales"**. Todo lo que se ve es una captura: sesiones de terminal grabadas en
+un pty y reproducidas en xterm.js, páginas fotografiadas con Chrome sin ventana, la interfaz real de Claude Code. Encima solo
+van el marco, un rótulo de procedencia, el resalte y una frase. Método y trampas: skill `capturas-reales` y
+`estudio/capturas/series/pordentro/biblia.md`.
+- Serie «La fábrica por dentro» (`series/pordentro/`, 7 capítulos `p01`…`p07`): la fábrica de José (`~/factory`) por dentro y,
+  al final, el mini producto `~/tiktok/reta`, que la fábrica construyó de verdad mientras se grababa.
+- `estudio/capturas/termina.sh <id>` renderiza, mezcla, verifica y entrega. Un render de Remotion a la vez.
+- La puerta (`kit_verifica.py`) acepta topes por entorno (`VERIFICA_PARADOS`, `VERIFICA_RACHA`): una captura sobre fondo oscuro
+  es más quieta que una animación. Referencia medida: el tutorial de pantalla que José aprobó (uo-plataforma) da 73% de cuadros
+  «parados»; estos capítulos, entre 21% y 51%. El arranque se exige igual que a todos.
+- En esta máquina no hay `/usr/bin/google-chrome`: Remotion usa el navegador que descarga (`remotion browser ensure`), y
+  `estudio/remotion/tira_capturas.mjs` es la hoja de contacto que no lo cablea.
+- **Serie «Curso de agentes»** (`series/agentes/`, 20 clases `a01`…`a20`, 29-nov-2026; de la 15 a la 20: guardarraíles, MCP,
+  A2A, ontología y grafo, RAG y el servicio): la primera MIXTA. La captura es la
+  prueba y el dibujo entra solo donde no hay nada que capturar (`Curso.tsx`: `ciclo` y `pila`; rotulados «dibujo · …»). El código
+  que se enseña es real y vive fuera del repo, en `~/tiktok/curso-agentes` (el agente «Capi», LangGraph + Langfuse local con
+  Docker). Las corridas se graban en 54 columnas y el código en 64; las clases con mensajes son pláticas («tú ›»).
+  `series/agentes/biblia.md` tiene el arco y las trampas; `encargo.md`, el reparto a agentes con el guion gráfico de cada clase;
+  `graba.py`, las recetas de grabación; `oye.py`, cómo sonó un término en la voz; `fila.sh`, los renders uno a la vez.
+  Las corridas llaman al modelo y cambian de una grabación a otra: **la voz se escribe con la captura enfrente** y, si se
+  regraba, se relee el guion. Langfuse local (2 GB) se apaga antes de renderizar.
+- **WSL SE CAE SI C: SE LLENA** (29-nov-2026, dos veces montando esa serie con varios agentes): Windows mata la máquina virtual
+  sin un solo error en el journal. Lo llenaban los ~900 MB que cada hoja de contacto dejaba en `/tmp` (Remotion copiaba todo
+  `public/`; ahora `tira_capturas.mjs`, `arranque.sh` y `termina.sh` usan `kit/publico_minimo.sh` y borran al salir) y la caché
+  de archivos de Linux, que le quita RAM a Windows hasta que su archivo de paginación crece en C:. `estudio/guardia_wsl.sh`
+  corre por cron cada minuto: limpia temporales, mata Chrome huérfanos, suelta la caché (`suelta_cache.py`, sin root) y FRENA
+  los trabajos pesados si C: baja de 2.5 GB. Antes de paralelizar, mirar `~/.local/state/guardia_wsl.log`. Borrar dentro de
+  WSL no le devuelve espacio a Windows hasta compactar el VHDX (`wsl --shutdown` + `diskpart` → `compact vdisk`).
+
+## Rama Blender del estudio: `estudio/blender/` (21-nov-2026)
+
+**ESTILO RECHAZADO por José el mismo día** ("lo tuyo está horrible"): la pieza r01 era gráfica minimalista
+(primitivas + emisión sobre negro). Lo que él llama "hacerlo con Blender" es el nivel de los cortos de Blender
+Studio («Charge»: personajes con rig, sets modelados, niebla, contraluz). El lanzador, el kit y los datos sirven;
+el LOOK de r01 no es referencia de nada. Tampoco quiere los personajes de esos cortos (se descargó el rig CC-BY de
+Einar a `%LOCALAPPDATA%\autoedit-blender\assets\einar` y lo descartó): pide ese NIVEL de acabado con contenido propio.
+Su orden después: "no me digas que no… hazlo posible con puro código, la mejor calidad posible".
+**Receta que subió el nivel (pieza `r02_riemann`, pendiente de su visto bueno):** modelar SUPERFICIE DURA (robot de piezas
+rígidas, nave industrial) en vez de personajes orgánicos; biseles reales en todo (`kit_bl.bloque/cilindro`), materiales de
+foto CC0 de Poly Haven proyectados en caja sin UV (`polyhaven.py` + `kit_bl.mat_ph`, charcos incluidos), pintura gastada
+procedural (`pintura`), niebla volumétrica de EEVEE (`niebla`, densidad ~0.008: a 0.016 se ve lechoso), focos colgantes,
+contraluz con `volume_factor` bajo, polvo como motas diminutas, foco corto (`foco_camara`) y bloom. 1080×1920 a 96 muestras:
+~5 s por cuadro. El robot se anima por jerarquía de vacíos (`posa`), sin pesar mallas.
+- Los números se leen en rótulos en BANDERA hacia el pasillo; pintados en la cara del pilar se ven de canto.
+- **José, viendo r02: "se ve hermoso, pero ¿qué tiene que ver el robot con Riemann?… que se entienda bien el tema, no amarrado
+  a los modelos".** La explicación manda. De ahí sale `r03_riemann`: cuatro decorados y cada uno explica UNA cosa (monolito =
+  17 millones de líneas; nave = primos encendidos; escalera = contar primos, armada con ondas; valle = ln|zeta| real con los
+  ceros como pozos en línea). El robot solo aparece donde significa algo (las computadoras revisando cero por cero).
+  Regla: ningún personaje u objeto entra al plano sin un papel en la explicación, por bonito que salga.
+- Decorados separados: `K.decorado("nombre")` antes de construir y `K.ve_decorado(col, bool)` por plano; uno apagado no cuesta.
+- La voz y la música piden `api_version="v1beta"` con google-genai 3.x (ver `estudio/config.py`); la clave vive en `.env`.
+- faster-whisper 1.2 truena con PyAV 19 (`metadata_errors`): fijar `av<17`. Y `kit_sonido.cierra` ya tolera el loudnorm de ffmpeg 8.
+- Mezcla: los golpes de corte van EN la pausa (0.3 s antes de la frase) y a ganancia ≤ 0.5; a 0.7-1.0 justo en la palabra,
+  `kit_escucha` reportó seis frases tapadas.
+- OJO al revisar: la vista previa de un PNG grande llega posterizada (bandas en la niebla que NO están en el archivo).
+  Antes de "arreglar" bandas, mirar un recorte en JPG o contar colores.
+- Investigado el 21-nov-2026: Gemini no genera mallas 3D. Imagen→3D local no cabe en 8 GB con texturas según los repos
+  oficiales (TRELLIS.2 pide 24 GB; Hunyuan3D-2.1, 21 GB para texturas y su licencia excluye UE/RU/Corea). UniRig (MIT)
+  sí corre en 8 GB pero solo hace rigging. De pago: Tripo Pro ~$20/mes (3,000 créditos, uso comercial), a confirmar.
+- **Los cuadros PNG de un final pesan 15-18 GB por pieza y viven en C:** (22-nov-2026: seis finales en fila llenaron el disco
+  y el tercero murió con "cannot save"). `fila_fabrica.sh` borra la caché de cada pieza al entregarla; hacer lo mismo en cualquier fila.
+- **Una fila de renders es UN script** (`estudio/blender/fila_fabrica.sh`). Encadenar esperas con `pgrep -f termina.sh` se traba:
+  el que espera lleva ese mismo texto en su línea de comando y todos se esperan entre sí (dos horas perdidas el 21-nov).
+- Con 4-5 Blender a la vez la RTX de 8 GB se llena y todo cae a ~2 cuadros/min. Un render final y, como mucho, una tira suelta.
+- Serie «La fábrica sin luz» (`estudio/blender/series/fabrica/`): mundo compartido `mundo.py`, `encargo.md` para repartir capítulos
+  a agentes (primero uno propio, como en `/crear-serie`). José vio el borrador de f01: "qué calidad, 10 de 10, sigue así".
+Medido también: Cycles OptiX con niebla volumétrica, 1080×1920 a 96 muestras, 19 s por cuadro.
+
+Mismo método (idea, guion, voz, alineación, sonido, verificación); lo único que cambia es quién dibuja:
+Blender en vez de Remotion, para piezas que piden un objeto 3D con luz y reflejos de verdad.
+
+- Una pieza es `estudio/blender/piezas/<id>/escena.py` con `monta(K)` y `cuadro(K, t)` (función pura de t,
+  igual que `dibuja(ctx, t)`). Sin keyframes: así cualquier cuadro sale suelto y el render se reanuda.
+- `python estudio/blender/bl.py <id> tira 1 9.6 27` (hoja de contacto, ~10 s) · `foto <t>` · `render [--escala 50]`.
+- **El render va por el Blender de WINDOWS (5.2) llamado desde WSL.** MEDIDO en la RTX 5050, 1080×1920:
+  EEVEE 0.74 s/cuadro en Windows contra 26 s/cuadro con el Blender 4.5 de WSL (ahí no hay GPU para
+  dibujar y cae a software). Cycles: 3.1 s (Windows, OptiX) contra 10.4 s (WSL, CUDA). Ruta en `config.yaml → estudio.blender`.
+- Los cuadros van a `%LOCALAPPDATA%\autoedit-blender\<id>\<firma>_…` (disco de Windows). La firma es el hash de
+  escena + kit + tiempos + datos: si algo cambia, carpeta nueva; un cuadro viejo no se puede colar.
+- API de Blender 5.2 que ya no es la de los tutoriales: el compositor es `scene.compositing_node_group`
+  (no `scene.node_tree`), el Glare se configura por ENTRADAS (`inputs["Type"]`), el motor es `BLENDER_EEVEE`
+  y EEVEE no trae bloom (va en el compositor: `kit_bl.brillo`). Antes de usar algo nuevo, sondéalo con `dir()`.
+- AgX blanquea lo que emite fuerte: un ámbar a fuerza 7 sale blanco. Emisiones de 1.5-3 y que el brillo lo ponga el bloom.
+- Antes de la voz se anima con `provisional.py` (`tiempos.json` con `"provisional": true`); la voz real lo reemplaza.
+- Los datos de una pieza científica se CALCULAN (`datos.py` → `datos.npz`), no se dibujan a ojo. En r01: los ceros de
+  zeta, la fórmula explícita de Riemann y ln|zeta| con mpmath, comprobados contra la cuenta real de primos.
+- En esta máquina (usuario `josec`) no hay `sudo` ni ffmpeg de sistema: ffmpeg/ffprobe viven en `.venv/bin`
+  (paquete `static-ffmpeg`), así que los kits se corren con el venv activado. Y ~130 archivos del motor viejo
+  traen `/home/jose/tiktok` cableado: no corren aquí sin corregir la ruta.
+
 Todo lo que sigue describe el motor anterior (`autoedit/`). Sus reglas de formato (duraciones,
 beats, conteos, hook obligatorio) NO atan al motor nuevo; sus reglas de honestidad y sus trampas
 técnicas medidas (WSL2, Remotion, Chrome huérfano, TikTok Studio) siguen vigentes. Los videos,
