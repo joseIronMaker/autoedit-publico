@@ -7,6 +7,7 @@
 import React from "react";
 import { azar, clamp, ease, lerp, prog, resorte, smooth } from "../kit";
 import { CapaCurso } from "./Curso";
+import { CapaAnim } from "./anim/Anim";
 
 const FONDO = "#0a0b0e", LUZ = "#EDEAE3", ACENTO = "#E0623F";
 const PAPEL = "#E6E0D2", PAPEL2 = "#CFC7B6", TINTA = "#1c1e24";
@@ -233,4 +234,4 @@ const NoHay: React.FC<Props> = ({ g, t, mono }) => {
   );
 };
 
-export const Capa: React.FC<Props> = (p) => (p.g.tipo === "titular" ? <Titular {...p} /> : p.g.tipo === "riel" ? <Riel {...p} /> : p.g.tipo === "nohay" ? <NoHay {...p} /> : <CapaCurso {...p} />);
+export const Capa: React.FC<Props> = (p) => (p.g.tipo === "anim" ? <CapaAnim {...p} /> : p.g.tipo === "titular" ? <Titular {...p} /> : p.g.tipo === "riel" ? <Riel {...p} /> : p.g.tipo === "nohay" ? <NoHay {...p} /> : <CapaCurso {...p} />);

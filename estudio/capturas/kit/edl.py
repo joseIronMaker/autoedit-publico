@@ -275,6 +275,9 @@ class Pieza:
         # cada ficha que viaja y cada tarjeta que cae quedan en eventos.json, y `sonido_serie` les pone su roce y su toque.
         if tipo == "ciclo":
             self.ev.setdefault("fichas", []).extend(round(p[0], 3) for p in datos.get("pasos", []))
+        elif tipo == "anim":                                      # una escena animada trae sus propios sonidos, con los mismos tiempos
+            for k, v in (datos.get("sonidos") or {}).items():
+                self.ev.setdefault(k, []).extend(v)
         elif tipo == "pila":
             self.ev.setdefault("tarjetas", []).extend(round(x[0], 3) for x in datos.get("tarjetas", []) if x[0] >= t0)   # las que ya estaban no suenan
             self.ev.setdefault("fichas", []).extend(round(x[0], 3) for x in datos.get("envios", []))

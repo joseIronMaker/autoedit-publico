@@ -95,6 +95,21 @@ def capitulo(aqui, ident, pausas, musica_desde=0.0, cola=2.2, nivel_musica=-26.0
     for t in ev.get("tarjetas", []):                              # una tarjeta cae en la pila
         m.pon(t, tic(.025, 2400, 6500), .13)
         m.pon(t + .03, toc(410), .11)
+    # Las escenas animadas (curso de agentes, segunda versión): la máquina de escribir, los sellos, el papel y el teléfono.
+    for a_, b_ in ev.get("maquina", []):                          # la máquina teclea: golpes de tipo, más graves que una tecla
+        t = a_
+        while t < b_:
+            m.pon(t, toc(r.uniform(260, 380)), r.uniform(.07, .1), r.uniform(-.2, .2))
+            m.pon(t + .004, tecla(r), r.uniform(.05, .08))
+            t += r.uniform(.085, .14)
+    for t in ev.get("sellos", []):                                # un sello de goma cae sobre el papel
+        m.pon(t - .02, golpe(66, 38, .45, .14), .32)
+        m.pon(t, tic(.03, 1800, 5000), .12)
+    for t in ev.get("vuelos", []):                                # el papel viaja de un lado a otro
+        m.pon(t, soplo(.5, 700, 4800, .7), .09)
+    for t in ev.get("burbujas", []):                              # llega un mensaje al teléfono
+        m.pon(t, toc(880), .12)
+        m.pon(t + .06, toc(1320), .09)
     # La pista dura lo que dura: si el capítulo empieza muy adentro, la música se acaba antes que el video y se oye
     # como un corte (el crítico lo oyó en p03 y p04, que arrancaban en el segundo 44 y 62 de una pista de 120).
     pista = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",

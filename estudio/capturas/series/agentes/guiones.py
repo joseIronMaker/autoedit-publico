@@ -439,8 +439,29 @@ def voz(texto):
     return texto
 
 
+# Cada video se entiende SOLO (José, 29-nov-2026: "si conectas los videos no se entienden por separado"): el guion no puede
+# apoyarse en otra clase, y del ejemplo viejo (el futbol) no queda nada. «Clase N de 20» va solo en el copy, como etiqueta.
+DEPENDE = [r"\bclase (anterior|pasada|siguiente|que viene|\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b",
+           r"\bcomo (ya )?(vimos|dijimos|aprendimos)\b", r"\bya (lo )?(vimos|sabes)\b", r"\b(te )?acuerdas\b", r"\brecuerdas\b",
+           r"\bprimer día\b", r"\bvideo anterior\b", r"\bpróxim[oa] (video|clase)\b"]
+VIEJO = [r"\bcancha\b", r"\bcascarita\b", r"\bf[uú]tbol\b", r"\breta\b", r"\bCapi\b", r"\bportero\b", r"\bcooperacha\b"]
+
+
+def revisa_solo(guion):
+    """Lo que hace que este guion dependa de otro video o arrastre el ejemplo del futbol."""
+    fallas = []
+    for patron in DEPENDE + VIEJO:
+        for m in re.finditer(patron, guion, flags=re.IGNORECASE):
+            fallas.append(f"«{guion[max(0, m.start() - 25):m.end() + 25].strip()}»")
+    return fallas
+
+
 if __name__ == "__main__":
     for ident, (guion, copy) in C.items():
+        fallas = revisa_solo(guion)
+        if fallas:
+            print(f"{ident}: NO SE ENTIENDE SOLO, no se escribe -> " + " · ".join(fallas[:4]))
+            continue
         d = PIEZAS / ident
         d.mkdir(parents=True, exist_ok=True)
         (d / "guion.txt").write_text(guion, encoding="utf-8")

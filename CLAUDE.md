@@ -14,6 +14,18 @@ José lo aprobó con el capítulo 3 de «Cómo aprende una máquina»: "es una j
 5. `estudio/kit_termina.sh <id>`: render, integridad, movimiento, volumen, final cerrado, copy y escucha de cortes.
 6. Abrir los cuadros y mirarlos. Nada se da por bueno solo porque el comando terminó.
 
+**REGLA: CADA VIDEO SE ENTIENDE SOLO** (José, 29-nov-2026, al ver la primera versión del curso de agentes: "si conectas los
+videos no se entienden por separado"; y después: "que sea regla"). Vale para toda serie del canal: en TikTok cada video le
+llega a alguien que no vio los demás.
+- El problema del video se plantea en el primer segundo.
+- Cada término se explica ahí mismo, aunque otro capítulo lo explique mejor.
+- Nada de «como vimos», «en la clase N», «el mismo X del primer día».
+- El video cierra su propio problema.
+- Una serie puede compartir mundo (el mismo negocio, el mismo personaje), pero lo presenta en una frase en cada capítulo.
+- «Capítulo N de M» va solo como etiqueta.
+- Se verifica en el guion (`series/agentes/guiones.py → revisa_solo`) y en el video: Gemini lo ve solo, sin contexto, y dice
+  qué no entendió.
+
 Referencia de nivel: `estudio/remotion/src/serie/c03/Pieza.tsx`. Listón externo: `scratchpad/_referentes/fuente/r6.mp4`
 y `r2.mp4`. Y lo que José oyó y yo no: pausas a media palabra, finales en suspenso. Por eso existe `kit_escucha.py`.
 
