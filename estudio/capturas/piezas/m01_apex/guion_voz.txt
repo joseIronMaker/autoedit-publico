@@ -1,0 +1,16 @@
+Este carrito practicó ciento ochenta y dos horas de manejo. En seis minutos.
+Y no fue en una pista. Fue dentro de un simulador hecho con otra red neuronal.
+Es Ápex, el robot con el que competimos en el Torneo Mexicano de Robótica.
+Hoy ve el carril con una red, pero maneja con una fórmula ajustada a mano.
+En simulación, con el retraso que medimos en el robot, esa fórmula oscila en las curvas cerradas, pierde las líneas, y se sale.
+Para cambiar eso, primero lo reconstruimos: el robot en FreeCAD, y la pista del torneo en Gazebo.
+Y luego, tres redes. Una que ve, una que imagina, y una que maneja.
+La que ve recibe esta franja de piso, de veinte centímetros, y dibuja el camino más de un metro hacia adelante.
+En promedio se equivoca por menos de dos centímetros. El método actual, por más de cinco.
+La que imagina aprendió cómo responde el robot: cuánto gira de verdad cuando le pides girar.
+Con ella, simular es casi dos mil veces más rápido que el tiempo real.
+Y ahí dentro, la que maneja practicó por prueba y error, con quinientos doce carritos a la vez.
+Después la soltamos en Gazebo, donde nunca había practicado.
+Dio la vuelta completa con menos de un centímetro de error. La fórmula de siempre no terminó ninguna.
+Todavía es simulación, y a la velocidad más alta se salió una vez. Lo que sigue es el robot de verdad.
+Ciento ochenta y dos horas de práctica. Y ninguna en una pista.
