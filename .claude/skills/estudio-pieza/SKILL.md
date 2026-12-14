@@ -32,11 +32,27 @@ Medido en la cuenta el 2-nov-2026 sobre 177 publicaciones: **en los videos que a
 mayoría se va en el segundo 1 o 2**, y ven el final entre 0.3% y 3.7%. El problema está en el
 arranque y en que nada obliga a quedarse. Todos los referentes hablan desde el segundo 0.0.
 
+## Para quién es el guion
+
+José, 14-dic-2026: "queremos ganar amigos en redes que nos sigan y ayudarlos con lo que hacemos". Antes de la idea
+va la persona: quién lo va a ver, qué quiere y qué se lleva. Lo que construimos entra como prueba a su servicio, no
+como tema. Lee `ganar-amigos.md` (junto a este archivo) antes de escribir: trae las ocho preguntas y las treinta
+reglas de Carnegie traducidas a guion, con el antes y el después de nuestras propias piezas.
+
+- Arranca en algo que el que ve ya vive y a lo que dice «sí».
+- Ni una frase que critique o mire por encima a alguien.
+- Nosotros, poco y primero con nuestro error.
+- Pregunta y deja llegar; reconoce lo que acaba de entender.
+- El cierre le deja algo suyo y fácil de empezar.
+
+Todo guion pasa `python3 estudio/kit_guion.py <guion.txt>` antes de grabar la voz.
+
 ## El orden de trabajo
 
 1. **La idea antes que el tema.** Un tema es "embeddings". Una idea es "ChatGPT no sabe qué es
    un perro": se discute, se entiende en una frase y da ganas de saber el porqué. Si la idea
-   no incomoda ni sorprende, sigue buscando; no pases a escribir.
+   no incomoda ni sorprende, sigue buscando; no pases a escribir. Incomoda la idea, nunca la
+   persona: la sorpresa no se paga con el que ve.
 2. **Busca la imagen central.** ¿Qué objeto simple puede convertirse en toda la explicación?
    Una bola, una gota, una flecha, una lágrima dorada. Pregúntate cómo se transforma en vez de
    qué escenas tiene: lo que hace hipnótico a r6 es que el suelo evoluciona, no que cambie de plano.

@@ -6,7 +6,8 @@ José lo aprobó con el capítulo 3 de «Cómo aprende una máquina»: "es una j
 **Todo video o serie nueva se hace así**, con las skills `estudio-pieza`, `animar-con-codigo`,
 `voz-narradora` y `cuento-animado`, y los comandos `/crear-video` y `/crear-serie`.
 
-1. Una idea que incomode, no un tema; y una imagen central que se transforme.
+1. Una idea que incomode, no un tema; y una imagen central que se transforme. Incomoda la idea, nunca la persona:
+   el video parte de lo que quiere el que lo ve (regla «EL GUION ES PARA EL QUE VE», abajo).
 2. Guion escrito a mano y comprobado contra la fuente. La voz se graba en una toma y Gemini la escucha.
 3. Animación: código propio en `estudio/remotion/src/<pieza>/`. Sin esquema de escenas, `visual_type` ni plantillas.
    `kit.ts` y `marca.tsx` son herramientas, no moldes.
@@ -25,6 +26,23 @@ llega a alguien que no vio los demás.
 - «Capítulo N de M» va solo como etiqueta.
 - Se verifica en el guion (`series/agentes/guiones.py → revisa_solo`) y en el video: Gemini lo ve solo, sin contexto, y dice
   qué no entendió.
+
+**REGLA: EL GUION ES PARA EL QUE VE** (José, 14-dic-2026, con «Cómo ganar amigos e influir sobre las personas» de Dale
+Carnegie: "los videos deben estar orientados bajo estos principios en sus guiones; hemos trabajado mal, esto no ayuda a
+nadie", y "queremos ganar amigos en redes que nos sigan y ayudarlos con lo que hacemos"). Medido ese día sobre los 47
+guiones vivos (cálculo, curso de agentes, fábrica, f01/f02/artex/apex): pasaban 10. Hablábamos de lo que construimos.
+- El video arranca en lo que quiere o le duele al que ve, con algo a lo que diga «sí». No en «mi fábrica», «le di», «competimos».
+- Nada que critique, se queje o mire por encima: ni al que ve, ni a sus maestros, ni a «la mayoría» («casi nadie lo
+  explica», «nunca te dijeron», «tu tía»).
+- Lo nuestro entra como prueba a su servicio, y primero nuestro error. Más «tú» que «yo».
+- Se le deja llegar: preguntas antes que afirmaciones tajantes; se reconoce lo que acaba de entender; lo que se le
+  propone parece fácil de empezar.
+- Los últimos 15 segundos le dejan algo suyo: qué hacer mañana, qué preguntarse, o cómo mirar distinto algo de su vida.
+- No es adular ni ablandar la verdad, y el CTA sigue implícito. El rigor y «cada video se entiende solo» siguen igual.
+- Las 30 reglas del libro traducidas a guion y las ocho preguntas: `.claude/skills/estudio-pieza/ganar-amigos.md`.
+- BLOQUEANTE para todo guion nuevo o reescrito: `python3 estudio/kit_guion.py <guion.txt>`. Es un conteo; primero se lee.
+- Las piezas ya hechas se reorientan en `estudio/guiones_amigos.py` (deja `guion_amigo.txt` junto al original, sin
+  tocarlo). Regrabar voz y rehacer el video de una pieza lo decide José.
 
 Referencia de nivel: `estudio/remotion/src/serie/c03/Pieza.tsx`. Listón externo: `scratchpad/_referentes/fuente/r6.mp4`
 y `r2.mp4`. Y lo que José oyó y yo no: pausas a media palabra, finales en suspenso. Por eso existe `kit_escucha.py`.
@@ -345,6 +363,8 @@ de José) están en la raíz con sus `.autoedit/` ya generados.
   el hook, 1-2 necesidades reptilianas por tema, anclaje numérico, aversión a la pérdida,
   tiempo>dinero, CTA sin coerción (pie en la puerta, autonomía, propiedad), pregunta A-o-B
   con poder ("gana en comentarios"), detalle de re-watch. Detalle en skill `formato-viral-2026`.
+  **En `estudio/` manda «EL GUION ES PARA EL QUE VE» (14-dic-2026):** nada de miedo ni de pérdida a costa del
+  espectador; el ancla numérica y la autonomía sí siguen. (Lectura de Claude de la orden de José; él no lo dijo así.)
 - **Bucle de métricas**: tras 24h de cada publicación, leer TikTok Studio (skill
   `diagnostico-tiktok`) y volcar `resultados` a `experiments.jsonl`. Baseline video 1:
   187 views, FYP 84%, avg 8.9s/35s, caída en 0:02 → origen de la regla cold-open.

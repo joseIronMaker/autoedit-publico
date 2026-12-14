@@ -1,0 +1,17 @@
+Imagina que la pastelería es tuya, y te llega este WhatsApp: ¿tienen tres leches para el sábado? ¿Cuánto para veinte?
+¿Dejarías que lo contestara una inteligencia artificial? Aquí lo contesta Miga, un agente.
+Primero, mira qué hace un modelo solo.
+Un modelo es como esta máquina de escribir: lee texto, y escribe texto. Nada más.
+Le paso la pregunta, y contesta muy seguro: sí, para este sábado; seiscientos cincuenta pesos.
+Se lo inventó. No ve la agenda del horno, ni los precios.
+Ahora le doy dos herramientas: la agenda, y el catálogo.
+Y aquí está la parte que más confunde al principio: el modelo no ejecuta nada. Solo escribe qué quiere: la agenda del sábado, y el precio. Las dos cosas a la vez.
+Tu programa las ejecuta, y le devuelve los resultados: horno lleno; seiscientos noventa.
+Otra vuelta: el modelo lo lee, y decide: ¿ya puedo contestar, o me falta algo? Si le faltara algo, pediría otra vez.
+Ya no le falta nada. Así que contesta.
+Así se ve corriendo de verdad. Solo, dijo seiscientos cincuenta. Con herramientas: pide las dos cosas, recibe las dos, y contesta lo cierto.
+Este es el código. Un while: llama al modelo. Si pidió algo, lo ejecuta y le regresa el resultado. Si no pidió nada, termina.
+Eso es un agente: un modelo, herramientas, y un ciclo. Anthropic lo define casi igual: modelos usando herramientas en un ciclo.
+No es una inteligencia distinta. Es el mismo modelo, con manos, y con permiso de dar otra vuelta.
+Si entendiste ese while, entendiste el corazón de un agente.
+Y tu cliente se entera a tiempo: el sábado ya no cabe su pastel.
