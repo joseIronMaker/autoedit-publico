@@ -24,6 +24,11 @@ if (fs.existsSync(planos)) {
     fs.symlinkSync(path.resolve("public", u), path.join(pubTmp, u));
   }
   publicDir = pubTmp;
+} else if (!entrada.includes(`${path.sep}pordentro${path.sep}`)) {
+  // Una pieza dibujada por código no lee nada de `public` (solo `src/pordentro` usa staticFile): se le pasa una carpeta
+  // vacía. Sin esto el empaquetador copiaba los 860 MB de capturas para una hoja que no usa ninguna.
+  pubTmp = fs.mkdtempSync(path.join(os.tmpdir(), "tira_pub_"));
+  publicDir = pubTmp;
 }
 const serveUrl = await bundle({ entryPoint: entrada, publicDir });
 const limpia = () => { for (const d of [serveUrl, pubTmp]) if (d && d.startsWith(os.tmpdir())) fs.rmSync(d, { recursive: true, force: true }); };

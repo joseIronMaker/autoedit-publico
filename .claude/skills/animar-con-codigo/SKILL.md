@@ -52,6 +52,13 @@ fallos, no como termómetro. El termómetro es `estudio/kit_movimiento.py`.
 - **Lleno en celular.** Tiende a quedarte pequeño. Títulos de 100 px o más, etiquetas de 90, cámara
   cerca, y revisa que nada quede a menos de 104 px del borde derecho ni por debajo de y≈1590.
 
+## Acabado de luz (listón de José, 14-dic-2026)
+
+José mandó un video de Dot CSV con «la calidad que me gusta es esta». Lo que ese listón pide (un solo mundo, color con
+significado, trazos que emiten luz, profundidad, cámara que no para, datos que viajan por los cables) y cómo se adapta a
+vertical está en [acabado-luz.md](acabado-luz.md). El kit es `estudio/remotion/src/luz.tsx` y la prueba que lo usa entero,
+`src/serie/a01luz/Pieza.tsx`. Léelo antes de dibujar un diagrama, un sistema o cualquier cosa hecha de cajas y flechas.
+
 ## Trampas medidas en esta máquina
 
 - Sin GPU: **no uses `filter: blur()`, `drop-shadow()` ni `shadowBlur`** (tiran tiles y son lentos).
