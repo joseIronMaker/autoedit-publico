@@ -17,9 +17,24 @@
 # Windows, que crece cuando le falta RAM). Con C: casi lleno, eso es lo que la mata. Por eso el vigilante también suelta la
 # caché (`suelta_cache.py`, sin root) cuando pasa de 3.5 GB. El arreglo de fondo es de Windows: espacio en C: y, en
 # `.wslconfig`, `memory=8GB` y `[experimental] autoMemoryReclaim=dropCache`.
+#
+# 1-dic-2026: dos vigilantes a la vez se pausaban EL UNO AL OTRO. `pkill -STOP -f "$PESADOS"` no se pausa a sí mismo,
+# pero sí al pkill del otro vigilante, cuya línea de comando lleva el mismo patrón; los dos quedaban en T para siempre (uno
+# llevaba 73 min) y, al soltar, el `pkill -CONT` revivía esos pkill colgados, que volvían a pausar los renders recién
+# soltados. Por eso hay un solo vigilante a la vez (flock) y la señal va solo a procesos node/chrome (`senal`).
+# El freno por swap tampoco soltaba nunca: la swap que dejan los procesos dormidos no se libera aunque sobre RAM, así que
+# «swap < 1500» podía no volver a cumplirse. La swap ahora frena solo si además falta RAM.
+exec 7>/tmp/guardia_wsl.lock; flock -n 7 || exit 0
 LOG="$HOME/.local/state/guardia_wsl.log"; FRENO=/tmp/guardia_wsl.freno
 mkdir -p "$(dirname "$LOG")"
 PESADOS='chrome-headless-shell|remotion render|tira_capturas\.mjs|cast_cuadros\.mjs'
+senal() {  # senal STOP|CONT|9 [-n]: solo a los node y chrome del patrón, nunca a un pkill, pgrep ni shell
+  # Al soltar se despierta también lo que otra versión dejó pausado (p. ej. el `timeout` que envuelve el render).
+  local p c; for p in $(pgrep $2 -f "$PESADOS"); do
+    c=$(cat /proc/$p/comm 2>/dev/null)
+    case "$1:$c" in *:node|*:chrome*|CONT:timeout|CONT:bash) kill -$1 "$p" 2>/dev/null;; esac
+  done
+}
 
 libre_c=$(df -BM --output=avail /mnt/c 2>/dev/null | tail -1 | tr -dc 0-9); libre_c=${libre_c:-99999}
 mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
@@ -50,12 +65,15 @@ fi
 
 # 4 · el freno
 estado=ok
-if [ "$libre_c" -lt 2500 ] || [ "$mem" -lt 600 ] || [ "$swap" -gt 3000 ]; then
-  pkill -STOP -f "$PESADOS"; touch "$FRENO"; estado=FRENADO
-  [ "$mem" -lt 300 ] && pkill -9 -n -f chrome-headless-shell && estado="FRENADO+mata-chrome"
+if [ "$libre_c" -lt 2500 ] || [ "$mem" -lt 600 ] || { [ "$swap" -gt 3000 ] && [ "$mem" -lt 1200 ]; }; then
+  senal STOP; touch "$FRENO"; estado=FRENADO
+  if [ "$mem" -lt 300 ]; then
+    p=$(pgrep -n -f chrome-headless-shell); case "$(cat /proc/${p:-0}/comm 2>/dev/null)" in
+      chrome*) kill -9 "$p" 2>/dev/null && estado="FRENADO+mata-chrome";; esac
+  fi
 elif [ -e "$FRENO" ]; then
-  if [ "$libre_c" -gt 4000 ] && [ "$mem" -gt 2000 ] && [ "$swap" -lt 1500 ]; then
-    pkill -CONT -f "$PESADOS"; rm -f "$FRENO"; estado=SUELTO
+  if [ "$libre_c" -gt 4000 ] && [ "$mem" -gt 2000 ]; then
+    senal CONT; rm -f "$FRENO"; estado=SUELTO
   else
     estado=frenado
   fi
