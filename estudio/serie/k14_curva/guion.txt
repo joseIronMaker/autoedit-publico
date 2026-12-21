@@ -1,0 +1,15 @@
+En dos mil veinte, el mundo entero repetía: hay que aplanar la curva. Casi nadie sabía de dónde salía esa curva.
+Salía de unas ecuaciones de hace casi cien años.
+Divide una ciudad en tres grupos: los que se pueden contagiar, los enfermos, y los que ya se recuperaron.
+Nadie dice cuántos habrá mañana. Solo hay reglas de cómo cambia cada grupo hoy.
+Los contagios nuevos dependen de cuántos encuentros hay entre sanos y enfermos.
+Y cada día, una parte de los enfermos se recupera.
+Tres reglas de cambio, enredadas entre sí: un sistema de ecuaciones diferenciales.
+Lo dejas correr, y al principio los contagios se disparan.
+Pero cada contagiado es un sano menos. Los encuentros se agotan, la curva llega a su pico... y baja.
+¿Y aplanarla? Si la gente se encuentra menos, la regla cambia. El pico baja, y se estira.
+No se trata solo de cuántos se enferman, sino de que no se enfermen todos a la vez, y alcancen las camas.
+El modelo lo publicaron Kermack y McKendrick en mil novecientos veintisiete. Los de verdad son mucho más finos, pero el corazón es el mismo.
+No se puede predecir a cada persona.
+Pero sí cómo cambia una ciudad entera.
+Esa curva no era un dibujo. Era una ecuación diferencial.

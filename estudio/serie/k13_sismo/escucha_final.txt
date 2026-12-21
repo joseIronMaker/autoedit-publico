@@ -1,0 +1,1 @@
+k13_sismo {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": []}

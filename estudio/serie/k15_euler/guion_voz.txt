@@ -1,0 +1,16 @@
+Las redes neuronales más profundas, las de cientos de capas, por dentro hacen lo mismo que un método que Óiler publicó en mil setecientos sesenta y ocho.
+Mira estos puntos: dos espirales enredadas. Ninguna línea recta las puede separar.
+La red no las separa de golpe. Aprende otra cosa: en cada lugar, hacia dónde empujar un punto, tantito.
+Una flecha en cada lugar. Eso es una ecuación diferencial: no te dice dónde termina cada punto. Te dice cómo cambiar.
+¿Y cómo se resuelve? Como Óiler.
+Miras la flecha donde estás. Das un pasito hacia allá. Vuelves a mirar. Otro pasito.
+Como una hoja en un río: nunca conoce el mapa, solo la corriente que la empuja justo donde está.
+Con pasos grandes llegas rápido, pero te sales de la corriente.
+Con pasos chiquitos sigues el río... y tardas más.
+En una red profunda, cada capa es uno de esos pasitos: toma los puntos, y les suma un empujoncito.
+En dos mil quince, redes de ciento cincuenta y dos capas, armadas así, ganaron la competencia más famosa de reconocer imágenes.
+Y en dos mil dieciocho, un artículo lo llevó al extremo: una red que, en vez de capas, es directamente una ecuación diferencial.
+Paso tras paso, las espirales se desenredan... hasta que una línea recta basta para separarlas.
+Nadie le dijo a la red dónde poner cada punto.
+Solo aprendió una regla de cambio...
+y la siguió, paso a paso.

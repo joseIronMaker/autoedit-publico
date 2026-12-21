@@ -1,0 +1,15 @@
+Un submarino puede cruzar un océano sin ver nada, sin GPS, a cientos de metros bajo el agua... y saber dónde está.
+No mira. Suma.
+Sus sensores sienten cada empujón: cuánto acelera, hacia dónde gira. Con eso calcula qué tan rápido va en cada instante.
+Pero saber qué tan rápido vas no es saber dónde estás.
+Si fueras siempre igual, sería fácil: diez metros por segundo, durante cien segundos, mil metros.
+En una gráfica, eso es un rectángulo. La distancia es su área.
+Pero la velocidad nunca se queda quieta. La gráfica sube, baja, se tuerce.
+Así que la partes en rebanadas delgadas. Cada rebanada es casi un rectángulo. Sumas sus áreas.
+Rebanadas más delgadas, y el error se encoge. Infinitas, infinitamente delgadas: la distancia exacta.
+Esa suma se llama integral. La ese alargada que has visto en un pizarrón es eso: una ese de suma.
+La integral convierte qué tan rápido cambia algo, en cuánto cambió en total.
+Tiene su precio: cada pequeño error de los sensores también se suma.
+Por eso, cada tanto, el submarino corrige su posición con otra referencia.
+Pero durante horas, en la oscuridad total, hace lo mismo que la integral:
+juntar pedacitos... hasta saber dónde está.

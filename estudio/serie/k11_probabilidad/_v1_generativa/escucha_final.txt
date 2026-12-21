@@ -1,0 +1,1 @@
+k11_probabilidad {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": [{"t": "00:45.0", "que": "La palabra 'es' suena estirada o deformada artificialmente", "pasada": "sin los primeros 15 s"}, {"t": "01:15.0", "que": "La palabra 'montaña' tiene un fallo de velocidad, sonando estirada a la mitad", "pasada": "sin los primeros 15 s"}]}

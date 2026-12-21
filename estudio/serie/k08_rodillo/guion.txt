@@ -1,0 +1,15 @@
+Arquímedes necesitó un libro entero para medir el área de un pedazo de curva. Hoy se hace en un renglón. Y el secreto es un rodillo de pintura.
+Esta pared no es pareja: aquí es bajita, aquí es alta.
+El rodillo avanza y va pintando. ¿Qué tan rápido crece lo pintado?
+En cada pasito gana una franja delgada, y la altura de esa franja es la altura de la pared, justo ahí.
+Donde la pared es alta, lo pintado crece rápido. Donde es bajita, despacio.
+O sea: qué tan rápido crece el área... es la altura de la curva.
+Medir qué tan rápido cambia algo se llama derivar. Sumar lo que se acumula se llama integrar.
+Y el rodillo acaba de mostrar que son la misma operación, en sentidos contrarios. Una deshace a la otra.
+Se llama el teorema fundamental del cálculo. Y no le pusieron fundamental por presumir.
+Antes, cada área curva era un problema nuevo, para genios.
+Después, basta preguntar: ¿qué curva crece justo a este ritmo? Y el área sale casi sola.
+Newton y Leibniz lo entendieron cada uno por su lado, y se pelearon durante años por quién fue primero.
+Un rodillo, una pared.
+Lo que crece... y lo que se acumula.
+Son la misma cosa.

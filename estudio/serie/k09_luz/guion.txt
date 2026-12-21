@@ -1,0 +1,14 @@
+Tu recibo de luz te cobra una integral. Y no es una forma de hablar.
+En cada instante, tu casa jala cierta potencia. Se mide en watts.
+Un foco ahorrador: siete watts. El refri, cuando arranca: unos cien. La plancha: mil, mientras la usas.
+Dibuja esa potencia a lo largo del día, y sale una curva que sube y baja.
+Pero la compañía no te cobra la potencia. Te cobra la energía: potencia por tiempo.
+Mil watts durante una hora: un kilowatt hora. Eso es lo que dice tu recibo.
+Y como tu potencia nunca se queda quieta, hay que partir el tiempo en pedacitos, multiplicar la potencia de cada uno por lo que duró, y sumar.
+Pedacitos cada vez más delgados. Eso es una integral. El área bajo tu curva... es tu recibo.
+El medidor viejo, el del disquito que gira, la calcula solo: entre más potencia jalas, más rápido gira, y su contador va sumando las vueltas.
+Ese disquito es una máquina de integrar.
+Y mira esto: un foco de siete watts prendido todo el día gasta lo mismo que la plancha diez minutos. Formas distintas. La misma área.
+Cuando lees cuánta energía gastó entrenar una inteligencia artificial grande, es la misma cuenta: miles de computadoras jalando potencia durante semanas, sumadas en un área gigante.
+La compañía de luz no te cobra lo que usas en un momento.
+Te cobra el área.

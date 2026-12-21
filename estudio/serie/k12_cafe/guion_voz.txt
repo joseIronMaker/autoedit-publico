@@ -1,0 +1,15 @@
+Tu café se está enfriando ahora mismo, más o menos como dijo Isaac Newton. Y su ley no es la que crees.
+No te dice qué temperatura va a tener. Te dice qué tan rápido se enfría.
+Recién servido, a noventa grados, en un cuarto a veinte, pierde calor rapidísimo.
+Ya tibio, apenas se enfría. Cada vez más lento.
+La regla: qué tan rápido se enfría depende de cuánto más caliente está que el cuarto.
+Mucha diferencia, rápido. Poca diferencia, despacio.
+Fíjate qué raro. No dice la temperatura. Dice cómo cambia la temperatura... según la temperatura.
+Una ecuación así, que dice cómo cambia algo según cómo está, se llama ecuación diferencial.
+Resolverla es encontrar la curva que obedece esa regla en cada instante.
+Aquí es una curva que se desliza hacia los veinte grados, cada vez más despacio, sin llegar nunca del todo.
+Lo hermoso: no hace falta ver el futuro. Basta la regla y el punto de partida, y la curva entera ya está decidida.
+Con la misma idea se calcula cuánto dura un medicamento en tu sangre. Y los forenses estiman a qué hora murió alguien.
+Casi todo lo que cambia en el universo se escribe así.
+No con lo que es.
+Con cómo cambia.

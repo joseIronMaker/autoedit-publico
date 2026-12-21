@@ -1,0 +1,16 @@
+La regla de matemáticas que entrena a chat yi pi ti quizá la viste en la prepa. Y se entiende con tres engranes.
+Cuando el primero da una vuelta, el segundo da tres.
+Cuando el segundo da una vuelta, el tercero da dos.
+Si el primero da una vuelta, ¿cuántas da el último?
+Tres por dos. Seis.
+No hace falta ver toda la máquina. Basta saber cuánto empuja cada engrane al siguiente, y multiplicar.
+Eso es la regla de la cadena: si una cosa depende de otra, que depende de otra, el efecto total es la multiplicación de cada eslabón.
+Ahora imagina miles de millones de engranes. Al final sale un número: el error.
+Quieres saber cuánto girar cada engrane para que el error baje.
+Haces lo mismo, pero al revés. Empiezas por el error y vas multiplicando hacia atrás, eslabón por eslabón.
+Una sola pasada de regreso, y cada engrane sabe cuánto le toca moverse.
+Se llama retropropagación. En inglés, bak-propaguéishon.
+La hizo famosa un artículo de mil novecientos ochenta y seis, y hoy entrena a casi todas las inteligencias artificiales que usas.
+Por dentro no hay magia.
+Hay engranes.
+Y una multiplicación, viajando hacia atrás.

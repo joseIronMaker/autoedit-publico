@@ -1,0 +1,14 @@
+Tu velocímetro marca ochenta kilómetros por hora. Pero no has manejado ninguna hora. Ese número es de este instante.
+Y en un instante no avanzas nada. Cero metros, en cero segundos.
+Cero entre cero. Eso no es un número.
+Si te parece raro, vas bien: para contestar esa duda hubo que inventar una rama entera de las matemáticas.
+El truco es acercarse. Vas acelerando. Mide un segundo entero, y te sale un promedio de setenta y seis.
+Una décima de segundo: setenta y nueve punto seis.
+Una milésima: setenta y nueve punto nueve nueve seis.
+¿Ves hacia dónde va? El tiempo se encoge, la distancia también, pero su división se acerca a un número. Ochenta.
+Ese número, al que te acercas sin llegar nunca al cero, es la velocidad de un instante.
+Newton y Leibniz, cada uno por su lado, convirtieron ese truco en un método. Así nació el cálculo.
+Y ese número tiene nombre: la derivada. Qué tan rápido cambia algo, justo ahora.
+Cada inteligencia artificial que usas aprendió con esa misma pregunta, repetida miles de millones de veces:
+si muevo esta perilla tantito, ¿qué tan rápido cambia mi error?
+La próxima vez que mires tu velocímetro, vas a saber qué estás leyendo: una derivada.

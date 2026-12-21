@@ -1,0 +1,16 @@
+Cada palabra que te escribe chat yi pi ti pasa por un número muy raro: dos punto siete uno ocho.
+Y ese número salió de un banco.
+Imagina un banco que te paga cien por ciento de interés al año. Metes un peso, y al año tienes dos.
+Ahora pide la mitad a medio año, y la otra mitad al final. Lo que ganaste a medio año también gana. Terminas con dos pesos con veinticinco.
+Que te pague cada mes: dos sesenta y uno.
+Cada día: dos setenta y uno.
+Cada segundo, cada instante... y ya casi no sube. Se frena en dos punto siete uno ocho.
+Ese número se llama e. Jacob Bernuli se topó con él en mil seiscientos ochenta y tres.
+Lo especial: un dinero que crece así crece, en cada instante, a la velocidad de lo que ya tiene.
+Si mides qué tan rápido crece la curva de e, su derivada, te devuelve... la misma curva.
+Ahora, chat yi pi ti. Antes de cada palabra, o pedazo de palabra, le da un puntaje a cada opción. Puntajes feos: negativos, desordenados.
+Para volverlos probabilidades, eleva e a cada puntaje.
+Todo sale positivo, las mejores opciones se despegan, y al aprender, la derivada no estorba: es la misma curva.
+A ese paso le llamamos sóft-max.
+Un número que nació en un banco decide cada palabra que lees.
+Dos punto siete uno ocho.

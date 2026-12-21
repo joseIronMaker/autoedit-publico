@@ -1,0 +1,1 @@
+estudio/serie/k08_rodillo/final.mp4: parados 6.4% | mediana 1.29 | primeros 3 s 3.28 | tramo parado máx 0.5 s

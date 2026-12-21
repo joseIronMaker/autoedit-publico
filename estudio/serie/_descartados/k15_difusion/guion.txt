@@ -1,0 +1,14 @@
+Cuando una inteligencia artificial te dibuja una imagen, está resolviendo una ecuación diferencial. Con un método que Euler publicó en mil setecientos sesenta y ocho.
+Empieza con puro ruido. Estática, como la de una tele sin señal.
+La IA no sabe dibujar de golpe. Aprendió otra cosa: en cada punto, hacia dónde mover el ruido para que se parezca un poquito más a una imagen.
+Una flecha en cada lugar. Eso es una ecuación diferencial: no te da la imagen. Te dice cómo cambiar.
+¿Y cómo se resuelve? Como Euler.
+Miras la flecha donde estás. Das un pasito hacia allá. Vuelves a mirar. Otro pasito.
+Como una hoja en un río: nunca conoce el mapa, solo la corriente que la empuja justo donde está.
+Con pasos grandes llegas rápido, pero te sales de la corriente, y la imagen sale chueca.
+Con pasos chiquitos sale fiel... y tarda más.
+Por eso los programas que generan imágenes tienen una opción que se llama, literalmente, Euler. Y un número de pasos: veinte, treinta, cincuenta.
+En cada paso el ruido se acomoda un poquito. Unas manchas. Unas formas. Un rostro.
+Nadie guardó esta imagen en ningún lado.
+Existía solo como una regla de cambio...
+y apareció paso a paso, siguiendo la corriente.

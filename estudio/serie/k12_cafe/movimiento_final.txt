@@ -1,0 +1,1 @@
+estudio/serie/k12_cafe/final.mp4: parados 4.5% | mediana 0.95 | primeros 3 s 2.33 | tramo parado máx 0.6 s

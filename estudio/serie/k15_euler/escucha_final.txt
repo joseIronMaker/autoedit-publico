@@ -1,0 +1,1 @@
+k15_euler {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": [{"t": "00:45.0", "que": "El efecto de sonido tapa 'solo'.", "pasada": "sin los primeros 15 s"}, {"t": "01:16.0", "que": "La música y efectos de sonido tapan 'una red que, en vez de capas, es directamente una ecuación diferencial'.", "pasada": "sin los primeros 15 s"}]}

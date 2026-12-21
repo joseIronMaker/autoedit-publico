@@ -1,0 +1,17 @@
+Cualquier curva, vista muy de cerca, es una recta. Y sin esa idea, las inteligencias artificiales que usas no podrían aprender.
+Mira esta montaña. Su ladera se dobla por todos lados.
+Acércate. Más. Más.
+El pedacito que tienes enfrente ya casi no se dobla. Es una rampa.
+Y de una rampa sabemos todo: cuánto sube por cada paso que das. Su pendiente.
+La recta que roza la curva justo en tu punto tiene una pendiente, y esa pendiente se llama derivada.
+Te dice qué tan empinado está el suelo donde estás parado. Y hacia dónde es abajo.
+Pero tiene letra chiquita: la recta solo dice la verdad de cerca.
+Si le crees demasiado lejos, se despega de la montaña y te manda al vacío.
+Ahora, la inteligencia artificial.
+Cuando una IA aprende, está parada en una montaña de error, de noche, sin ver nada.
+Lo único que tiene es la derivada: hacia dónde baja el suelo.
+Así que da un paso. Uno chiquito.
+Vuelve a medir. Otro paso. Otro.
+Millones de pasitos, hasta el fondo del valle.
+Por eso una IA aprende a pasitos. No es que sea lenta.
+Es que la recta... solo dice la verdad de cerca.

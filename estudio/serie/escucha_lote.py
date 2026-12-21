@@ -5,7 +5,9 @@ from config import CFG, cliente
 from google.genai import types
 c = cliente()
 base = pathlib.Path(__file__).parent
-for d in sorted(base.glob((sys.argv[1] if len(sys.argv) > 1 else "c") + "[0-9]*")):
+# Un argumento con «_» es el nombre exacto de una pieza (k05_engranes); sin «_», un prefijo de serie (c, a, k).
+arg = sys.argv[1] if len(sys.argv) > 1 else "c"
+for d in sorted(base.glob(arg if "_" in arg else arg + "[0-9]*")):
     if not (d / "voz.wav").exists():
         continue
     sal = d / "escucha.json"

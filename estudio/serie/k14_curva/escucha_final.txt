@@ -1,0 +1,1 @@
+k14_curva {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": [{"t": "00:30", "que": "palabra partida por silencio: en 'cada día' se oye 'ca' y un hueco antes de 'da día'", "pasada": "tal cual"}, {"t": "00:45.0", "que": "salto con clic en medio de la palabra 'sano'", "pasada": "sin los primeros 15 s"}]}

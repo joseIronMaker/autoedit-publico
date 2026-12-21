@@ -1,0 +1,16 @@
+Te enseñaron que la derivada de x al cuadrado es dos x. Nunca te dijeron por qué. Es un azulejo.
+Un cuadrado de lado x. Su área: x al cuadrado.
+La derivada pregunta: si el lado crece tantito, ¿qué tan rápido crece el área?
+Estira el lado. Un pelito.
+El cuadrado ganó tres pedazos: una tira arriba, una tira al lado, y un cuadradito en la esquina.
+Cada tira mide x por un pelito. Las dos juntas: dos x por el pelito.
+¿Y la esquina? Un pelito por un pelito. Haz el pelito diez veces más chico, y la esquina se hace cien veces más chica. Se esfuma.
+Quedan las dos tiras. Dos x. No había nada que memorizar.
+Y esta cuenta entrena inteligencias artificiales.
+Muchas IA miden su error... al cuadrado.
+Para corregirse, sacan la derivada: dos veces el error.
+Fíjate lo que significa. Si se equivocó poquito, se corrige poquito. Si se equivocó mucho, el empujón es grande.
+El castigo crece con el error, y la corrección también.
+Por eso tantos modelos usan el error al cuadrado.
+Dos tiras de azulejo, y una esquina que se esfuma.
+Eso es dos x.

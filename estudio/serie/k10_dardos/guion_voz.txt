@@ -1,0 +1,15 @@
+Puedes calcular pi sin medir nada. Solo tirando dardos al azar.
+Dibuja un cuadrado, y adentro, un cuarto de círculo que va de una esquina a la otra.
+Ahora tira dardos sin apuntar, que caigan en cualquier parte del cuadrado.
+Algunos caen dentro del círculo. Otros, fuera.
+Cuenta. La parte que cayó adentro se parece a la parte del cuadrado que ocupa el círculo: pi entre cuatro.
+Multiplica por cuatro. Con diez dardos te sale tres punto dos.
+Con mil: tres punto uno cuatro.
+Con un millón: tres punto uno cuatro uno... y se sigue afinando.
+Acabas de calcular un área bajo una curva, una integral, sin hacer una sola cuenta de cálculo. Con puro azar.
+Se llama método de Montecarlo, como el casino. Nació en los años cuarenta, cuando unos físicos necesitaban integrales que nadie podía resolver a mano.
+Y hoy entrena a las inteligencias artificiales.
+El error de una IA, medido sobre todos sus ejemplos, es un promedio gigantesco. Calcularlo completo en cada paso sería eterno.
+Así que en cada paso toma un puñado de ejemplos al azar, como dardos, y con eso estima hacia dónde corregir.
+No es exacto. Pero es rapidísimo, y con suficientes dardos, llega.
+El azar, bien contado, también sabe medir.

@@ -1,0 +1,1 @@
+estudio/serie/k15_euler/final.mp4: parados 9.7% | mediana 0.80 | primeros 3 s 0.76 | tramo parado máx 1.9 s

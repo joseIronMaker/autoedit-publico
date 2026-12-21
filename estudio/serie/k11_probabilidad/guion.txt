@@ -1,0 +1,14 @@
+¿Qué tan probable es que tu camión tarde doce minutos exactos? Doce punto cero cero cero, con ceros para siempre. La respuesta es cero.
+Y no es mala suerte. Es geometría.
+Anota cuánto tarda, día tras día. Diez minutos. Catorce. Doce y medio.
+Apila cada viaje en su lugar, y se forma una montaña: muchos días cerca de doce, pocos en las orillas.
+Haz los escalones cada vez más finos, y la montaña se vuelve una curva suave.
+Esa curva tiene una regla: toda el área debajo de ella vale uno. El cien por ciento de los días.
+Y la probabilidad de cualquier rango, digamos entre diez y quince minutos, es el área de ese pedazo. Una integral.
+Ahora sí: ¿doce exactos? Eso es una línea, sin ancho. Y una línea no tiene área. Cero.
+Por eso la pregunta que sí sirve nunca es exactamente cuánto, sino entre cuánto y cuánto.
+Así piensan muchos modelos de machine learning. En vez de darte un solo número, te dan la curva entera, y con ella, qué tan seguros están.
+Y aprender, para ellos, es moldear esa curva: subirla justo donde cayeron los viajes de verdad.
+Como el área tiene que seguir valiendo uno, lo que sube aquí, baja allá.
+Una probabilidad no es un número que se adivina.
+Es un área que se mide.

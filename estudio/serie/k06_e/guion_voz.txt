@@ -1,0 +1,16 @@
+Cuando una red neuronal decide qué hay en una foto, pasa por un número muy raro: dos punto siete uno ocho.
+Y ese número salió de un banco.
+Imagina un banco que te paga cien por ciento de interés al año. Metes un peso, y al año tienes dos.
+Ahora pide la mitad a medio año, y la otra mitad al final. Lo que ganaste a medio año también gana. Terminas con dos pesos con veinticinco.
+Que te pague cada mes: dos sesenta y uno.
+Cada día: dos setenta y uno.
+Cada segundo, cada instante... y ya casi no sube. Se frena en dos punto siete uno ocho.
+Ese número se llama e. Jacob Bernuli se topó con él en mil seiscientos ochenta y tres.
+Lo especial: un dinero que crece así crece, en cada instante, a la velocidad de lo que ya tiene.
+Si mides qué tan rápido crece la curva de e, su derivada, te devuelve... la misma curva.
+Ahora, la red neuronal. Le enseñas un siete escrito a mano, y le da un puntaje a cada dígito, del cero al nueve. Puntajes feos: negativos, desordenados.
+Para volverlos probabilidades, eleva e a cada puntaje, y divide entre la suma.
+Todo sale positivo, el siete se despega, y al aprender, la derivada no estorba: es la misma curva.
+A ese paso le llamamos sóft-max.
+Un número que nació en un banco le dice a una red neuronal qué tan segura está.
+Dos punto siete uno ocho.
