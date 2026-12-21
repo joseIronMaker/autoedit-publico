@@ -6,8 +6,11 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-PAUSAS = {"la diferencia entre": .3, "los dos están hechos": .5, "un grafo tiene tres": .4, "estado una hoja": .35, "nodos funciones cada": .45,
-          "y flechas quién": .4, "el aviso del jueves": .55, "el estado pasa": .45, "ahora el agente": .55, "del modelo sale": .5,
-          "y de las herramientas": .45, "esa flecha es": .5, "y para qué dibujarlo": .55, "con eso se construyen": .35,
-          "un workflow es un grafo": .55, "un agente es un grafo": .45}
-capitulo(AQUI, "a05_grafo", PAUSAS, musica_desde=15.0)
+# Pausas donde el vagón necesita tiempo (corre de un andén a otro, la máquina teclea) y donde la imagen cambia de sitio.
+PAUSAS = {"quien contesta es": .3, "por dentro miga": .3, "el estado una": .3, "los nodos funciones": .3, "lee anota el": .2,
+          "y las flechas": .3, "checa anota el": .2, "calcula el anticipo": .4, "y redacta la": .3, "este grafo va": .5,
+          "ahora un agente": .5, "aquí la hoja": .2, "primera vuelta el": .4, "al salir hay": .5, "sí va a": .2, "y una flecha": .7,
+          "segunda vuelta pide": .6, "herramientas y de": .8, "tercera ya no": .6, "y sale al": .8, "así se ve": 1.0,
+          "en el código el": .4, "langgraph dibuja el": .3, "el agente corriendo": .4, "en su código": .4, "y esta es": .2,
+          "en el dibujo": .3, "un workflow es": .4, "un agente es": .2, "y sofía recibe": .6}
+capitulo(AQUI, "a05_grafo", PAUSAS, musica_desde=4.0)

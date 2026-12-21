@@ -101,7 +101,8 @@ export function telefono(c: Ctx, cx: number, cy: number, s: number, t: number, m
   c.fillStyle = COL.LUZ; c.font = fs(38); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("M", sx + 66, sy + 102);
   c.textAlign = "left"; c.fillStyle = COL.LUZ; c.font = fa(27, 600); c.fillText(o.nombre ?? "Pastelería Migajón", sx + 112, sy + 90);
   c.fillStyle = "#7fb79f"; c.font = fa(21); c.fillText("en línea", sx + 112, sy + 120);
-  // mensajes
+  // mensajes: viven DEBAJO del encabezado (con muchos, se recorren hacia arriba y no deben pisarlo)
+  c.save(); c.beginPath(); c.rect(sx, sy + hh, sw, sh - hh); c.clip();
   const visibles = msgs.filter((m) => t >= m.t - (m.escribe ?? 0));
   c.font = fa(27);
   const caja = (m: Msg) => { const ls = envuelve(c, m.txt, 360); const w = Math.max(...ls.map((l) => c.measureText(l).width)) + 44; return { ls, w: Math.min(410, w), h: ls.length * 36 + 54 }; };
@@ -129,6 +130,7 @@ export function telefono(c: Ctx, cx: number, cy: number, s: number, t: number, m
     }
     y += altos[i];
   });
+  c.restore();
   c.restore();
   // reflejo diagonal sobre el vidrio
   const rf = c.createLinearGradient(0, 0, W, H * .6); rf.addColorStop(0, "rgba(255,255,255,0.05)"); rf.addColorStop(.35, "rgba(255,255,255,0)");
@@ -180,7 +182,7 @@ export function maquina(c: Ctx, cx: number, cy: number, s: number, t: number, o:
 }
 
 // ------------------------------------------------------------------ la comanda: el papel que da vueltas
-export type Linea = { txt: string; t: number; tipo?: "escribe" | "sello" | "fija"; color?: string };
+export type Linea = { txt: string; t: number; tipo?: "escribe" | "sello" | "fija"; color?: string; cps?: number };  // cps: letras por segundo (26)
 /** Una comanda de pastelería. (x, y) = esquina superior izquierda; `w`×`h` en px de reposo. Las líneas «escribe» se
  *  teclean letra por letra; las «sello» caen como un sello de goma con su golpe. Devuelve dónde quedó la última línea. */
 export function comanda(c: Ctx, x: number, y: number, rot: number, s: number, t: number, lineas: Linea[], o: { num?: string; w?: number; h?: number; alfa?: number; titulo?: string } = {}) {
@@ -218,7 +220,7 @@ export function comanda(c: Ctx, x: number, y: number, rot: number, s: number, t:
     } else {
       c.font = fm(23); c.fillStyle = l.color ?? COL.TINTA_AZUL;
       const ls = envuelve(c, l.txt, w - 100);
-      let resta = l.tipo === "fija" ? 1e9 : tecleados(t, l.t, l.txt.length);
+      let resta = l.tipo === "fija" ? 1e9 : tecleados(t, l.t, l.txt.length, l.cps ?? 26);
       for (const ln of ls) {
         if (resta <= 0) break;
         c.fillText(ln.slice(0, resta), 72, ry + 4);
@@ -237,7 +239,7 @@ export function escritoHasta(c: Ctx, t: number, lineas: Linea[], w = 400) {
     if (t < l.t) break;
     if (l.tipo === "sello") { ry += 98 * ease.outCubic(prog(t, l.t, l.t + .25)); continue; }
     const ls = envuelve(c, l.txt, w - 100);
-    let resta = l.tipo === "fija" ? 1e9 : (t - l.t) * 26;
+    let resta = l.tipo === "fija" ? 1e9 : (t - l.t) * (l.cps ?? 26);
     for (const ln of ls) { if (resta <= 0) break; ry += 44 * clamp(resta / Math.max(1, ln.length)); resta -= ln.length + 1; }
   }
   c.restore();

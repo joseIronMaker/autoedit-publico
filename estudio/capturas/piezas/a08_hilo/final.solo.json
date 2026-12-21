@@ -1,0 +1,71 @@
+{
+  "que_entendi_en_una_frase": "Los modelos de inteligencia artificial no tienen memoria propia entre mensajes, por lo que para recordar una conversación deben guardar todo el historial en un archivo (un 'hilo') y volver a leerlo completo desde el principio cada vez que responden, lo cual consume cada vez más tokens.",
+  "el_problema_del_principio": {
+    "cual_es": "Cómo logra un agente de IA recordar lo que un cliente le pidió en un mensaje anterior si el modelo no tiene memoria y cada mensaje es atendido por un programa nuevo que arranca desde cero.",
+    "en_que_segundo_lo_entendi": 17
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:22",
+      "termino": "hilos.db",
+      "por_que": "Se menciona que es un archivo, pero la extensión '.db' (base de datos) no se explica para alguien que no sabe programar."
+    },
+    {
+      "t": "01:20",
+      "termino": "checkpointer / SqliteSaver",
+      "por_que": "Se menciona que el checkpointer guarda la plática, pero en el código aparece 'SqliteSaver' sin explicar qué es SQLite ni de qué librería o herramienta proviene."
+    },
+    {
+      "t": "01:21",
+      "termino": "create_agent / system_prompt",
+      "por_que": "Aparecen en el código como funciones y parámetros que se dan por sentados sin explicar qué hacen."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "El encabezado dice 'CURSO DE AGENTES 8 / 20', lo que indica que hay 7 lecciones previas de contexto."
+    },
+    {
+      "t": "00:26",
+      "que": "Se dice que 'Miga consulta el precio y la agenda' (en pantalla aparecen 'catalogo' y 'disponibilidad(viernes)'), asumiendo que ya sabemos cómo un agente usa herramientas o funciones externas."
+    },
+    {
+      "t": "01:13",
+      "que": "El agente menciona en su respuesta 'para que Lucía lo busque en la libreta', haciendo referencia a un personaje y una herramienta ('la libreta') que seguramente se crearon en videos anteriores."
+    },
+    {
+      "t": "01:19",
+      "que": "El código usa variables como 'RAIZ', 'modelo()', 'catalogo', 'disponibilidad' y 'MIGA' que no están definidas en ese fragmento y vienen de lecciones pasadas."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:01",
+      "quien": "Pastelería Migajón (solo aparece en la interfaz del teléfono, la voz solo dice 'una pastelería')."
+    },
+    {
+      "t": "00:22",
+      "quien": "Memo y Paty (aparecen como pestañas de archivos en el archivero junto al de Ana, sin contexto)."
+    },
+    {
+      "t": "01:13",
+      "quien": "Lucía (mencionada en el texto de respuesta del bot como quien busca en la libreta, pero nunca se presenta quién es)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Muestra en la simulación del teléfono cómo, gracias a volver a leer el hilo guardado en el archivo, el agente responde correctamente a la segunda pregunta de Ana recordándole que pidió un pastel de chocolate mediano para 20 personas para el viernes."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:54",
+      "por_que": "En la terminal dice '5 mensajes' en la primera llamada y '7 mensajes' en la segunda, cuando en el chat de WhatsApp solo se ven 2 mensajes primero y 4 después. No queda claro para un novato que las consultas internas a las herramientas (catálogo, disponibilidad) y el prompt del sistema cuentan como mensajes ocultos en el hilo."
+    },
+    {
+      "t": "01:18",
+      "por_que": "El salto a la pantalla de código Python es muy rápido (dura apenas 9 segundos) y muestra sintaxis compleja ('sqlite3.connect', 'check_same_thread=False', diccionarios anidados en 'config') que resulta abrumadora si no conoces ya el framework específico que están usando (LangGraph/LangChain)."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

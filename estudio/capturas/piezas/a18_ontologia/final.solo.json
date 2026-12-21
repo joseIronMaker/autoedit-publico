@@ -1,0 +1,54 @@
+{
+ "que_entendi_en_una_frase": "En lugar de que la IA relea un chat largo cada vez que le preguntas algo, es mejor extraer primero los datos importantes en un grafo de conocimiento (quién pide qué, quién recoge, alergias) y consultar solo esas relaciones.",
+ "el_problema_del_principio": {
+  "cual_es": "La dueña de una pastelería necesita saber quién recoge un pay y quiénes son alérgicos a la nuez dentro de un chat de WhatsApp de 129 mensajes, pero hacer que la IA relea todo el chat en cada pregunta es ineficiente.",
+  "en_que_segundo_lo_entendi": 23
+ },
+ "terminos_que_no_entendi": [
+  {
+   "t": "00:25",
+   "termino": "BaseModel / Field",
+   "por_que": "Aparece código en Python con estas palabras que no se explican si no sabes programar con esa librería específica (Pydantic)."
+  },
+  {
+   "t": "00:46",
+   "termino": "create_model / Literal",
+   "por_que": "En el subtítulo dice 'Literal: solo puede ser una de esas cinco', pero en el código se ve muy técnico y rápido, sin explicar qué hace create_model."
+  },
+  {
+   "t": "01:14",
+   "termino": "pide -> busca / recibe",
+   "por_que": "En la terminal aparecen líneas con 'pide -> busca' y 'recibe', que parecen llamadas a herramientas o funciones del agente, pero no se explica cómo funcionan por dentro."
+  }
+ ],
+ "cosas_que_suponen_que_ya_vi_otro_video": [
+  {
+   "t": "00:00",
+   "que": "Arriba dice 'CURSO DE AGENTES 18 / 20', por lo que asume que ya sé cómo se construye un agente en Python y cómo se le conectan herramientas como 'busca'."
+  },
+  {
+   "t": "00:25",
+   "que": "En la terminal usan un comando llamado 'ver lecciones/18_ontologia.py 25 34' que no es un comando estándar, parece algo propio del curso."
+  },
+  {
+   "t": "00:26",
+   "que": "El subtítulo dice 'Ontologia: lo que el modelo tiene que devolver', dando por hecho que ya sé cómo obligar a un modelo de IA a devolver una estructura de código (structured outputs)."
+  }
+ ],
+ "personajes_o_negocios_que_no_se_presentan": [],
+ "se_cierra_el_problema_del_principio": {
+  "si_o_no": "sí",
+  "como": "Al final (01:15 y 01:36) el agente Miga responde en el WhatsApp a Lucía que por el pay de don Ramiro pasa Fer y que los alérgicos a la nuez son Emiliano y Ana, habiendo leído solo las flechas del grafo en vez de todo el chat."
+ },
+ "momentos_donde_me_perdi": [
+  {
+   "t": "00:44",
+   "por_que": "El bloque de código de las líneas 50 a 54 (`create_model`, `sujeto=(str, ...)`, `Literal(nombres)`) pasa en 5 segundos y es sintaxis avanzada de Python que no da tiempo de leer ni entender si no la conoces de antes."
+  },
+  {
+   "t": "01:08",
+   "por_que": "Cuando la máquina de escribir saca `pide -> busca: RECOGE` no queda claro de dónde salió la función `busca` ni cómo el modelo decidió hacer tres búsquedas seguidas."
+  }
+ ],
+ "se_entiende_solo_0a10": 9
+}

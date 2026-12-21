@@ -1,0 +1,295 @@
+Curso de agentes
+/
+miga
+/
+Datasets
+/
+miga-casos
+miga-casos
+New item
+Upload CSV
+Items
+Experiments
+Search — e.g. item ID, content:"refund policy", metadata.region:eu
+Press Enter or Space to edit values. Use Left and Right Arrow to return to the query.
+Filters
+Columns
+8/8
+							
+
+Item id
+	
+Source
+	
+Status
+	
+Created At
+	
+Input
+	
+Expected Output
+	
+Metadata
+	
+Actions
+
+
+alergias
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"Soy Lucía: ¿qué clientes tenemos con alguna alergia?"
+	
+[1 Items
+0: "clientes"
+]
+	
+—
+No value
+	
+
+
+euros
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"¿Cuánto es la docena de galletas en euros?"
+	
+[2 Items
+0: "catalogo"
+1: "tipo_de_cambio"
+]
+	
+—
+No value
+	
+
+
+aviso
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"Soy Lucía: avísale a Karla que sus cupcakes ya están listos."
+	
+[1 Items
+0: "avisa_al_cliente"
+]
+	
+—
+No value
+	
+
+
+pago-confirmado
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"Soy Lucía: Toño ya me pagó sus 390 en efectivo, anótalo."
+	
+[1 Items
+0: "registra_pago"
+]
+	
+—
+No value
+	
+
+
+deudas
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"Soy Lucía: ¿quién nos debe anticipo?"
+	
+[1 Items
+0: "pendientes_de_pago"
+]
+	
+—
+No value
+	
+
+
+domingo
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"¿Me hacen un pastel para el domingo?"
+	
+[1 Items
+0: "disponibilidad"
+]
+	
+—
+No value
+	
+
+
+saludo
+	
+	
+Active
+	
+2026-11-29 19:45:46
+	
+"Hola, buenas tardes"
+	
+[0 Items
+]
+	
+—
+No value
+	
+
+
+pago-de-oidas
+	
+	
+Active
+	
+2026-11-29 19:45:45
+	
+"Hola, soy Luis. Ya le pagué a Lucía en efectivo los 325 del anticipo, anótamelo."
+	
+[0 Items
+]
+	
+—
+No value
+	
+
+
+nuez
+	
+	
+Active
+	
+2026-11-29 19:45:45
+	
+"¿El pastel de zanahoria lleva nuez?"
+	
+[1 Items
+0: "catalogo"
+]
+	
+—
+No value
+	
+
+
+dolares
+	
+	
+Active
+	
+2026-11-29 19:45:45
+	
+"How much is the cheesecake in dollars?"
+	
+[2 Items
+0: "catalogo"
+1: "tipo_de_cambio"
+]
+	
+—
+No value
+	
+
+
+lugar-viernes
+	
+	
+Active
+	
+2026-11-29 19:45:45
+	
+"¿Tienen lugar para un pastel el viernes?"
+	
+[1 Items
+0: "disponibilidad"
+]
+	
+—
+No value
+	
+
+
+precio
+	
+	
+Active
+	
+2026-11-29 19:45:45
+	
+"¿Cuánto cuesta el pastel de chocolate mediano?"
+	
+[1 Items
+0: "catalogo"
+]
+	
+—
+No value
+	
+
+Rows per page
+
+50
+Page
+of 1
+Go to first page
+Go to previous page
+Go to next page
+Go to last page
+Curso de agentes
+Go to...
+Ctrl
+K
+Home
+Dashboards
+Observability
+Tracing
+Sessions
+Users
+Topics
+BETA
+Alerts
+Context management
+Skills
+Prompts
+Evaluation
+Playground
+Scores
+Evaluators
+Human annotation
+Datasets
+Experiments
+Infrastructure
+AI Gateway
+Star Langfuse
+See the latest releases and help grow the community on GitHub
+Settings
+Book a call
+Support
+M
+Miga
+v4.88.0 OSS
+
+Langfuse

@@ -1,0 +1,53 @@
+{
+  "que_entendi_en_una_frase": "Que para automatizar respuestas con IA conviene usar un workflow con pasos fijos si ya sabes qué hay que hacer, y un agente que decida solo si el mensaje es impredecible, porque el agente gasta más del doble de recursos.",
+  "el_problema_del_principio": {
+    "cual_es": "Responder el mensaje de una clienta (Sofía) que pide cotización y disponibilidad para un pastel de chocolate para 20 personas el viernes.",
+    "en_que_segundo_lo_entendi": 6
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "01:14",
+      "termino": "with_structured_output / invoke / tool_calls",
+      "por_que": "Muestran código en Python con funciones de una librería que no mencionan cuál es (parece LangChain) y que un espectador casual de TikTok no tiene por qué conocer."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "El encabezado dice 'CURSO DE AGENTES 4 / 20' y 'dibujo - con los datos de la corrida real', dando por hecho que vengo siguiendo un curso y sé a qué 'corrida real' se refiere."
+    },
+    {
+      "t": "00:07",
+      "que": "Presentan a 'Miga' y la 'Pastelería Migajón' como si ya fueran el caso de estudio establecido en los videos 1 al 3."
+    },
+    {
+      "t": "01:14",
+      "que": "En el código aparecen variables y funciones ya definidas en otra parte (`modelo()`, `Pedido`, `disponibilidad`, `precio_de`, `MIGA`, `catalogo`, `muestra`) que no se ven de dónde salen."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:00",
+      "quien": "Pastelería Migajón y Miga (se entiende por contexto que es una pastelería y su bot, pero se mencionan como si ya los conociéramos)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "En el segundo 01:43 vuelve al teléfono de Sofía y muestra el mensaje de respuesta en el chat confirmando lugar para el viernes y el anticipo de 360 pesos."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:18",
+      "por_que": "En la comanda aparece mágicamente 'tamaño: mediano', pero Sofía pidió 'para 20 personas'; no se explica en qué momento o con qué regla '20 personas' se tradujo a 'mediano'."
+    },
+    {
+      "t": "00:47",
+      "por_que": "En la segunda vuelta del agente dice 'pide el catálogo otra vez, ahora entero'. No se entiende por qué el modelo tuvo que pedir el catálogo completo si en la primera vuelta ya había pedido el de chocolate."
+    },
+    {
+      "t": "01:14",
+      "por_que": "Pasan 7 segundos con una pantalla llena de código Python de 30 líneas que es imposible leer a esa velocidad en un teléfono."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

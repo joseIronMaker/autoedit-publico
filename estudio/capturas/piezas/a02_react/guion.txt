@@ -1,16 +1,17 @@
-Le pido una sola cosa: arma los equipos del jueves.
-Y para hacerlo, el modelo trabaja tres veces.
-Mira por qué.
-Primera vuelta. Razona: lo primero es saber quiénes van. Y actúa: pide la lista.
-Observa el resultado. Van diez.
-Segunda vuelta. Con la lista enfrente, razona otra vez, y ahora sí actúa: pide armar dos equipos.
-Observa. Ahí están los equipos.
-Tercera vuelta. Ya no le falta nada. Responde.
-Lo que ves ahí es el resumen que entrega el propio modelo de lo que pensó. Sale en inglés, aunque le hablé en español.
-Razonar, actuar, observar. Y otra vez.
-A esto se le llama ReAct: de reason y act, razonar y actuar. Lo propuso un artículo de dos mil veintidós, y la idea era intercalar las dos cosas: pensar un poco, hacer un poco, y volver a pensar con lo que encontraste.
-Fíjate en lo que eso significa. El agente no trae un plan completo desde el principio. Decide el siguiente paso cuando ve cómo salió el anterior.
-Por eso puede con tareas que nadie le explicó paso por paso.
-Y por eso cada paso cuesta: en cada vuelta, el modelo vuelve a leer todo lo anterior.
-Un agente no adivina el camino.
-Lo va descubriendo, una vuelta a la vez.
+Un cliente de Texas le escribe a una pastelería: ¿cuánto cuesta en dólares un tres leches para veinte?
+Quien contesta es Miga, un agente de inteligencia artificial.
+Miga no trae un plan. Trabaja por vueltas, y en cada una hace tres cosas: razona, actúa, y observa.
+Primera vuelta. Razona: empiezo por el catálogo, para encontrar el precio.
+Actúa: pide el catálogo, una herramienta: una función de tu programa.
+Observa: el mediano, para veinte, cuesta seiscientos noventa pesos.
+Segunda vuelta. Razona otra vez. Esta no podía ir primero: sin ese seiscientos noventa, no había nada que convertir.
+Así que actúa: pide el tipo de cambio de seiscientos noventa pesos a dólares.
+Observa: treinta y cinco dólares con treinta y seis, a diecinueve cincuenta y uno por dólar.
+Tercera vuelta. Razona, y ya no pide nada. Así que contesta.
+Así se ve corriendo de verdad: tres llamadas al modelo, una tras otra. La segunda, con el seiscientos noventa de la primera.
+Lo de razona es un resumen de lo que pensó.
+Este es el código: un while. Llama al modelo; si pidió una herramienta, la ejecuta y le regresa el resultado. Si no, termina.
+A esto se le llama ReAct, de reason y act: razonar y actuar. Lo propuso un artículo de dos mil veintidós: pensar un poco, hacer un poco, y volver a pensar con lo que encontraste.
+Cada vuelta cuesta: el modelo vuelve a leer toda la lista, cada vez más larga.
+Miga no adivinó el camino. Lo fue descubriendo, una vuelta a la vez.
+Y el cliente de Texas recibe su precio en dólares.

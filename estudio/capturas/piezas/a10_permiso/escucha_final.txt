@@ -1,1 +1,1 @@
-a10_permiso {"cortes":[],"tapa_la_voz":[],"limpio":true}
+a10_permiso {"cortes":[],"tapa_la_voz":[{"t":"00:59","que":"El efecto de sonido de impacto ('whoosh' y golpe) al aparecer 'NO EXISTE' está demasiado alto y tapa las palabras 'no se ha movido ni un' de la locutora."}],"limpio":false}

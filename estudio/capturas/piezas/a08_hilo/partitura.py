@@ -6,7 +6,8 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-PAUSAS = {"lo abro otra vez": .4, "pero el modelo no": .5, "lo que pasó fue": .35, "esa es la memoria": .35,
-          "en langgraph son dos": .55, "mira la misma pregunta": .5, "y esto tiene un": .45, "por eso las conversaciones": .45,
-          "la memoria corta de un agente es": .5}
+PAUSAS = {"quien contesta es": .35, "pero el modelo no": .35, "cómo sigue la": .3, "primer mensaje hilo": .45,
+          "contesta sí hay": .25, "el hilo se guarda": .3, "llega la segunda": 1.2, "ahora sí sabe": 1.4, "así se ve de": .6,
+          "el hilo es solo": .7, "doscientos un tokens": .3, "en el código la": 1.8, "el modelo no recuerda antes": .8,
+          "y ana recibe": .5}
 capitulo(AQUI, "a08_hilo", PAUSAS, musica_desde=4.0)

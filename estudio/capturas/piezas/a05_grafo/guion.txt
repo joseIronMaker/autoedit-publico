@@ -1,15 +1,21 @@
-Este dibujo es un workflow. Y este, un agente.
-La diferencia entre los dos es una flecha.
-Los dos están hechos con LangGraph, que sirve justo para eso: escribir tu programa como un grafo.
-Un grafo tiene tres cosas.
-Estado: una hoja compartida, con todo lo que se sabe hasta ahora.
-Nodos: funciones. Cada una lee el estado, hace su parte, y devuelve lo que cambió.
-Y flechas: quién sigue después de quién.
-El aviso del jueves son cuatro nodos en fila: lista, equipos, pronóstico, redacta. El estado pasa de uno a otro, y cada nodo le agrega su parte.
-Ahora el agente. Solo dos nodos: el modelo, y las herramientas.
-Del modelo sale una flecha con condición: si pidió una herramienta, va para allá; si no, termina.
-Y de las herramientas sale la flecha que lo cambia todo. La que regresa al modelo.
-Esa flecha es el ciclo de la primera clase. El mismo while, pero dibujado.
-¿Y para qué dibujarlo? Porque un grafo se puede detener en un nodo, guardarse a la mitad, y retomarse después. Con eso se construyen la memoria y los permisos de las siguientes clases.
-Un workflow es un grafo que va derecho.
-Un agente es un grafo con una flecha que regresa.
+Sofía le escribe a una pastelería: quiero un chocolate para veinte personas, el viernes. ¿Cuánto dejo de anticipo?
+Quien contesta es Miga, un agente de inteligencia artificial.
+Por dentro, Miga es un grafo, y un grafo tiene tres cosas.
+El estado: una hoja que viaja con lo que se sabe.
+Los nodos: funciones. Cada una lee la hoja, y anota solo lo suyo. Lee anota el pedido.
+Y las flechas: a qué nodo sigue. Checa anota el horno: quedan dos lugares.
+Calcula, el anticipo: trescientos sesenta. Y redacta, la respuesta.
+Este grafo va derecho: es un workflow.
+Ahora, un agente: dos nodos, el modelo y las herramientas. Aquí la hoja es la lista de mensajes.
+Primera vuelta: el modelo pide la agenda y el catálogo, a la vez.
+Al salir hay una pregunta: ¿pidió una herramienta? Sí: va a las herramientas, y una flecha lo regresa.
+Segunda vuelta: pide el catálogo otra vez. Herramientas, y de regreso.
+Tercera: ya no pide nada, y sale al final.
+Así se ve corriendo de verdad. Cada nodo devuelve solo lo que cambió.
+En el código, el estado es una clase, un campo por renglón, y cada flecha se escribe a mano.
+LangGraph dibuja el grafo solo.
+El agente, corriendo: modelo, herramientas, modelo, herramientas, modelo.
+En su código, la pregunta es una flecha con condición. Y esta es la flecha que regresa.
+En el dibujo, ahí está.
+Un workflow es un grafo que va derecho. Un agente es un grafo con una flecha que regresa.
+Y Sofía recibe su respuesta: setecientos veinte el pastel, y trescientos sesenta de anticipo.

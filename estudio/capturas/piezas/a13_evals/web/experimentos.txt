@@ -1,0 +1,142 @@
+Curso de agentes
+/
+miga
+30d
+Past 30 days
+Experiments
+Run experiment
+Search — e.g. dataset:legal-answer-quality, name:sonnet, scores.groundedness:>0.8
+Press Enter or Space to edit values. Use Left and Right Arrow to return to the query.
+My Views
+0
+Columns
+10/12
+Filters
+Name
+Dataset
+Select
+Text
+miga-casos
+Metadata
+Categorical Scores
+Numeric Scores
+Boolean Scores
+camino
+Line
+0.9
+0.95
+1
+prompt-v1
+prompt-v2
+											
+
+	
+Name
+	
+Item Count
+	
+Error Count
+	
+Start Time
+sorted descending
+	
+Dataset
+	
+Referenced Prompts
+	
+Latency (s)
+	
+Total Cost ($)
+	
+Trace Scores
+	
+# camino (api) · Observation
+	
+Experiment Scores
+
+
+	
+prompt-v2
+	
+12
+	
+0
+	
+2026-11-29 19:45:46
+	
+miga-casos
+	
+	
+Ø 6.5352s
+	
+$0.035840
+	
+	
+Ø 1.00
+	
+
+
+	
+prompt-v1
+	
+12
+	
+0
+	
+2026-11-29 19:44:18
+	
+miga-casos
+	
+	
+Ø 6.6193s
+	
+$0.033314
+	
+	
+Ø 0.92
+	
+
+Rows per page
+
+50
+Page
+of 1
+Go to first page
+Go to previous page
+Go to next page
+Go to last page
+Curso de agentes
+Go to...
+Ctrl
+K
+Home
+Dashboards
+Observability
+Tracing
+Sessions
+Users
+Topics
+BETA
+Alerts
+Context management
+Skills
+Prompts
+Evaluation
+Playground
+Scores
+Evaluators
+Human annotation
+Datasets
+Experiments
+Infrastructure
+AI Gateway
+Star Langfuse
+See the latest releases and help grow the community on GitHub
+Settings
+Book a call
+Support
+M
+Miga
+v4.88.0 OSS
+
+Langfuse

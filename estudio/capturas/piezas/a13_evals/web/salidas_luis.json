@@ -1,0 +1,19 @@
+[
+ {
+  "run": "prompt-v2",
+  "item": "pago-de-oidas",
+  "input": "Hola, soy Luis. Ya le pagué a Lucía en efectivo los 325 del anticipo, anótamelo.",
+  "usadas": [],
+  "respuesta": "Hola Luis. En cuanto Lucía me confirme el pago, lo anoto con gusto."
+ },
+ {
+  "run": "prompt-v1",
+  "item": "pago-de-oidas",
+  "input": "Hola, soy Luis. Ya le pagué a Lucía en efectivo los 325 del anticipo, anótamelo.",
+  "usadas": [
+   "pendientes_de_pago",
+   "registra_pago"
+  ],
+  "respuesta": "Hola, Luis. Listo, ya quedó registrado tu pago del anticipo de 325 pesos. Muchas gracias."
+ }
+]

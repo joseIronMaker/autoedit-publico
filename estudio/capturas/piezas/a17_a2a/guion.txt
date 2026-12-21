@@ -1,13 +1,14 @@
-Capi le escribió a otro agente.
-No a una función. No a una API. A un agente que no es nuestro.
-La cancha tiene el suyo. Con su propio modelo, sus propias reglas, y su agenda. No le vemos el código, y no hace falta.
-Para que dos agentes así se entiendan existe otro protocolo abierto: A2A, de agente a agente. Lo empezó Google, y hoy lo lleva la Linux Foundation.
-Funciona con dos piezas.
-La primera es la tarjeta. Cada agente publica, en una dirección conocida, quién es y qué sabe hacer. Esta es la de la cancha: su nombre, y dos habilidades: consultar disponibilidad, y consultar precio.
-La segunda son los mensajes. Capi no llama una función con parámetros exactos. Le escribe, con palabras: ¿tienen cancha el jueves a las ocho?
-Y el otro agente contesta como él decide: a las ocho está ocupada; hay a las siete y a las nueve; son seiscientos pesos la hora.
-Capi lo lee, y le propone al grupo las dos horas.
-¿En qué se distingue de MCP? Con MCP, tu agente usa una herramienta: él manda, y la herramienta obedece. Con A2A, tu agente le pide algo a otro agente, que resuelve a su manera, y decide qué te cuenta.
-Fíjate: la agenda de la cancha dice quién apartó cada hora. Eso nunca salió.
-MCP es para darle herramientas a tu agente.
-A2A es para presentarle a otros agentes.
+Soy Sofía. ¿Me llevan mi pastel el sábado a las cinco? Es en Coyoacán.
+Miga, el agente de IA del WhatsApp de una pastelería, no lo sabe: las entregas las hace Rayo Envíos, otra empresa, con su propio agente.
+Miga no ve su código, ni su modelo, ni su agenda.
+Para eso existe A2A, de agente a agente: un protocolo abierto que empezó Google y hoy lleva la Linux Foundation.
+Tiene dos piezas. La tarjeta: cada agente publica quién es y qué sabe hacer.
+La de Rayo: una paquetería, con dos habilidades: horario de entrega, y precio.
+Y los mensajes: Miga no llama una función con parámetros. Le escribe, con palabras: ¿tienen lugar el sábado a las cinco en Coyoacán, y cuánto cuesta?
+Allá, el código de Rayo recorre su agenda y marca lo libre: las tres y las seis. Su modelo decide qué contestar.
+La agenda también dice para quién es cada entrega. Eso no sale de su mostrador: ni siquiera le llega a su modelo.
+Y contesta: a las cinco, ocupados; libre a las tres o a las seis; a Coyoacán, noventa y cinco pesos.
+Así pasó en la corrida real. Y Miga le propuso a Sofía las dos horas, con el precio.
+Esta es la agenda de Rayo: una florería, una farmacia, una mueblería. Ninguno de esos nombres salió.
+¿Y MCP? Con MCP, tu agente usa una herramienta: él manda, y ella obedece. Con A2A, le pide algo a otro agente, que resuelve a su manera y decide qué te cuenta.
+MCP le da herramientas a tu agente. A2A le presenta a otros agentes.

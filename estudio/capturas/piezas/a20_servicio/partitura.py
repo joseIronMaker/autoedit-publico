@@ -6,9 +6,10 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-# Una pausa donde la imagen cambia de sitio: la plática en la terminal → el riel de las tres cosas → bin/revisa → su corrida →
-# uvicorn → el código del servicio → las tres llamadas → arma() → la traza → las evals → ls lecciones/ → el while → el cierre.
-PAUSAS = {"para que le sirva": .4, "primera una puerta": .5, "aquí pruebas bien": .4, "segunda un servicio": .5, "el mismo agente detrás": .35,
-          "le mando un mensaje": .5, "le pido apartar": .4, "la persona aprueba": .3, "todo lo que construimos": .5,
-          "tercera no soltarlo": .5, "y evals cada vez": .35, "veinte clases": .5, "y en el centro": .5, "un agente no es": .5}
-capitulo(AQUI, "a20_servicio", PAUSAS, musica_desde=0.0)
+# Pausas donde la imagen cambia de sitio: el dibujo (el local cerrado, la placa de bin/revisa) → la corrida de bin/revisa y el
+# código del servicio → el dibujo (la puerta se abre, los sobres con su hilo, la pausa del reembolso) → las llamadas de verdad
+# → el dibujo (el cierre en el teléfono).
+PAUSAS = {"para atender clientes": .3, "primera una puerta": .5, "si algo falla": .5, "segunda una dirección": .4,
+          "ahora cualquier programa": .5, "tercera un permiso": .4, "así pasó en": .6, "lucía escribe devuélvele": .3,
+          "lucía aprueba con": .3, "un agente no es": .5}
+capitulo(AQUI, "a20_servicio", PAUSAS, musica_desde=12.26)  # elegido con scratchpad/elige_musica.py sobre la toma 2 (castigo 21.8 → 6.4)

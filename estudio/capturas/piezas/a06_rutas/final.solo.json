@@ -1,0 +1,68 @@
+{
+  "que_entendi_en_una_frase": "Un sistema de inteligencia artificial para una pastelería clasifica los mensajes de WhatsApp antes de usar el modelo principal para ahorrar dinero, y hace consultas simultáneas para ahorrar tiempo.",
+  "el_problema_del_principio": {
+    "cual_es": "Llegan cuatro mensajes distintos al WhatsApp de una pastelería (un pedido, una queja, una pregunta y spam) y no todos requieren gastar recursos despertando al agente principal de IA.",
+    "en_que_segundo_lo_entendi": 25
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:00",
+      "termino": "corrida real",
+      "por_que": "El encabezado dice 'con los datos de la corrida real', jerga de programación que un espectador casual en TikTok no necesariamente entiende como 'ejecución del programa'."
+    },
+    {
+      "t": "01:03",
+      "termino": "portero.invoke / miga.invoke",
+      "por_que": "Aparecen en el código sin explicar qué es 'portero', qué significa 'invoke' ni qué es la letra 'e' entre paréntesis."
+    },
+    {
+      "t": "01:06",
+      "termino": "LangGraph",
+      "por_que": "Aparece en el encabezado de la pantalla pero nunca se menciona en voz alta qué es esa herramienta o librería."
+    },
+    {
+      "t": "01:32",
+      "termino": "StateGraph(Estado)",
+      "por_que": "Se muestra en el código al explicar las ramas paralelas, pero no se explica qué es un grafo de estado."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "El contador '6 / 20' y el título 'CURSO DE AGENTES' indican que hay 5 videos previos de contexto."
+    },
+    {
+      "t": "00:55",
+      "que": "La estructura de la terminal, los archivos '.py' y los archivos '.md' de dibujos se muestran como algo que el espectador ya sabe cómo está configurado."
+    },
+    {
+      "t": "01:03",
+      "que": "En el código ya existen objetos creados previamente como 'portero', 'miga' y en el segundo 01:32 la herramienta 'disponibilidad' y la constante 'MIGA', que se usan sin mostrar de dónde salieron."
+    },
+    {
+      "t": "01:18",
+      "que": "Dice 'son tres consultas al horno', asumiendo que ya sabemos cómo el sistema se conecta a un 'horno' o base de datos de disponibilidad de la pastelería."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:01",
+      "quien": "Pastelería Migajón (solo se lee en chiquito en la interfaz del teléfono, la voz solo dice 'una pastelería')."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al final (01:40 - 01:53) vuelve a mostrar la pantalla de WhatsApp con todos los mensajes iniciales (y el nuevo mensaje de los tres días) ya respondidos o ignorados correctamente según su ruta."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "01:03",
+      "por_que": "Pasa de una explicación visual muy clara con máquinas de escribir a código en Python real muy rápido (apenas 3 segundos en pantalla), sin explicar la sintaxis de diccionarios o funciones."
+    },
+    {
+      "t": "01:32",
+      "por_que": "En el segundo bloque de código hay una función anidada ('def consulta(e)' dentro de 'def rama(dia)') y un bucle 'for', lo cual es imposible de leer y procesar en los 3 segundos que dura la toma si no sabes programar en Python."
+    }
+  ],
+  "se_entiende_solo_0a10": 8
+}

@@ -1,12 +1,16 @@
-Este agente tardó once segundos en contestar.
-¿En qué se le fueron?
-Con un print no lo vas a saber. Un agente decide solo cuántas vueltas da, y qué herramientas pide. Si no lo grabas, lo único que ves es la respuesta final.
-Grabar eso se llama trazar. Y aquí son dos renglones: creas un vigilante de Lang-fiús, y se lo pasas al agente cuando lo llamas.
-Ahora mira la misma corrida, por dentro. Esto es una traza.
-Cada renglón es un paso. Primera llamada al modelo: pidió la lista y el clima al mismo tiempo. Las dos herramientas: menos de medio segundo. Segunda llamada: pidió los equipos. Tercera: redactó la respuesta.
-Y ahí está la respuesta a la pregunta. De once segundos, casi todos fueron el modelo pensando. Las herramientas no llegaron a medio segundo.
-Quien hubiera querido acelerarlo optimizando su código, habría perdido el tiempo.
-Cada paso guarda además qué entró y qué salió, palabra por palabra. Cuántos tóquens usó. Y cuánto costó: toda la respuesta, cuatro milésimas de dólar.
-Lang-fiús es de código abierto, y aquí corre en la misma computadora: las trazas no salieron de ella.
-Y cuando tu agente falle, que va a fallar, no vas a adivinar qué pasó. Vas a abrir la traza, y lo vas a leer.
-Sin trazas, un agente es una caja negra con buena ortografía.
+Paty le escribe a una pastelería: ¿cuánto cuesta un tres leches para veinte, en dólares? Lo quiero el domingo.
+Quien contesta es Miga, un agente de inteligencia artificial. Y tarda casi doce segundos.
+¿En qué se le fueron? Desde afuera, solo se ve la respuesta.
+Para verlo, cada paso del agente se graba. Esa grabación se llama traza.
+Primer paso: el modelo, la IA que lee y escribe, pide dos herramientas a la vez: el catálogo y la disponibilidad.
+Contestan al instante: seiscientos noventa pesos, y que los domingos está cerrado.
+Segundo paso: el modelo pide el tipo de cambio. Tercero: escribe la respuesta.
+Así se ve la traza de verdad, en Lang-fiús, un programa que guarda trazas y aquí corre en la misma computadora.
+Cada renglón es un paso, con lo que tardó. Las tres llamadas al modelo: tres punto ocho segundos, dos punto cinco, y cinco punto uno.
+Las herramientas, todas juntas: menos de un tercio de segundo.
+Ahí está la respuesta: casi todo el tiempo fue el modelo. Acelerar las herramientas no serviría de nada.
+Y cada paso guarda qué entró y qué salió. La disponibilidad propuso lunes o martes.
+Miga ofreció sábado o lunes. El sábado lo inventó, y ese día el horno ya está lleno. En la respuesta no se nota. En la traza, sí.
+En el código son dos cosas: creas un vigilante de Lang-fiús, y se lo pasas al agente cuando lo llamas.
+Toda la corrida costó cuatro milésimas de dólar.
+Y Paty recibe su respuesta: seiscientos noventa pesos, unos treinta y cinco dólares, y el domingo cerrado.

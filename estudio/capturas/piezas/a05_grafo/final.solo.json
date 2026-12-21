@@ -1,0 +1,61 @@
+{"que_entendi_en_una_frase": "Un workflow de IA sigue pasos fijos en línea recta, mientras que un agente usa un ciclo donde el modelo consulta herramientas las veces que necesite antes de responder.",
+ "el_problema_del_principio": {
+  "cual_es": "Sofía quiere saber cuánto debe dejar de anticipo para un pastel de chocolate para 20 personas el viernes.",
+  "en_que_segundo_lo_entendi": 6
+ },
+ "terminos_que_no_entendi": [
+  {
+   "t": "01:18",
+   "termino": "TypedDict / Pedido",
+   "por_que": "En el código aparece `class Estado(TypedDict):` y el tipo de dato `Pedido`, pero no explican qué es `TypedDict` ni dónde se definió `Pedido` (solo explican `str` e `int` abajo)."
+  },
+  {
+   "t": "01:20",
+   "termino": "StateGraph / nodo.__name__ / compile()",
+   "por_que": "Muestran un bloque de código con un bucle `for`, `__name__` y `g.compile()`, pero la voz solo explica `add_edge`."
+  },
+  {
+   "t": "01:31",
+   "termino": "MessagesState / ToolNode / piensa",
+   "por_que": "En el código del agente aparecen `MessagesState`, `ToolNode(herramientas)` y una función `piensa`, que nunca se mencionan ni se explica de dónde salieron."
+  }
+ ],
+ "cosas_que_suponen_que_ya_vi_otro_video": [
+  {
+   "t": "00:44",
+   "que": "Cómo funcionan por dentro 'el modelo' y 'las herramientas' (disponibilidad, catálogo); aquí solo se asume que ya existen y que el modelo sabe pedirlas."
+  },
+  {
+   "t": "01:17",
+   "que": "El comando `ver` en la terminal (`ver lecciones/05_grafo.py 29 34`) y la estructura de archivos del curso (`lecciones/05_...`)."
+  },
+  {
+   "t": "01:20",
+   "que": "Cómo están programadas en Python las funciones de los nodos (`lee`, `checa`, `calcula`, `redacta`, `piensa`). Solo se ven sus nombres al meterlas al grafo."
+  }
+ ],
+ "personajes_o_negocios_que_no_se_presentan": [
+  {
+   "t": "00:00",
+   "quien": "Pastelería Migajón y Miga (se entienden por contexto inmediato como el negocio y su bot, aunque no tengan introducción previa)."
+  }
+ ],
+ "se_cierra_el_problema_del_principio": {
+  "si_o_no": "sí",
+  "como": "Al final (01:46) aparece el teléfono con la respuesta de Miga para Sofía: sí hay lugar en el horno el viernes, el pastel cuesta $720 y el anticipo del 50% es de $360."
+ },
+ "momentos_donde_me_perdi": [
+  {
+   "t": "00:08",
+   "por_que": "Presentan a Miga como 'un agente de IA', pero del 00:12 al 00:40 explican cómo funciona por dentro y al final (00:39) dicen 'esto es un workflow. Ahora, un agente'. Confunde que al principio llamen agente a lo que luego dicen que era un workflow."
+  },
+  {
+   "t": "01:02",
+   "por_que": "En la segunda vuelta del agente, el modelo vuelve a pedir el catálogo y la herramienta devuelve el pastel de 'Tres leches'. Si Sofía pidió chocolate y en la primera vuelta ya le habían dado los precios del de chocolate, no se entiende por qué el modelo pidió el catálogo otra vez."
+  },
+  {
+   "t": "01:31",
+   "por_que": "El código de `05_agente.py` pasa en 5 segundos con varios términos nuevos (`MessagesState`, `ToolNode`, `add_conditional_edges`, diccionario de mapeo) y no da tiempo de leerlo ni entender cómo se conecta todo más allá de la idea general de la flecha."
+  }
+ ],
+ "se_entiende_solo_0a10": 9}

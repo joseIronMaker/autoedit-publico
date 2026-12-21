@@ -1,11 +1,20 @@
-El primer aviso que escribió el modelo exhibía, con nombre, a tres personas que deben dinero.
-E iba directo al grupo.
-No salió, porque antes pasó por un juez.
-El patrón se llama evaluador-optimizador, y son dos pasos que se repiten. Uno escribe. Otro revisa contra una lista de reglas. Si no pasa, lo regresa con los motivos, y se vuelve a escribir.
-Aquí las reglas son cuatro. Que diga día, hora y cancha. Que traiga los dos equipos. Cuánto es la cooperacha. Y que no exhiba a nadie que deba.
-Ronda uno. Rechazado, por dos motivos. Mide quinientos dieciséis caracteres, y el tope es trescientos veinte. Y exhibe a Lalo, a Nacho y a Pepe.
-Fíjate quién encontró cada cosa. El largo lo contó el código: para contar no hace falta un modelo. Lo de exhibir a alguien lo juzgó otro modelo, porque eso no se puede contar.
-Ronda dos. El que escribe recibe los motivos, y corrige. Doscientos cincuenta y cuatro caracteres. Nadie exhibido. Aprobado.
-Dos cosas hacen que esto funcione. El juez no opina: compara contra reglas escritas. Y hay un tope de rondas, para que no se quede dando vueltas.
+Karla le escribe a una pastelería: su pastel llegó aplastado, y quiere que le devuelvan su dinero.
+Quien contesta es Miga, un agente de inteligencia artificial.
+Pero la pastelería no devuelve dinero: un pastel dañado se repone.
+¿Y si el modelo le promete lo que no se da?
+Por eso Miga es un grafo, cajas unidas con flechas: en una, un modelo redacta; en la otra, el juez, otro modelo, revisa contra reglas escritas.
+Si no pasa, regresa con los motivos y se reescribe: eso se llama evaluador-optimizador.
+Las reglas: reponer el pastel sin costo, sin prometer reembolso; pedir una foto; y disculparse sin culpar a nadie.
+Y el código cuenta los caracteres: tope, trescientos.
+Ronda uno. Se disculpa, pide la foto, y termina: para gestionar tu devolución.
+Doscientos veintiún caracteres: el conteo pasa.
+El juez la rechaza: no ofrece reponer el pastel, y promete una devolución.
+Ronda dos, corregida: no hay devolución de dinero, pero el pastel se repone sin costo. Y pide la foto.
+Doscientos cuarenta y ocho caracteres. Aprobada.
+Así se ve de verdad: ronda uno, rechazada con dos motivos; ronda dos, aprobada.
+El largo lo cuenta el código: para contar no hace falta un modelo.
+Lo que no se cuenta, como una promesa de reembolso, lo juzga otro modelo.
+Y hay tope de rondas: en la cuarta, el grafo se detiene aunque el juez no apruebe.
+En el dibujo: escribe, juzga, y la flecha que regresa.
 Quien escribe no debería ser quien aprueba.
-Ni en una fábrica de software. Ni aquí.
+Y Karla recibe: su dinero no, pero un pastel nuevo sin costo; solo le piden una foto.

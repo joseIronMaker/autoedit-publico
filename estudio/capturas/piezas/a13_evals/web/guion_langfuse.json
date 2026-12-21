@@ -1,8 +1,8 @@
-[{"ir": "/project/capi/experiments"}, {"espera": 3500}, {"clic_en": "button[aria-label='Collapse sidebar']"}, {"espera": 1200},
- {"foto": "experimentos", "cajas": ["prompt-v1", "prompt-v2", "camino", "Experiments"]},
- {"ir": "/project/capi/experiments/results?baseline=0f56f7a898f1c076&c=92b766128d7508f5"}, {"espera": 4500},
+[{"ir": "/project/miga/experiments"}, {"espera": 4000}, {"clic_en": "button[aria-label='Collapse sidebar']"}, {"espera": 1200},
+ {"foto": "experimentos", "cajas": ["prompt-v1", "prompt-v2", "camino", "Experiments", "miga-casos"]}, {"texto": "experimentos"},
+ {"ir": "/project/miga/experiments/results?baseline=ee2801b738a8995d&c=26142c740cd3af49"}, {"espera": 5000},
  {"clic_en": "button[aria-label='Collapse filters']"}, {"espera": 1200},
- {"foto": "compara", "cajas": ["0.92", "+0.08", "prompt-v1", "prompt-v2", "SUMMARY"]},
- {"trae": "Soy Lalo"}, {"espera": 600}, {"foto": "compara_lalo", "cajas": ["Soy Lalo", "0.00"]}, {"texto": "compara_lalo"},
- {"ir": "/project/capi/datasets"}, {"espera": 2500}, {"clic_texto": "capi-casos"}, {"espera": 3500},
- {"foto": "casos", "cajas": ["capi-casos", "pago-de-oidas", "Soy Lalo", "Expected Output"]}]
+ {"foto": "compara", "cajas": ["0.92", "1.00", "+0.08", "prompt-v1", "prompt-v2", "SUMMARY", "Baseline"]}, {"texto": "compara"},
+ {"trae": "Ya le pagué a Lucía"}, {"espera": 800}, {"foto": "compara_luis", "cajas": ["Ya le pagué a Lucía", "0.00"]}, {"texto": "compara_luis"},
+ {"ir": "/project/miga/datasets/cmx2lukix000ulj07x9117mnz/items"}, {"espera": 4000},
+ {"foto": "casos", "cajas": ["miga-casos", "pago-de-oidas", "Ya le pagué a Lucía", "Expected Output", "Items"]}, {"texto": "casos"}]

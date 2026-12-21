@@ -1,15 +1,11 @@
-¿Hasta qué hora se puede sacar el coche del estacionamiento?
-Capi contestó sin dudar: a las diez y media.
-Lo inventó. El reglamento dice otra cosa.
-Un modelo no sabe lo que dicen tus documentos. Y cuando no sabe, completa con lo que suena razonable.
+Si cancelo con treinta horas, ¿me devuelven?
+Se lo preguntan a Miga, el agente de IA del WhatsApp de una pastelería. Sin buscar nada, el modelo contesta seguro: no, con menos de cuarenta y ocho horas no hay devolución.
+Es falso. Las políticas de la casa dicen otra cosa, y el modelo nunca las leyó: completa con lo que suena razonable.
 La salida se llama RAG: que busque antes de contestar. Son tres pasos.
-Uno: partir el documento en trozos. Aquí, veintiocho reglas.
-Dos: convertir cada trozo en un vector, una lista de números que guarda de qué habla. Los trozos que hablan de lo mismo quedan cerca.
-Tres: cuando llega una pregunta, se buscan los trozos más cercanos, y solo esos entran al contexto.
-Primera prueba. Capi busca… y contesta que a las nueve y media. Otra vez mal. Y ahora con una regla en la mano.
-¿Qué pasó? Buscó con una sola palabra: estacionamiento. Y le llegó la regla del estacionamiento gratis, no la del cierre. Contestó con lo que le trajeron.
-Ese es el punto débil de RAG: el modelo le cree al buscador.
-Segunda prueba, con la herramienta mejor descrita: pásale la pregunta completa. Ahora sí llega la regla veintiséis: la puerta cierra a las diez y cuarto.
-Y leyó ciento ochenta y cinco caracteres, de casi tres mil.
-RAG no es darle más memoria al modelo.
-Es darle un buscador. Y un agente contesta tan bien como busca.
+Uno: partir el documento en trozos. Aquí, veintiocho reglas, una por trozo.
+Dos: guardar cada trozo con su vector, una lista de números que resume de qué habla. Los que hablan de lo mismo quedan cerca.
+Tres: con la pregunta se buscan los trozos más cercanos, y solo esos entran al contexto.
+Primera prueba: la herramienta pide el tema en una palabra. Miga busca «cancelación», y llegan la regla de cancelar un envío y la de los eventos. Hablan de cancelar, pero de otra cosa.
+Segunda prueba: la herramienta pide la pregunta completa, con las palabras de la clienta. Y a la primera llega la regla diez: entre veinticuatro y cuarenta y ocho horas, se devuelve la mitad, en un vale.
+Así pasó en la corrida real. Con una palabra tuvo que buscar dos veces hasta dar con la regla: «cancelación», y luego «anticipo». Con la pregunta completa, una vez, y leyó trescientos setenta y cuatro caracteres de casi tres mil setecientos.
+El modelo le cree a lo que le traen. Y lo que le traen depende de una línea: la descripción de la herramienta. RAG contesta tan bien como busca.

@@ -6,7 +6,10 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-PAUSAS = {"con un print no": .45, "grabar eso se llama": .5, "ahora mira la misma": .45, "cada renglón es un": .35,
-          "y ahí está la": .45, "quien hubiera querido": .3, "cada paso guarda además": .5, "langfuse es de código": .45,
-          "y cuando tu agente": .45, "sin trazas un agente": .5}
-capitulo(AQUI, "a12_trazas", PAUSAS, musica_desde=16.0)
+# Una pausa donde la imagen cambia de sitio: dibujo → terminal y Langfuse → dibujo (los renglones) → Langfuse (qué entró
+# y qué salió) → código → dibujo (el cierre).
+PAUSAS = {"quien contesta es": .35, "en qué se le": .4, "para verlo cada": .35, "primer paso el": .4, "contestan al instante": .25,
+          "segundo paso el": .35, "así se ve": 2.2, "cada renglón es": .35, "las tres llamadas": .35, "las herramientas todas": .7,
+          "ahí está la": .4, "y cada paso": 1.0, "miga ofreció sábado": .25, "en la respuesta no": .3, "en el código son": .9,
+          "toda la corrida": .7, "y paty recibe": .5}
+capitulo(AQUI, "a12_trazas", PAUSAS, musica_desde=1.0)  # pista de 117.8 s, clase de 115.6; con 1.5 el bajón del segundo 62 de la pista caía en la pausa tras «modelo»

@@ -1,1 +1,1 @@
-a18_ontologia {"cortes":[],"tapa_la_voz":[],"limpio":true}
+a18_ontologia {"cortes":[{"t":"00:29","que":"La palabra 'sistema' está partida por un silencio brusco entre 'sis' y 'tema'."}],"tapa_la_voz":[],"limpio":false}

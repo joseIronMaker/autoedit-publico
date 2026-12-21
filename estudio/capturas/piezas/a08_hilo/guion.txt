@@ -1,12 +1,16 @@
-Le digo que esta semana jugamos a las nueve. Y el programa termina.
-Lo abro otra vez, y le pregunto: ¿a qué hora jugamos?
-A las nueve.
-Pero el modelo no se acordó de nada. Los modelos no tienen memoria: cada llamada empieza en blanco.
-Lo que pasó fue esto. La conversación se guardó en un archivo. Y cuando llegó la segunda pregunta, el programa le volvió a mandar al modelo todo lo anterior, completo, más la pregunta nueva.
-Esa es la memoria corta de un agente. No es que recuerde: es que le vuelves a leer la conversación entera, cada vez.
-En LangGraph son dos piezas. Un checkpointer, que guarda el estado después de cada paso. Y el nombre del hilo: mismo nombre, misma conversación.
-Mira: la misma pregunta, en otro hilo. No sabe nada del cambio. Contesta que a las ocho, como siempre.
-Y esto tiene un costo que se puede ver. En el primer mensaje entraron cincuenta y siete tokens. En el segundo, quinientos ochenta y uno. Cada vuelta carga con todas las anteriores.
-Por eso las conversaciones largas se vuelven lentas y caras. Y por eso llega un momento en que hay que resumir, o recortar.
-La memoria corta de un agente es un archivo, y una regla:
-antes de contestar, vuelve a leerlo todo.
+Ana le escribe a una pastelería: quiero un chocolate para veinte personas, el viernes. Y más tarde: ¿qué te había pedido?
+Quien contesta es Miga, un agente de inteligencia artificial.
+Pero el modelo no recuerda nada, y cada mensaje lo atiende un programa nuevo que contesta y termina.
+¿Cómo sigue la plática? Con un hilo: la plática completa, guardada en un archivo.
+Primer mensaje, hilo nuevo. Miga consulta el precio y la agenda, y todo queda en el hilo.
+Para contestar, el modelo lee trescientos ochenta y nueve tokens, pedazos de palabra.
+Contesta: sí hay lugar el viernes; setecientos veinte pesos.
+El hilo se guarda, y el programa termina.
+Llega la segunda pregunta. Arranca otro programa, saca el hilo de Ana, le pega la pregunta, y el modelo lo vuelve a leer todo, desde el hola: quinientos setenta y ocho tokens.
+Ahora sí sabe: chocolate mediano, el viernes.
+Así se ve de verdad: dos programas distintos, y el segundo recuerda.
+El hilo es solo un nombre. Desde otro número, la misma pregunta es otro hilo, y en el archivo no hay nada.
+Doscientos un tokens, y Miga no sabe de qué le hablan: pide el nombre, para buscarlo.
+En el código, la memoria es un parámetro: un checkpointer, que guarda la plática en el archivo después de cada paso. Y el nombre del hilo decide cuál se carga.
+El modelo no recuerda: antes de contestar, vuelve a leerlo todo. Por eso, en una plática larga, cada mensaje cuesta más que el anterior.
+Y Ana recibe su respuesta: su chocolate para veinte, el viernes.

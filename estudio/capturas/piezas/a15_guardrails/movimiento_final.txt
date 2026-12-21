@@ -1,1 +1,1 @@
-estudio/capturas/piezas/a15_guardrails/final.mp4: parados 18.4% | mediana 1.09 | primeros 3 s 2.55 | tramo parado máx 1.5 s
+estudio/capturas/piezas/a15_guardrails/final.mp4: parados 21.8% | mediana 0.67 | primeros 3 s 1.58 | tramo parado máx 2.4 s

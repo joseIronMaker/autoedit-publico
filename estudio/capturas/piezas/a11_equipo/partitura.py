@@ -8,7 +8,8 @@ from sonido_serie import capitulo  # noqa: E402
 
 # Una pausa donde la imagen cambia de sitio: terminal → dibujo → terminal → código (el lector, su herramienta) →
 # terminal (el gasto) → código (el encargo) → terminal.
-PAUSAS = {"segunda forma capi": .5, "ahora el contexto": .5, "eso es un sistema": .4, "y fíjate en lo": .45,
-          "para capi el lector": .35, "cuándo vale la pena": .4, "y cuándo no": .3, "mira el gasto": .5,
-          "y el lector no sabe": .45, "un segundo agente": .5, "te da un contexto": .3}
-capitulo(AQUI, "a11_equipo", PAUSAS, musica_desde=13.0)        # (11 * 3) % 20
+PAUSAS = {"quien contesta es": .35, "pero la regla de": .35, "primera forma un": .5, "el modelo revisa": .3,
+          "segunda forma un": .7, "miga atiende y": .3, "la cobranza empieza": .35, "revisa lo pendiente no": .3,
+          "así se ve": 1.5, "con las veintiocho": .4, "con el equipo cero": .5, "en el código la": 1.0,
+          "partir al agente": .8, "y luis recibe": .5}
+capitulo(AQUI, "a11_equipo", PAUSAS, musica_desde=11.0)        # 13 no alcanzaba: la pista mide 117.8 s y el capítulo 105.4

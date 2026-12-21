@@ -1,0 +1,116 @@
+Curso de agentes
+/
+miga
+/
+Traces
+2baa32e521c3b51a6af445b3a49bfe9d
+11.68s
+$0.004
+2k tokens
+session
+clase-12
+Tree
+Timeline
+Graph
+LangGraph
+11.68s
+model
+3.85s
+ChatGoogleGenerativeAI
+3.84s
+$0.001118
+tools
+0.00s
+catalogo
+0.00s
+tools
+0.00s
+disponibilidad
+0.00s
+model
+2.45s
+ChatGoogleGenerativeAI
+2.45s
+$0.000849
+tools
+0.28s
+tipo_de_cambio
+0.28s
+model
+5.10s
+ChatGoogleGenerativeAI
+5.09s
+$0.001833
+ChatGoogleGenerativeAI
+2026-11-29 19:42:12.233
+3.84s
+$0.001
+547 tokens
+gemini-3.8-flash
+Preview
+Metadata
+Scores
+Log View
+Formatted
+Raw
+Tools
+Called 2
+Not called 1
+1.catalogo
+2.disponibilidad
+System
+
+Eres Miga: contestas el WhatsApp de la Pastelería Migajón, que hace pasteles por encargo en la Ciudad de México. Lucía es la dueña. Contestas amable y en corto, con buena ortografía. Sin markdown ni emojis.
+
+User
+
+¿Cuánto cuesta un tres leches para 20, en dólares? Lo quiero el domingo.
+
+Assistant
+1.catalogo
+call_6001562553439049903
+Path	Value
+producto
+	
+tres leches
+2.disponibilidad
+call_6001562553439051360
+Path	Value
+dia
+	
+domingo
+Curso de agentes
+Go to...
+Ctrl
+K
+Home
+Dashboards
+Observability
+Tracing
+Sessions
+Users
+Topics
+BETA
+Alerts
+Context management
+Skills
+Prompts
+Evaluation
+Playground
+Scores
+Evaluators
+Human annotation
+Datasets
+Experiments
+Infrastructure
+AI Gateway
+Star Langfuse
+See the latest releases and help grow the community on GitHub
+Settings
+Book a call
+Support
+M
+Miga
+v4.88.0 OSS
+
+Tracing | Langfuse

@@ -6,7 +6,6 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-PAUSAS = {"para entenderlo mira": .45, "ahora le doy": .5, "y aquí está": .4, "tu programa la": .3, "el modelo lo lee": .3,
-          "así se ve": .55, "regresa al código": .55, "eso es un agente": .55, "anthropic lo dice": .4,
-          "no es una inteligencia": .45, "en este curso": .5, "y todo empieza": .4}
+PAUSAS = {"primero mira qué": .35, "ahora le doy": .45, "y aquí está": .3, "así se ve": 2.0, "este es el": .4, "otra vuelta el": .35,
+          "eso es un agente": .4, "no es una inteligencia": .35, "y el cliente se": .4}
 capitulo(AQUI, "a01_agente", PAUSAS, musica_desde=4.0)

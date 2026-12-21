@@ -1,16 +1,18 @@
-Le pregunto si va a llover el jueves a las ocho.
-Y pide el clima de las ocho… de la mañana.
-La cascarita es de noche. Eso lo sabe cualquiera del grupo. El modelo, no.
-Y el error no fue del modelo. Fue de una línea: la descripción de la herramienta decía una sola palabra. Clima.
-Porque el modelo nunca ve tu código. Lo único que recibe de tu función es esto: el nombre, una descripción, y los parámetros.
-Con eso decide cuándo usarla, y qué mandarle.
-Ahora mira la otra descripción. Dice: la reta es de noche; veinte son las ocho.
-Misma pregunta, mismo modelo. Ahora manda veinte.
-La descripción de una herramienta no es documentación. Es parte del prompt.
-Y hay una segunda mitad: lo que la herramienta contesta, el modelo también lo lee.
-Le pido apartar la cancha a las once de la noche. A esa hora está cerrada. Pero la herramienta no truena: contesta con un mensaje escrito para el modelo. Qué pasó, y qué puede hacer: la cancha abre de seis a diez; propón otra hora.
-El modelo lo lee, y hace justo eso: explica que está cerrada, y ofrece otra hora.
-Un error bien escrito también es una instrucción.
-Así que, si tu agente usa mal una herramienta, antes de cambiar de modelo, lee lo que le escribiste.
-Escríbela como se la explicarías a alguien nuevo en el equipo.
-Porque eso es exactamente lo que es.
+Paty le escribe a una pastelería: apúntame un tres leches para veinte personas, el domingo.
+Quien contesta es Miga, un agente de inteligencia artificial.
+Una herramienta es una función de tu programa. Esta levanta pedidos, y su código sabe que los domingos se cierra.
+El modelo no ve nada de eso. Solo ve la ficha: un nombre, una descripción, y los datos que pide.
+Primero, una ficha vaga. La descripción dice: pedido. Y de cada dato, solo que es texto.
+El modelo llena la llamada: Paty, tres leches, y en tamaño escribe: veinte personas.
+Adivinó. Nadie le dijo que los tamaños son chico, mediano o grande.
+Ahora, la ficha clara: cada dato trae su pista. Tamaño: chico, mediano o grande.
+Misma petición. Ahora escribe: mediano.
+Tu programa ejecuta la función, y el código contesta con un error: los domingos cerramos; propón lunes treinta o martes primero.
+El error no truena nada: es texto, y regresa al modelo.
+Así se ve corriendo de verdad. Esto es todo lo que el modelo recibe de tu herramienta: nombre, descripción y parámetros. Ni una línea de código.
+La misma petición, con las dos fichas. Vaga: veinte personas. Clara: mediano.
+La ficha sale de aquí: del comentario que escribes al principio de la función.
+Con la ficha clara, la llamada llega a la función, y regresa el error.
+Un error bien escrito también es una instrucción: dice qué pasó, y qué hacer ahora.
+El modelo lo lee, y ya sabe qué contestar.
+Y Paty recibe su respuesta: el domingo cerramos; ¿te acomoda el lunes treinta, o el martes primero?

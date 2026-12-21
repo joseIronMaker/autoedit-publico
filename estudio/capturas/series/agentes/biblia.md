@@ -130,3 +130,63 @@ modelo más listo: es un sistema».
 `series/agentes/graba.py <id>` (sesiones) → leer los `cast` con `vecast.py` → `guiones.py` → `voces.sh <id>` y `oye.py` →
 `partitura.py --tiempos` → `escena.py` → hojas → `arranque.sh` → `partitura.py` → `termina.sh <id>`. El reparto a agentes y el
 guion gráfico de cada clase están en `encargo.md`.
+
+## Trampas de la segunda versión (Miga, 29-nov-2026)
+- **Precios que el modelo no pueda adivinar.** Con el mediano a $650, el modelo solo «inventaba» $650 exacto 4 de 4
+  veces: el precio típico. Por eso es $690. Lo que la clase demuestra que el modelo NO sabe tiene que ser imposible de
+  atinar.
+- **Las vueltas se cuentan con los tiempos del cast.** En la clase 1 el programa imprimió «pide, recibe, pide, recibe»,
+  pero el modelo había pedido las dos herramientas en la MISMA respuesta (paralelo). Una vuelta es una llamada al modelo.
+- **Clase 11: la regla presente pesa más que partir en equipo.** Con este modelo, la «dilución del contexto» no se
+  reprodujo: el agente con 9 herramientas y la regla escrita no anotó el pago de oídas (0 de 10). El equipo no hace más
+  cuidadoso al modelo; le da a cada regla un contexto chico, y Miga ni siquiera tiene con qué anotar.
+- **LangGraph 1.2 trae `recursion_limit` 10007 por defecto** (unas 5000 llamadas). Un agente terco sin tope reintentó
+  cada 2 s y no paró en 10 minutos.
+- **La descripción de una herramienta ya es un guardarraíl:** si dice «datos privados», Gemini se niega solo 3 de 4
+  veces. En la clase 15 va llana para que la fuga se vea.
+- **Un juez de evals con igualdad exacta de herramientas castiga consultas inocentes.** El de la 13 castiga solo las que
+  escriben y sobran.
+- **RAG:** «mi pastel» en vez de «el pastel» reordena lo que se recupera, y el agente se corrige solo buscando otra vez.
+- **`pgrep -f` / `pkill -f` dentro de un `bash -c` atrapan al propio shell** (exit 144).
+- **Una salida en vivo pasada por `| grep` no aparece hasta el final:** escríbela a un archivo.
+- **Docker:** si `docker` no existe en WSL, Docker Desktop está apagado en Windows. El Langfuse local se creó con el
+  proyecto `capi`: la URL de una traza dice `/project/capi/` hasta que se reinstale con `prepara.sh` (ya dice `miga`).
+- **Los efectos tapaban sílabas** (a02, a03, a15; la escucha lo oyó igual en tres de tres pasadas). El golpe del rótulo
+  caía 0.05 s antes de la palabra a -9 dB, más fuerte que la voz, y se comía «Quien». Un sello de la animación cayó sobre
+  el «-je» de «mensaje». El tecleo de la máquina y el soplido de los vuelos se encimaban con la voz. Arreglo en
+  `kit/sonido_serie.py`: el golpe del rótulo va 0.3 s antes, en la pausa; tecleo y soplido más bajos y el soplido fuera de
+  la banda de la voz; y `_agacha_efectos` baja 9 dB los EFECTOS (no la música) mientras suena la voz.
+  Una toma de voz también puede traer palabras partidas (a02, «vein…te»). Si la escucha marca la MISMA palabra en tres
+  pasadas, primero escucha la voz sola (`voz_108.wav`). Si ahí está limpia, el problema es la mezcla; si no, regraba la voz.
+- **Gemini, viendo las clases solas, repite dos quejas.** La máquina dice «MODELO» y nadie dice qué es: va un rótulo «El
+  modelo: la IA que lee y escribe texto.». Y en a15 la pastelería nunca se nombra, porque la voz solo dice «un agente de
+  IA». El negocio se nombra en los primeros segundos, en la voz o en un rótulo.
+- **`atempo` partía palabras** (a02, a16). La toma original (`voz.wav`) salía limpia en la escucha, y la acelerada con
+  `atempo=1.08` salía con sílabas partidas («vein…te», «herra…mientas»). En a16 lo mismo pasó en dos tomas distintas.
+  `voces.sh` acelera ahora con `rubberband` (tempo 1.08, mismos tiempos), y con eso la toma de a16 quedó limpia. Si una
+  voz vieja sale partida, NO regrabes: vuelve a acelerar su `voz.wav` con la línea de `voces.sh`.
+- **Un render salió con la mezcla VIEJA y la verificación lo pasó** (a11, 29-nov-2026). `partitura.py` se detuvo porque la
+  música no alcanzaba: la clase duraba 105 s y la pista mide 117.8, empezando en el segundo 13. `fila.sh` no lo notó
+  porque el `| tail -1` se tragó el error, y `termina.sh` unió el video nuevo con la mezcla de la versión anterior.
+  `-shortest` lo recortó a 90 s, con la voz de Capi. Arreglo: `fila.sh` usa `pipefail`, no renderiza si falla
+  `partitura.py` y al final compara la duración del final con la de la voz (`tiempos.json`). Al día siguiente atrapó a06.
+  Con clases de 110 s o más, `musica_desde` tiene que ser 3 o menos (la pista mide 117.8 s).
+- **No se edita un script mientras una fila lo está corriendo**: bash lo lee mientras avanza, y al terminar el ciclo
+  ejecutaría lo que quede en ese punto del archivo nuevo. Se edita una copia y se pone en su lugar cuando acabe la fila.
+- **LA ESCUCHA DE GEMINI INVENTA CORTES EN LAS FRONTERAS DE 30 s** (30-nov-2026, medido): Gemini oye el audio por ventanas
+  de ~30 s, y la palabra que cae justo en 0:30, 1:00 o 1:30 la oye «partida por un silencio» aunque esté entera. Cinco
+  tomas distintas de a07 marcaban fallos siempre ahí. Con los primeros 15 s recortados, esos avisos desaparecían (2 de 2);
+  dos silencios de 0.25 s metidos a propósito a media palabra se seguían oyendo en su sitio nuevo (2 de 2). Las tomas viejas
+  que se desecharon por «sílabas partidas» (a02 «ca-mino» en 1:30, a16 «herra-mientas» en 0:59) también salen limpias así:
+  parte de lo que se persiguió en este curso eran avisos de frontera. `kit_escucha.py` ahora oye dos veces (tal cual y sin
+  los primeros 15 s) y descarta solo lo que cae en una frontera y la otra pasada no confirma (`descartado_por_frontera`).
+  OJO: poner 15 s de silencio DELANTE no sirve de prueba: así Gemini no oyó ni los defectos fabricados.
+- **El alineador aprieta las cifras dichas con palabras** («doscientos cuarenta y ocho caracteres» quedó en 1 s al final
+  del tramo, en dos tomas seguidas de a07), y la pausa que se pone antes de esa frase cae a media palabra: `kit_sonido`
+  avisa «la pausa cerca de … no encontró silencio», pero `fila.sh` se lo tragaba. Antes de mezclar, comprobar que cada
+  frase de `PAUSAS` tenga un silencio real (< −38 dB) cerca; si no, corregir esos tiempos en `palabras.json` midiendo
+  la energía de `voz_108.wav` cada 20 ms.
+- **La pista de música trae silencios y regresos propios** (los primeros ~16 s van entrecortados, con silencios digitales
+  entre golpes, y el ritmo vuelve de golpe tras cada quiebre). Si uno cae en una pausa de la voz, se oye como corte.
+  `musica_desde` se elige midiendo (`scratchpad/elige_musica.py <pieza>`), no a ojo.
+- **El sonido de un corte de plano caía encima de palabras** («traen» en a19): ahora va en un silencio real cercano o no va.

@@ -1,0 +1,67 @@
+{
+  "que_entendi_en_una_frase": "Que para evitar que un agente de IA gaste dinero en bucles infinitos, invente datos o tome decisiones críticas por su cuenta, hay que ponerle límites estrictos mediante código y no solo con instrucciones en texto.",
+  "el_problema_del_principio": {
+    "cual_es": "Un cliente pide por WhatsApp el precio en dólares de un pastel, pero el servicio que consulta el tipo de cambio está caído y el agente de IA se queda atrapado intentando consultarlo infinitamente, costando dinero en cada intento.",
+    "en_que_segundo_lo_entendi": 24
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:50",
+      "termino": "middleware / ModelCallLimitMiddleware",
+      "por_que": "Aparece en el código como la solución mágica de 'una línea', pero si no eres programador familiarizado con esa librería específica, no sabes qué es un middleware."
+    },
+    {
+      "t": "01:26",
+      "termino": "SqliteStore / checkpointer=SqliteSaver",
+      "por_que": "Se muestran en el código mientras la voz dice 'memoria de cada plática, libreta de lo que aprende', pero no queda claro cuál es cuál ni cómo funcionan."
+    },
+    {
+      "t": "01:29",
+      "termino": "HumanInTheLoopMiddleware",
+      "por_que": "Se menciona como 'permiso', pero no se explica cómo se conecta eso con la dueña (Lucía) en la vida real."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "El encabezado dice 'CURSO DE AGENTES 14 / 20' y 'dibujo - con los datos de la corrida real', dando por sentado que ya conozco el formato del curso y a qué se refiere con 'corrida real'."
+    },
+    {
+      "t": "00:50",
+      "que": "La función `create_agent` y variables como `modelo()`, `inestable`, `TERCO`, `TODAS`, `apunta`, `con_libreta`. Se muestran en código asumiendo que ya vimos en las 13 lecciones anteriores cómo se construyó este proyecto en Python."
+    },
+    {
+      "t": "01:25",
+      "que": "El resumen de 'El núcleo de Miga' enumera componentes ('memoria de cada plática', 'libreta de lo que aprende') muy rápido, como si fuera un repaso de cosas que ya se armaron en videos pasados."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:01",
+      "quien": "Pastelería Migajón (aparece en el WhatsApp, pero nunca se introduce qué es este negocio de ejemplo)."
+    },
+    {
+      "t": "01:08",
+      "quien": "Luis (un supuesto cliente que aparece de la nada en la terminal diciendo que ya pagó un anticipo)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al final (01:37) vuelve a aparecer el WhatsApp y el agente le responde al cliente en inglés dándole el precio en pesos mexicanos (720) y avisándole honestamente que por el momento no tiene el tipo de cambio para dárselo en dólares."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:37",
+      "por_que": "El letrero dice 'tope: 4 llamadas', pero el reloj se detiene en '03 intentos' y la narradora dice 'Catálogo, tres intentos y el código lo para'. Tardo en procesar que la llamada al catálogo cuenta como la 1ª llamada al modelo y los 3 intentos fallidos del tipo de cambio suman las 4 llamadas totales."
+    },
+    {
+      "t": "01:06",
+      "por_que": "Cambia bruscamente de tema ('Tercero: el dinero') e introduce un caso totalmente distinto (un tal Luis diciendo que pagó en efectivo) que no tiene nada que ver con el pastel en dólares del principio."
+    },
+    {
+      "t": "01:23",
+      "por_que": "En el código final (`miga/agente.py`) pasa a decir `run_limit=8` cuando todo el video estuvo explicando el ejemplo con un tope de 4 llamadas."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

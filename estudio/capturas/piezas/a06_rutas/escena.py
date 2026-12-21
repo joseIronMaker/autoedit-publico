@@ -1,16 +1,22 @@
-"""a06 · Rutas y paralelo: dos grafos que se abren en ramas. En uno eliges una; en el otro las recorres todas.
+"""a06 · Rutas y paralelo: un modelo chico reparte los mensajes; lo que no se estorba va a la vez.
 
-Todo son capturas: las dos corridas (tres mensajes con su ruta y su tiempo; el aviso armado una tras otra y en paralelo), el
-código de las dos lecciones y los dos dibujos que LangGraph genera de él (`web/06_*.png`, con la caja de cada nodo en su `.json`).
+Se entiende solo: abre con la bandeja del WhatsApp de la pastelería (cuatro mensajes: un pedido, una queja, una pregunta y un
+spam) y cierra en el teléfono, con cada chat contestado por su ruta. Tres tramos animados (`anim/a06.ts`: el portero sella
+cada comanda y la canaleta la deja en su charola; luego la comanda de los tres días suelta tres boletos que corren una tras
+otra y después a la vez; al final, la bandeja) y, entre ellos, la prueba: las dos corridas, el código y el dibujo del grafo.
+
+Lo que pasó de verdad (cast/02_rutas.cast): el portero mandó el pedido de don Ramiro y la pregunta al agente (9.8 s y 7.3 s);
+la queja salió con la respuesta fija de Lucía en 1.2 s y el spam sin respuesta en 0.9 s. El agente despertó 2 de 4 veces.
+cast/04_paralelo.cast: tres consultas al horno, 15.0 s una tras otra y 5.5 s a la vez; jueves y viernes hay lugar, el
+sábado está lleno. Las partes se suman en el orden de los nodos (jueves, sábado, viernes), no en el que terminan.
 
     PATH=.venv/bin:$PATH .venv/bin/python estudio/capturas/piezas/a06_rutas/escena.py
 """
 import json
+import re
 import sys
+import time
 from pathlib import Path
-
-import numpy as np
-from PIL import Image
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
@@ -18,240 +24,203 @@ from clase import Clase  # noqa: E402
 
 P = Clase(AQUI, "a06", 6, "Rutas y paralelo")
 T = P.T
-
-rutas = P.term("rutas", AQUI / "cast/02_rutas.cast")
-par = P.term("par", AQUI / "cast/04_paralelo.cast")
-codr = P.term("codr", AQUI / "cast/01_codigo_rutas.cast", cols=70)       # 70 columnas: los comentarios largos no se parten
-codp = P.term("codp", AQUI / "cast/03_codigo_paralelo.cast", cols=70)
-rut = P.imagen("dib_rutas", AQUI / "web/06_rutas.png")
-pp = P.imagen("dib_paralelo", AQUI / "web/06_paralelo.png")
-NR = json.loads((AQUI / "web/06_rutas.json").read_text(encoding="utf-8"))["nodos"]         # cajas en píxeles de la foto
-NP = json.loads((AQUI / "web/06_paralelo.json").read_text(encoding="utf-8"))["nodos"]
-BLANCO = "#ffffff"
-E_RUT, E_PAR = "LangGraph · el dibujo que genera de 06_rutas.py", "LangGraph · el dibujo que genera de 06_paralelo.py"
-E_CODR, E_CODP = "terminal · lecciones/06_rutas.py", "terminal · lecciones/06_paralelo.py"
+CURSO = Path.home() / "tiktok/curso-agentes"
+DIBUJO = "dibujo · con los datos de la corrida real"
 E_RUN, E_RUNP = "terminal · python lecciones/06_rutas.py", "terminal · python lecciones/06_paralelo.py"
+E_CODR, E_CODP = "terminal · lecciones/06_rutas.py", "terminal · lecciones/06_paralelo.py"
+E_RUT = "LangGraph · el dibujo que genera de 06_rutas.py"
+BLANCO = "#ffffff"
 VELO = .58                                                               # en una foto blanca, lo de alrededor queda en penumbra
+CC = 54
+
+
+def texto(cast):
+    """Lo que la grabación imprimió, sin colores (como `vecast.py`)."""
+    filas = [json.loads(l) for l in Path(cast).read_text(encoding="utf-8").splitlines()[1:]]
+    t = "".join(f[2] for f in filas if f[1] == "o")
+    return re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]|\x1b\]133;A\x07", "", t).replace("\r", "").split("agentes $ exit")[0]
+
+
+def hora(cast, t):
+    """La hora del reloj cuando la grabación imprimió eso (la cabecera del cast trae el segundo en que empezó)."""
+    ts = json.loads(Path(cast).read_text(encoding="utf-8").splitlines()[0])["timestamp"]
+    return time.strftime("%H:%M", time.localtime(ts + t))
 
 
 def une(*cajas):
     return min(c[0] for c in cajas), min(c[1] for c in cajas), max(c[2] for c in cajas), max(c[3] for c in cajas)
 
 
-def tinta(ruta, x0, y0, x1, y1):
-    """Caja de los trazos oscuros (las flechas) dentro de esa zona de la foto: se mide en la imagen, no a ojo."""
-    a = np.array(Image.open(ruta).convert("RGB")).max(axis=2)[y0:y1, x0:x1] < 120
-    ys, xs = np.nonzero(a)
-    return int(x0 + xs.min()) - 4, int(y0 + ys.min()) - 4, int(x0 + xs.max()) + 4, int(y0 + ys.max()) + 4
+junta = lambda b: " ".join(x for x in (l.strip() for l in b.strip().splitlines()) if x)
+rut = P.term("rutas", AQUI / "cast/02_rutas.cast")
+codr = P.term("codr", AQUI / "cast/01_codigo_rutas.cast", cols=70)       # 70: las líneas largas no se parten
+par = P.term("par", AQUI / "cast/04_paralelo.cast")
+codp = P.term("codp", AQUI / "cast/03_codigo_paralelo.cast", cols=70)
+dib = P.imagen("rutas_dibujo", AQUI / "web/06_rutas.png")
+NR = json.loads((AQUI / "web/06_rutas.json").read_text(encoding="utf-8"))["nodos"]
+
+# ------------------------------------------------------------------ los textos de la animación: los de las corridas reales
+t2 = texto(AQUI / "cast/02_rutas.cast")
+B = [(junta(b[1]), b[2], float(b[3]), junta(b[4]))
+     for b in re.finditer(r"«(.*?)»\s*\n\s*ruta: (\w+) \(([\d.]+) s\)\n(.*?)(?=\n\n«|\nagentes \$|\Z)", t2, re.S)]
+mensajes, rutas, segs, resps = [list(x) for x in zip(*B)]
+assert rutas == ["pedido", "queja", "pregunta", "spam"], rutas
+assert mensajes[0].startswith("Soy don Ramiro. Quiero un pay de queso") and "betún" in mensajes[1] and "40 personas" in mensajes[2] and "iPhone" in mensajes[3]
+assert segs[1] < 1.5 and segs[3] < 1.5 and 9 <= segs[0] < 10, segs     # la voz: «en un segundo; el pedido, en casi diez»
+assert resps[1].startswith("Lamento mucho lo que pasó. Le paso tu mensaje a Lucía, la dueña") and resps[3] == "(no se contesta)", resps
+assert "viernes" in resps[0] and "320 pesos" in resps[0], resps[0]      # «el viernes sí, por trescientos veinte pesos»
+assert sum(r in ("pedido", "pregunta") for r in rutas) == 2               # «el agente despertó solo dos veces de cuatro»
+nombres = [(lambda q: f"{q[1] or ''}{q[2]}" if q else "Sin nombre")(re.match(r"Soy (don |doña )?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)", x)) for x in mensajes]
+assert nombres == ["don Ramiro", "Sin nombre", "Sin nombre", "Sin nombre"], nombres     # solo don Ramiro dijo su nombre
+horas = [hora(AQUI / "cast/02_rutas.cast", P.aparece(rut, "«" + x[:20])) for x in mensajes]
+t4 = texto(AQUI / "cast/04_paralelo.cast")
+pregunta5 = junta(t4.split("» ", 1)[1].split("\n\n", 1)[0])
+t_seq, t_par = float(re.search(r"una tras otra: ([\d.]+) s", t4)[1]), float(re.search(r"en paralelo:\s+([\d.]+) s", t4)[1])
+assert (t_seq, t_par) == (15.0, 5.5), (t_seq, t_par)                    # la voz: «quince segundos», «cinco segundos y medio»
+partes = [junta(p) for p in re.findall(r"- (.*?)(?=\n\s*- |\Z)", t4.split("en paralelo:", 1)[1].split("\n", 1)[1], re.S)]
+DIAS = ["jueves", "viernes", "sábado"]
+dia_parte = [next(i for i, d in enumerate(DIAS) if d in p) for p in partes]
+assert sorted(dia_parte) == [0, 1, 2], (partes, dia_parte)
+de = {DIAS[i]: p for i, p in zip(dia_parte, partes)}
+assert "cuatro" in de["jueves"] and "dos" in de["viernes"] and "lleno" in de["sábado"], de   # «jueves y viernes sí, sábado no»
+H = json.loads((CURSO / "datos/catalogo.json").read_text(encoding="utf-8"))["horno"]
+assert not (CURSO / "datos/estado.json").exists(), "hay pedidos nuevos: contarlos en el horno"
+dias = [[d, H["ya_apartados"][d], H["pedidos_por_dia"]] for d in DIAS]
+assert [c - o for _, o, c in dias] == [4, 2, 0], dias                    # lo mismo que dijeron las tres ramas
+TXT = {"nombres": nombres, "mensajes": mensajes, "rutas": rutas, "respuestas": [r if r != "(no se contesta)" else "" for r in resps],
+       "horas": horas, "nombre5": "Sin nombre", "hora5": hora(AQUI / "cast/04_paralelo.cast", P.aparece(par, "- ")),
+       "pregunta5": pregunta5, "dias": dias, "partes": partes, "dia_parte": dia_parte,
+       "t_seq": f"{t_seq:.1f} s", "t_par": f"{t_par:.1f} s"}
+# el código grabado: la queja y el spam no llaman a ningún modelo; las tres ramas salen del inicio
+tr, tp = texto(AQUI / "cast/01_codigo_rutas.cast"), texto(AQUI / "cast/03_codigo_paralelo.cast")
+assert "def queja(e):" in tr and "def spam(e):" in tr and tr.count("invoke") == 2, "clasifica y agente: las dos únicas llamadas"
+assert "g.add_edge(START, dia)" in tp and "# las tres salen juntas" in tp
+
+# ------------------------------------------------------------------ las marcas, de la voz
+s = lambda f, d=0.0: round(T(f).s + d, 3)
 
 
-def v(cap, f0, f1, c0, c1, **k):
-    """Esas filas y columnas de una terminal, centradas en la ventana."""
-    return cap.vista(f0, f1, c0, c1, libre=True, **{"margen": .04, **k})
+def palabra(w, desde):
+    """Tiempo de la primera palabra `w` dicha a partir de `desde`."""
+    return round(next(x["s"] for x in T.W if x["s"] >= desde - .05 and re.sub(r"\W", "", x["w"].lower()) == w), 3)
 
 
-def foto(cap, caja, **k):
-    return cap.vista(caja=caja, libre=True, **k)
+PASO = 1.1                                                         # cada boleto, una tras otra: 1.1 s
+M = {"msg": .1, "salen": s("miga es un", -.2), "n_preg0": s("los cuatro tienen", -.1), "n_preg": s("primero los lee", -.3),
+     "n_enrutar": s("eso es enrutar"),
+     "lee1": s("pedido al agente", -.6), "lee2": s("queja respuesta fija", -.6), "lee3": s("pregunta al agente", -.6),
+     "lee4": s("spam no se", -.6), "resumen": s("el agente despertó"),
+     "nuevo": s("otro mensaje", -1.5), "parte": s("son tres consultas", .3), "sec": s("una tras otra", -1.4), "paso": PASO,
+     "par": s("este grafo las", .4), "suma": s("en el código las", .5),
+     "cierra": s("y en el teléfono", -.4), "c1": s("don ramiro sabe", -.1), "c2": s("la queja recibe", -.15),
+     "c3": s("el spam nada", -.1), "c4": s("y quien preguntó", -.1), "fin": P.dur,
+     # el arranque y el portero: lo que la voz nombra se enciende
+     "r1": s("un pedido una", -.1), "r2": s("una queja una", -.1), "r3": s("una pregunta y", -.1), "r4": s("y un spam", .1),
+     "cajas": s("cajas que trabajan"), "flechas": s("unidas con flechas"), "chico": s("primero los lee", -.2),
+     "camino": s("su camino eso", -.1)}
+LEE = [M[f"lee{i}"] for i in range(1, 5)]
+assert M["salen"] + 1.2 < M["lee1"] - .7 and all(b - a >= 2.2 for a, b in zip(LEE, LEE[1:])), LEE
+assert LEE[3] + 2.0 < M["resumen"] and M["parte"] + 1.1 < M["sec"] and M["sec"] + 3 * PASO + .3 < M["par"]
+assert M["cierra"] < M["c1"] < M["c2"] < M["c3"] < M["c4"]
+F = PASO / 1.6
+agente = [i for i, r in enumerate(rutas) if r in ("pedido", "pregunta")]
+SON1 = {"burbujas": [round(M["msg"] + .35, 3)],
+        "vuelos": [round(x - .7, 3) for x in LEE] + [round(x + 1.3, 3) for x in LEE],
+        "maquina": [[x, round(x + .55, 3)] for x in LEE] + [[round(LEE[i] + 2.0, 3), round(LEE[i] + 3.2, 3)] for i in agente],
+        "sellos": [round(x + .6, 3) for x in LEE], "fichas": [round(x + .85, 3) for x in LEE]}
+contestados = [i for i, r in enumerate(TXT["respuestas"]) if r]
+SON2 = {"burbujas": [round(M["nuevo"] + .45 + .22 * k, 3) for k in range(len(contestados))] + [round(M["nuevo"] + 1.5, 3)],
+        "vuelos": [round(M["nuevo"] + 2.4, 3)], "tarjetas": [round(M["parte"] + .22 * k, 3) for k in range(3)],
+        "sellos": [round(M["sec"] + PASO * k + .85 * F, 3) for k in range(3)] + [round(M["par"] + .85 * F, 3)],
+        "fichas": [round(M["sec"] + PASO * k, 3) for k in range(3)] + [M["par"]]}
+COMUN = dict(escena="a06", m=M, txt=TXT)
 
+# ------------------------------------------------------------------ A · la bandeja, el portero y las cuatro rutas
+t_b1 = s("así se ve", -.55)
+P.grafico(0, t_b1 + .35, "anim", etiqueta=DIBUJO, entra=0, sonidos=SON1, **COMUN)
+P.rotulo(s("quien contesta es"), M["salen"] + .4, "Contesta Miga, un agente de IA.", "agente de IA")
+P.rotulo(s("primero los lee", .1), s("primero los lee", 3.1), "El modelo: la IA que lee y escribe texto.", "El modelo", chico=True)
+P.rotulo(s("un iphone gratis"), M["resumen"] - .3, "Spam: publicidad o fraude.", "Spam")
 
-TODO_R, TODO_P = (0, 0, rut.ancho, rut.alto), (0, 0, pp.ancho, pp.alto)
-TRES_R = une(NR["asistencia"], NR["pago"], NR["pregunta"])               # las tres rutas
-RAMAS_R = une(NR["clasifica"], TRES_R)
-TRES_P = une(NP["de_la_lista"], NP["del_clima"], NP["del_cobro"])        # las tres ramas
-RAMAS_P = une(NP["__start__"], TRES_P)
-# Las flechas que se abren: lo oscuro entre el nodo de arriba y los tres de abajo (debajo del texto del nodo, encima de los otros).
-ABRE_R = tinta(AQUI / "web/06_rutas.png", TRES_R[0], NR["clasifica"][3] - 36, TRES_R[2], TRES_R[1] - 2)
-ABRE_P = tinta(AQUI / "web/06_paralelo.png", TRES_P[0], NP["__start__"][3] - 24, TRES_P[2], TRES_P[1] - 2)
-assert ABRE_R[2] - ABRE_R[0] > 800 and ABRE_P[2] - ABRE_P[0] > 900, (ABRE_R, ABRE_P)
-pal = lambda i, ac=0: [round(T.W[i]["s"], 3), T.W[i]["w"], ac]
+# ------------------------------------------------------------------ B · la corrida de las rutas, su código y su dibujo
+t_asi, t_cod1, t_dib, t_A2 = s("así se ve"), s("código la queja", -.3), s("y en el dibujo", -.25), s("ahora otro grafo", -.3)
+t_qy, t_ped = palabra("queja", t_asi), palabra("pedido", t_asi)
+a1, e1, _ = rut.orden("python lecciones/06_rutas.py")
+fR = [rut.busca(f"ruta: {r} (")[0] for r in rutas]
+f0, _ = rut.busca("«Soy don Ramiro")
+fF, _ = rut.busca("(no se contesta)")
+lin = lambda f: rut.caja(f, 0, f, CC - 1)
+P.plano(t_b1, t_cod1, rut, etiqueta=E_RUN, corte="funde",
+        tmap=[(t_b1, a1 - .1), (t_b1 + .8, e1 + .05), (t_asi + .3, rut.dur)],
+        teclas=rut.teclas("python lecciones/06_rutas.py"),
+        cam=[rut.vista(0, 4, 0, CC, libre=True, margen=.05), rut.vista(f0 - 1, fF, 0, CC, t=t_asi, dur=1.0, margen=.04, libre=True)],
+        # varios a la vez: solo el trazo, sin velo (los velos se oscurecen entre sí)
+        resaltes=[(t_qy, t_cod1 - .15, lin(fR[1]), 0), (t_qy + .35, t_cod1 - .15, lin(fR[3]), 0), (t_ped, t_cod1 - .15, lin(fR[0]), 0)])
 
-# Los renglones de la corrida de rutas, por su texto. Las cifras que dice la voz («menos de un segundo», «más de cinco») están ahí.
-M1, M2, M3 = "«Yo sí le caigo el jueves»", "«Ya te deposité los 60 de la cancha»", "«¿Quiénes faltan de pagar?»"
-fm1, fm2, fm3 = rutas.busca(M1)[0], rutas.busca(M2)[0], rutas.busca(M3)[0]
-assert rutas.busca("ruta: asistencia (0.7 s)")[0] == fm1 + 1 and rutas.busca("ruta: pago (0.5 s)")[0] == fm2 + 1
-assert rutas.busca("ruta: pregunta (5.4 s)")[0] == fm3 + 1
-c1, c2, c3 = P.aparece(rutas, M1), P.aparece(rutas, M2), P.aparece(rutas, M3)
-assert c1 < c2 < c3
+a2, e2, f2 = codr.orden("ver lecciones/06_rutas.py")
+fq, _ = codr.busca("def queja(e):")
+fs_, _ = codr.busca("def spam(e):")
+fag, _ = codr.busca("def agente(e):")
+t_q2, t_s2, t_dev = palabra("queja", t_cod1 + .3), palabra("spam", t_cod1 + .3), s("devuelven un texto")
+P.plano(t_cod1, t_dib, codr, tmap=[(t_cod1, f2 + .05)], etiqueta=E_CODR, corte="funde",
+        cam=[codr.vista(fag, fs_ + 1, 0, 70, margen=.05)],
+        resaltes=[(t_q2, t_dib - .15, codr.caja(fq, 4, fq + 2, 70), 0), (t_s2, t_dib - .15, codr.caja(fs_, 4, fs_ + 1, 70), 0)])
+P.rotulo(t_dev, t_dib - .2, "return: lo que la función devuelve.", "return", chico=True)
 
-# ------------------------------------------------------------------ 1 · tres mensajes, tres tiempos
-t_dos, t_ter, t_mas, t_por, t_solo, t_enr = (T("dos se resolvieron").s, T("el tercero tardó").s, T("más de cinco").s, T("porque solo uno").s,
-                                              T("solo uno necesitaba").s, T("esto se llama enrutar").s)
-P.plano(0, t_enr, rutas, tmap=[(0, rutas.dur)], etiqueta=E_RUN,
-        cam=[v(rutas, fm1, fm1, 0, 28, ancla=.07, margen=.05), v(rutas, fm1, fm3 + 1, 0, 38, ancla=.3, t=.06, dur=1.5),
-             v(rutas, fm1, fm2 + 1, 0, 36, t=t_dos - .2, dur=1.0), v(rutas, fm3 - 1, fm3 + 2, 0, 36, t=t_ter - .25, dur=1.0),
-             v(rutas, fm3, fm3 + 1, 0, 30, t=t_por - .1, dur=2.9)],
-        resaltes=[(t_dos + .1, t_ter - .15, rutas.caja_de("(0.7 s)"), .22), (t_dos + .6, t_ter - .15, rutas.caja_de("(0.5 s)"), .22),
-                  (t_mas, t_por - .15, rutas.caja_de("(5.4 s)"), .45), (t_solo, t_enr - .2, rutas.caja_de("ruta: pregunta"), .45)])
-P.grafico(0, t_dos - .12, "titular", y=1202, tam=104, velo=470, lineas=[[pal(0), pal(1, 1)], [pal(2), pal(3), pal(4)]])
-P.rotulo(t_dos + .1, t_ter - .25, "Dos: menos de un segundo.", "menos de un segundo")
-P.rotulo(t_ter, t_por - .25, "El tercero: más de cinco.", "más de cinco")
-P.rotulo(t_solo, t_enr - .25, "Solo uno necesitaba al agente.", "al agente")
-P.acento(t_mas + .1, "dato")
+t_cla, t_tres = palabra("clasifica", t_dib), palabra("tres", t_dib)
+P.plano(t_dib, t_A2 + .35, dib, etiqueta=E_RUT, fondo=BLANCO, corte="funde",
+        cam=[dib.vista(caja=(0, 0, dib.ancho, dib.alto), margen=.0, libre=True),
+             dib.vista(caja=une(NR["clasifica"], NR["agente"], NR["spam"]), margen=.05, libre=True, t=t_dib + .3, dur=1.1)],
+        resaltes=[(t_dib + .05, t_cla + .25, une(NR["__start__"], NR["clasifica"]), VELO),
+                  (t_cla, t_tres + .25, NR["clasifica"], VELO),
+                  (t_tres, t_A2 + .3, une(NR["clasifica"], NR["agente"], NR["queja"], NR["spam"]), VELO)])
+P.rotulo(t_dib, t_A2 - .1, "__start__ y __end__: el principio y el fin.", "__start__ y __end__", chico=True)
 
-# ------------------------------------------------------------------ 2 · enrutar: un modelo chico lee el mensaje y dice de qué tipo es
-t_antes, t_chico, t_lee, t_que, t_yo = T("antes de trabajar").s, T("un modelo chico").s, T("lee el mensaje").s, T("de qué tipo").s, T("yo sí le caigo").s
-t_cod = t_chico - .06
-P.plano(t_enr, t_cod, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, TODO_R, margen=.02), foto(rut, NR["clasifica"], margen=.55, t=t_enr + .6, dur=1.2),
-             foto(rut, NR["clasifica"], margen=.4, t=t_antes, dur=1.4)],
-        resaltes=[(t_antes, t_cod - .05, NR["clasifica"], VELO)])
-P.rotulo(t_enr + .1, t_chico - .3, "Esto se llama enrutar.", "enrutar")
-FR = codr.dur
-f_cla, f_asi, f_pag, f_pre = (codr.busca("def clasifica(e):")[0], codr.busca("def asistencia(e):")[0], codr.busca("def pago(e):")[0],
-                              codr.busca("def pregunta(e):")[0])
-INVOCA = 'portero.invoke(e["mensaje"])'
-assert codr.busca(INVOCA)[0] == f_cla + 1 and codr.busca(".ruta}")[0] == f_cla + 1
-P.plano(t_cod, t_yo, codr, tmap=[(t_cod, FR)], etiqueta=E_CODR,
-        cam=[v(codr, f_cla, f_cla + 1, 5, 60, margen=.02, ancla=.3), v(codr, f_cla, f_cla + 1, 23, 61, margen=.03, ancla=.3, t=t_chico + .7, dur=1.0)],
-        resaltes=[(t_chico + .1, t_lee - .1, codr.caja_de("portero"), .45), (t_lee, t_que - .15, codr.caja_de(INVOCA), .45),
-                  (t_que, t_yo - .2, codr.caja_de(".ruta"), .45)])
-P.rotulo(t_chico, t_que - .25, "Un modelo chico lee el mensaje.", "lee el mensaje", chico=True)
-P.rotulo(t_que, t_yo - .25, "Y contesta de qué tipo es.", "de qué tipo es")
+# ------------------------------------------------------------------ A2 · otro grafo: tres consultas, una tras otra y a la vez
+t_b2 = s("cada rama escribe", -.5)
+P.grafico(t_A2, t_b2 + .35, "anim", etiqueta=DIBUJO, sonidos=SON2, **COMUN)
 
-# ------------------------------------------------------------------ 3 · los tres mensajes: su renglón, su nodo y su función
-t_asis, t_anota, t_nada, t_ya = T("asistencia eso lo").s, T("eso lo anota").s, T("no hay nada").s, T("ya te deposité").s
-t_pago, t_conf, t_qui = T("pago eso lo").s, T("eso lo confirma").s, T("quiénes faltan de").s
-t_esa, t_soloesa, t_con, t_graf = T("esa sí es").s, T("solo esa llega").s, T("con el modelo grande").s, T("en el grafo es").s
-C_ASI, C_PAG, C_PRE = "# código: aquí no hace falta un modelo", "# el dinero lo confirma una persona", "# solo aquí trabaja el agente"
-assert codr.busca(C_ASI)[0] == f_asi and codr.busca(C_PAG)[0] == f_pag and codr.busca(C_PRE)[0] == f_pre
-assert codr.busca('"Anotado en la lista."')[0] == f_asi + 1 and rutas.busca("Anotado en la lista.")[0] == fm1 + 2      # lo que la función devuelve es lo que se vio
-# «Yo sí le caigo el jueves» → asistencia → una función
-ta, tb = t_asis - .1, t_anota - .1
-P.plano(t_yo, ta, rutas, tmap=[(t_yo, c1 + .02)], etiqueta=E_RUN,
-        cam=[v(rutas, fm1 - 1, fm1 + 2, 0, 38), v(rutas, fm1, fm1 + 1, 0, 32, t=t_yo + .1, dur=1.3)],
-        resaltes=[(t_yo + .1, ta - .05, rutas.caja_de(M1), .4)])
-P.plano(ta, tb, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, une(NR["clasifica"], NR["asistencia"]), margen=.1), foto(rut, NR["asistencia"], margen=.5, t=ta + .05, dur=.9)],
-        resaltes=[(ta + .05, tb - .03, NR["asistencia"], VELO)])
-P.plano(tb, t_ya, codr, tmap=[(tb, FR)], etiqueta=E_CODR,
-        cam=[v(codr, f_asi, f_asi + 1, 5, 54, margen=.02), v(codr, f_asi, f_asi + 1, codr.busca(C_ASI)[1] - 2, 70, margen=.02, t=t_nada - .45, dur=1.0)],
-        resaltes=[(t_anota, t_anota + .7, codr.caja_de("def asistencia(e):"), .4), (t_anota + .75, t_nada - .3, codr.caja_de('"Anotado en la lista."'), .4),
-                  (t_nada, t_ya - .2, codr.caja_de(C_ASI), .5)])
-P.rotulo(t_asis, t_ya - .25, "Asistencia: lo anota una función.", "una función", chico=True)
-# «Ya te deposité» → pago → una persona
-ta, tb = t_pago - .1, t_conf - .1
-P.plano(t_ya, ta, rutas, tmap=[(t_ya, c2 + .02)], etiqueta=E_RUN,
-        cam=[v(rutas, fm2 - 1, fm2 + 2, 0, 40), v(rutas, fm2, fm2 + 1, 0, 38, t=t_ya + .1, dur=1.1)],
-        resaltes=[(t_ya + .1, ta - .05, rutas.caja_de(M2), .4)])
-P.plano(ta, tb, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, une(NR["clasifica"], NR["pago"]), margen=.12), foto(rut, NR["pago"], margen=.7, t=ta + .05, dur=.9)],
-        resaltes=[(ta + .05, tb - .03, NR["pago"], VELO)])
-P.plano(tb, t_qui, codr, tmap=[(tb, FR)], etiqueta=E_CODR,
-        cam=[v(codr, f_pag, f_pag + 1, 5, 47, margen=.025), v(codr, f_pag, f_pag + 1, codr.busca(C_PAG)[1] - 3, 67, margen=.02, t=tb + .05, dur=.9)],
-        resaltes=[(t_conf + .3, t_qui - .2, codr.caja_de(C_PAG), .5)])
-P.rotulo(t_pago, t_qui - .25, "Pago: lo confirma una persona.", "una persona")
-# «¿Quiénes faltan de pagar?» → pregunta → el agente
-ta, tb = t_esa - .1, t_soloesa - .1
-P.plano(t_qui, ta, rutas, tmap=[(t_qui, rutas.dur)], etiqueta=E_RUN,
-        cam=[v(rutas, fm3 - 1, fm3 + 2, 0, 38), v(rutas, fm3, fm3 + 1, 0, 32, t=t_qui + .1, dur=1.4)],
-        resaltes=[(t_qui + .1, ta - .05, rutas.caja_de(M3), .4)])
-P.plano(ta, tb, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, une(NR["clasifica"], NR["pregunta"]), margen=.1), foto(rut, NR["pregunta"], margen=.5, t=ta + .05, dur=1.2)],
-        resaltes=[(ta + .25, tb - .03, NR["pregunta"], VELO)])
-P.plano(tb, t_graf, codr, tmap=[(tb, FR)], etiqueta=E_CODR,
-        cam=[v(codr, f_pre, f_pre + 1, codr.busca(C_PRE)[1] - 9, 61, margen=.02),
-             v(codr, f_pre, f_pre + 1, 5, 46, margen=.025, t=t_con - .5, dur=1.1)],
-        resaltes=[(t_soloesa, t_con - .4, codr.caja_de(C_PRE), .5), (t_con, t_graf - .2, codr.caja_de("capi.invoke("), .45)])
-P.rotulo(t_esa, t_graf - .25, "Pregunta: esa sí llega al agente.", "al agente", chico=True)
-P.acento(t_soloesa + .1, "ok")
+# ------------------------------------------------------------------ B2 · las partes, las flechas del inicio y lo que ahorra cada uno
+t_cod2, t_din, t_lan, t_C = s("en el código las", -.3), s("enrutar ahorra dinero", -.25), s("lanzar a la", -.25), s("y en el teléfono", -.4)
+a4, e4, _ = par.orden("python lecciones/06_paralelo.py")
+fpq, _ = par.busca("» Necesito")
+fs4, _ = par.busca("una tras otra:")
+fp4, _ = par.busca("en paralelo:")
+fP = [par.busca("- ", n=k)[0] for k in range(3)]
+fPF = max(i for i, l in enumerate(par._pantalla()) if l.strip())
+assert fp4 == fs4 + 1 and fP[0] > fp4, (fs4, fp4, fP)
+t_cada, t_suman = s("cada rama escribe"), s("y las tres se")
+parte_c = lambda k: par.caja(fP[k], 0, (fP[k + 1] - 1) if k < 2 else fPF, CC - 1)
+P.plano(t_b2, t_cod2, par, etiqueta=E_RUNP, corte="funde", tmap=[(t_b2, par.dur)],
+        cam=[par.vista(fpq, fPF, 0, CC, margen=.04, libre=True), par.vista(fP[0] - 1, fPF, 0, CC, t=t_cada, dur=1.2, margen=.05, libre=True)],
+        resaltes=[(t_cada + .1, t_cod2 - .15, parte_c(0), 0), (t_cada + .4, t_cod2 - .15, parte_c(1), 0),
+                  (t_cada + .7, t_cod2 - .15, parte_c(2), 0)])
+P.rotulo(t_suman, t_cod2 - .2, "Las tres se suman en la misma lista.", "se suman", chico=True)
 
-# ------------------------------------------------------------------ 4 · en el grafo: una flecha con condición, y un solo camino
-t_cond, t_clasif, t_toma, t_ysolo, t_seg = T("flecha con condición").s, T("el clasificador el").s + .18, T("el mensaje toma").s, T("y solo uno").s, T("el segundo patrón").s
-# El dibujo entero solo un instante: la cámara entra al clasificador y de ahí recorre las tres rutas hasta quedarse en una.
-P.plano(t_graf, t_seg, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, TODO_R, margen=.02), foto(rut, une(NR["clasifica"], ABRE_R), margen=.1, t=t_graf + .45, dur=1.0),
-             foto(rut, NR["clasifica"], margen=.6, t=t_clasif - .75, dur=1.0),
-             foto(rut, NR["asistencia"], margen=.5, t=t_toma - .5, dur=.75), foto(rut, NR["pregunta"], margen=.55, t=t_toma + .35, dur=1.35)],
-        resaltes=[(t_cond, t_clasif - .4, ABRE_R, VELO), (t_clasif - .6, t_toma - .1, NR["clasifica"], VELO),
-                  (t_toma - .3, t_toma + .8, NR["asistencia"], VELO), (t_toma + .58, t_toma + 1.35, NR["pago"], VELO),
-                  (t_toma + 1.12, t_seg - .2, NR["pregunta"], VELO)])
-P.rotulo(t_cond, t_toma - .25, "Una flecha con condición.", "con condición")
-P.rotulo(t_toma, t_seg - .25, "Un camino, y solo uno.", "solo uno")
+_, _, f3 = codp.orden("ver lecciones/06_paralelo.py")
+fe3, _ = codp.busca("g.add_edge(START, dia)")
+ffor, _ = codp.busca("for dia in DIAS:")
+fsg, _ = codp.busca("g = StateGraph(Estado)")
+fcp, _ = codp.busca("grafo = g.compile()")
+t_fle = palabra("flechas", t_cod2)
+P.plano(t_cod2, t_din, codp, tmap=[(t_cod2, f3 + .05)], etiqueta=E_CODP, corte="funde",
+        cam=[codp.vista(fsg, fcp, 0, 70, margen=.06)],
+        resaltes=[(t_cod2 + .3, t_fle - .05, codp.caja(ffor, 4, ffor + 3, 70), .45), (t_fle, t_din - .15, codp.caja(fe3, 4, fe3, 70), .45)])
+P.rotulo(t_fle, t_din - .2, "add_edge: agrega una flecha.", "add_edge", chico=True)
 
-# ------------------------------------------------------------------ 5 · el segundo patrón: todos los caminos, al mismo tiempo
-t_noel, t_los, t_para = T("no eliges un camino").s, T("los tomas todos").s, T("para el aviso de").s
-P.plano(t_seg, t_para, pp, etiqueta=E_PAR, fondo=BLANCO,
-        cam=[foto(pp, TODO_P, margen=.02), foto(pp, une(NP["__start__"], NP["del_clima"]), margen=.25, t=t_seg + .6, dur=1.2),
-             foto(pp, une(NP["de_la_lista"], NP["del_clima"]), margen=.08, t=t_los - .5, dur=1.0),
-             foto(pp, une(NP["del_clima"], NP["del_cobro"]), margen=.08, t=t_los + .55, dur=2.2)],
-        resaltes=[(t_los, t_para - .15, TRES_P, VELO)])
-P.rotulo(t_seg + .2, t_noel - .25, "El segundo patrón: el contrario.", "el contrario", chico=True)
-P.rotulo(t_los, t_para - .25, "Los tomas todos, al mismo tiempo.", "al mismo tiempo", chico=True)
+P.plano(t_din, t_lan, rut, etiqueta=E_RUN, corte="funde", tmap=[(t_din, rut.dur)],
+        cam=[rut.vista(f0 - 1, fF, 0, CC, margen=.04, libre=True)],
+        resaltes=[(t_din + .1, t_lan - .1, lin(fR[1]), 0), (t_din + .3, t_lan - .1, lin(fR[3]), 0)])
+P.rotulo(t_din, t_lan - .15, "Enrutar ahorra dinero.", "dinero")
+P.plano(t_lan, t_C + .35, par, etiqueta=E_RUNP, corte="funde", tmap=[(t_lan, par.dur)],
+        cam=[par.vista(fpq, fp4 + 1, 0, CC, margen=.06, libre=True)],
+        resaltes=[(t_lan + .1, t_C + .3, par.caja(fs4, 0, fs4, 22), 0), (t_lan + .5, t_C + .3, par.caja(fp4, 0, fp4, 22), 0)])
+P.rotulo(t_lan, t_C - .1, "Lanzar a la vez ahorra tiempo.", "tiempo")
+P.acento(t_lan + .55, "dato")
 
-# ------------------------------------------------------------------ 6 · el aviso: tres frases que no dependen una de otra
-fy, fv, fq = par.busca("- Ya somos diez")[0], par.busca("- Va a estar fresco")[0], par.busca("- Qué onda muchachos")[0]
-assert fy < fv < fq and par.busca("clima perfecto")[0] == fv + 1 and par.busca("poner a mano con la cancha")[0] == fq + 1
-t_tresf, t_clima, t_cobro, t_cuan, t_ning, t_una = (T("tres frases el").s, T("clima el cobro").s, T("cobro y cuántos").s, T("cuántos van ninguna").s,
-                                                    T("ninguna depende de").s, T("una tras otra tardan").s)
-FRASES = [par.caja_de("clima perfecto"), par.caja_de("poner a mano con la cancha"), par.caja_de("Ya somos diez en la lista")]     # clima, cobro, cuántos van
-# Las frases quedan arriba de la ventana: los dos tiempos (dos renglones más arriba) todavía no se enseñan; la voz los dice después.
-P.plano(t_para, t_una, par, tmap=[(t_para, par.dur)], etiqueta=E_RUNP,
-        cam=[v(par, fy, fq + 2, 0, 34, ancla=.225), v(par, fy, fq + 2, 0, 33, ancla=.235, t=t_para + .1, dur=3.0),
-             v(par, fy, fq + 2, 0, 34, ancla=.225, t=t_ning - .2, dur=2.2)],
-        resaltes=[(t_tresf, t_clima - .1, par.caja_de("- Ya somos"), .13), (t_tresf + .22, t_clima - .1, par.caja_de("- Va a estar"), .13),
-                  (t_tresf + .44, t_clima - .1, par.caja_de("- Qué onda"), .13),
-                  (t_clima, t_cobro - .05, FRASES[0], .4), (t_cobro, t_cuan, FRASES[1], .4), (t_cuan + .05, t_ning - .1, FRASES[2], .4),
-                  (t_ning, t_una - .2, FRASES[0], .13), (t_ning + .15, t_una - .2, FRASES[1], .13), (t_ning + .3, t_una - .2, FRASES[2], .13)])
-P.rotulo(t_tresf, t_ning - .25, "Tres frases para el aviso.", "Tres frases")
-P.rotulo(t_ning, t_una - .25, "Ninguna depende de las otras.", "Ninguna")
-
-# ------------------------------------------------------------------ 7 · una tras otra: 21 s. Las tres a la vez: 7.
-c_tras, c_par = P.aparece(par, "una tras otra: 21.3 s"), P.aparece(par, "en paralelo:   7.1 s")
-assert c_tras < c_par
-f_tras = par.busca("una tras otra: 21.3 s")[0]
-t_veinti, t_las3, t_siete, t_esel = T("veintiún segundos").s, T("las tres a la vez").s, T("siete es el").s, T("es el mismo trabajo").s
-P.plano(t_una, t_esel, par, tmap=[(t_una, c_tras + .02), (t_las3 - .1, c_par - .05), (t_las3, c_par + .02)], etiqueta=E_RUNP,
-        cam=[v(par, f_tras - 1, f_tras + 1, 0, 27), v(par, f_tras, f_tras, 0, 24, t=t_una + .1, dur=1.4), v(par, f_tras, f_tras + 1, 0, 24, t=t_las3 - .3, dur=1.0)],
-        resaltes=[(t_veinti, t_las3 - .15, par.caja_de("21.3 s"), .45), (t_siete, t_esel - .2, par.caja_de("7.1 s"), .45)])
-P.rotulo(t_una + .15, t_las3 - .25, "Una tras otra: 21 segundos.", "21 segundos")
-P.rotulo(t_siete, t_esel - .25, "Las tres a la vez: 7 segundos.", "7 segundos")
-P.acento(t_veinti + .1, "dato")
-P.acento(t_siete + .1, "dato")
-
-# ------------------------------------------------------------------ 8 · el mismo trabajo: nadie espera a nadie
-FP = codp.dur
-f_ram, f_edge = codp.busca("ramas = (del_clima, del_cobro, de_la_lista)")[0], codp.busca("g.add_edge(START, rama.__name__)")[0]
-C_JUN = "# las tres salen juntas"                                        # el comentario es del propio código de la lección
-assert codp.busca(C_JUN)[0] == f_edge
-t_soloq, t_enru = T("solo que nadie").s, T("enrutar ahorra dinero").s
-P.plano(t_esel, t_enru, codp, tmap=[(t_esel, FP)], etiqueta=E_CODP,
-        cam=[v(codp, f_ram, f_edge, 5, 49, margen=.025), v(codp, f_ram, f_ram + 1, 5, 47, margen=.025, t=t_esel + .1, dur=1.1),
-             v(codp, f_edge, f_edge, codp.busca(C_JUN)[1] - 17, 70, margen=.02, t=t_soloq - .4, dur=1.0)],
-        resaltes=[(t_esel + .15, t_soloq - .4, codp.caja_de("(del_clima, del_cobro, de_la_lista)"), .45), (t_soloq + .3, t_enru - .2, codp.caja_de(C_JUN), .5)])
-P.rotulo(t_esel + .1, t_soloq - .25, "Es el mismo trabajo.", "mismo")
-P.rotulo(t_soloq, t_enru - .25, "Nadie espera a nadie.", "Nadie")
-
-# ------------------------------------------------------------------ 9 · qué ahorra cada uno: las dos corridas, otra vez
-t_caro, t_paral, t_tiempo, t_loque, t_corre, t_ylos = (T("el modelo caro").s, T("paralelizar ahorra tiempo").s, T("ahorra tiempo").s, T("lo que no se").s,
-                                                       T("corre junto").s, T("y los dos son").s)
-P.plano(t_enru, t_paral, rutas, tmap=[(t_enru, rutas.dur)], etiqueta=E_RUN,
-        cam=[v(rutas, fm1, fm2 + 1, 0, 34), v(rutas, fm2, fm3 + 1, 0, 34, t=t_enru + .1, dur=1.5), v(rutas, fm3, fm3 + 1, 0, 30, t=t_caro + .2, dur=2.8)],
-        resaltes=[(t_enru + .2, t_caro - .1, rutas.caja_de("(0.7 s)"), .2), (t_enru + .55, t_caro - .1, rutas.caja_de("(0.5 s)"), .2),
-                  (t_caro, t_paral - .2, rutas.caja_de("ruta: pregunta (5.4 s)"), .45)])
-P.rotulo(t_enru, t_paral - .25, "Enrutar ahorra dinero.", "dinero")
-P.plano(t_paral, t_ylos, par, tmap=[(t_paral, par.dur)], etiqueta=E_RUNP,
-        cam=[v(par, f_tras - 1, f_tras + 2, 0, 27), v(par, f_tras, f_tras + 1, 0, 24, t=t_paral + .1, dur=1.2), v(par, fy, fq + 1, 0, 34, t=t_loque - .2, dur=1.7)],
-        resaltes=[(t_tiempo, t_loque - .15, une(par.caja_de("21.3 s"), par.caja_de("7.1 s")), .4),
-                  (t_corre, t_ylos - .2, par.caja_de("- Ya somos"), .13), (t_corre + .15, t_ylos - .2, par.caja_de("- Va a estar"), .13),
-                  (t_corre + .3, t_ylos - .2, par.caja_de("- Qué onda"), .13)])
-P.rotulo(t_paral, t_ylos - .25, "Paralelizar ahorra tiempo.", "tiempo")
-
-# ------------------------------------------------------------------ 10 · cierre: la misma figura. En uno eliges una; en el otro, todas
-t_misma, t_ungrafo, t_abre, t_enuno, t_eliges, t_enel, t_todas = (T("la misma figura").s, T("un grafo que se abre").s, T("se abre en ramas").s, T("en uno eliges").s,
-                                                                    T("eliges una en").s, T("en el otro las").s, T("recorres todas").s)
-tc = t_ungrafo - .08
-P.plano(t_ylos, tc, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, TODO_R, margen=.02), foto(rut, RAMAS_R, margen=.04, t=t_ylos + .4, dur=1.3)],
-        resaltes=[(t_misma, tc - .05, ABRE_R, VELO)])
-P.plano(tc, t_enuno, pp, etiqueta=E_PAR, fondo=BLANCO,
-        cam=[foto(pp, RAMAS_P, margen=.06), foto(pp, RAMAS_P, margen=.02, t=tc + .1, dur=2.3)],
-        resaltes=[(t_abre - .15, t_enuno - .15, ABRE_P, VELO)])
-P.plano(t_enuno, t_enel, rut, etiqueta=E_RUT, fondo=BLANCO,
-        cam=[foto(rut, RAMAS_R, margen=.04), foto(rut, une(NR["pago"], NR["pregunta"]), margen=.2, t=t_enuno + .1, dur=1.7)],
-        resaltes=[(t_eliges, t_enel - .15, NR["pregunta"], VELO)])
-P.plano(t_enel, P.dur, pp, etiqueta=E_PAR, fondo=BLANCO,
-        cam=[foto(pp, une(NP["de_la_lista"], NP["del_clima"]), margen=.08), foto(pp, une(NP["del_clima"], NP["del_cobro"]), margen=.08, t=t_enel + .15, dur=3.0)],
-        resaltes=[(t_todas - .3, P.dur - .9, TRES_P, VELO)])
-P.rotulo(t_ungrafo + .1, P.dur - 1.2, "Un grafo que se abre en ramas.", "en ramas")
-P.acento(t_todas + .25, "ok")
+# ------------------------------------------------------------------ C · la bandeja: cada chat contestado por su ruta
+P.grafico(t_C, P.dur, "anim", etiqueta=DIBUJO, sonidos={"burbujas": [round(M["cierra"] + .8, 3)], "tarjetas": [M["c1"], M["c4"]]}, **COMUN)
 P.guarda()
+dur_anim = (t_b1 + .35) + (t_b2 - t_A2) + (P.dur - t_C)
+print(f"A: 0 → {t_b1:.2f} · B: → {t_A2:.2f} · A2: → {t_b2:.2f} · B2: → {t_C:.2f} · C: → {P.dur:.2f} · "
+      f"animación {dur_anim:.1f} s de {P.dur:.1f} ({dur_anim / P.dur:.0%})")

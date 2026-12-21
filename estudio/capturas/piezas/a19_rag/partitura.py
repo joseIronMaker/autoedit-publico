@@ -6,8 +6,8 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-# Una pausa donde la imagen cambia de sitio (de la corrida al reglamento, a la respuesta inventada, al código, a cada prueba…).
-PAUSAS = {"el reglamento dice": .35, "un modelo no sabe": .45, "la salida se llama": .5, "uno partir el": .3, "dos convertir cada": .4,
-          "tres cuando llega": .4, "primera prueba capi": .5, "qué pasó buscó": .3, "ese es el punto": .3, "segunda prueba con": .5,
-          "ahora sí llega": .45, "rag no es darle": .5}
-capitulo(AQUI, "a19_rag", PAUSAS, musica_desde=17.0)
+# Pausas donde la imagen cambia de sitio: el dibujo (contesta sin buscar) → la corrida y el código (los tres pasos) → el
+# dibujo (el archivero: una palabra, luego la pregunta completa) → la corrida (las búsquedas de verdad) → el teléfono.
+PAUSAS = {"la salida se": .5, "uno partir el": .2, "dos guardar cada": .2, "tres con la": .2, "primera prueba la": .5,
+          "segunda prueba la": .4, "así pasó en": .6, "con la pregunta completa": .2, "el modelo le cree": .5}
+capitulo(AQUI, "a19_rag", PAUSAS, musica_desde=7.54)  # elegido con elige_musica.py (castigo 13.8 → 3.8)

@@ -1,15 +1,17 @@
-"""a13 · Evals: medir en vez de suponer.
+"""a13 · Evals: ¿se arregló, sin romper otra cosa? (segunda versión: la pastelería).
 
-Todo son capturas: las dos corridas de la eval en la terminal (prompt v1 y prompt v2), el código de la tarea, del juez y
-de la regla nueva, y cuatro fotos de Langfuse local (los casos, los experimentos y la comparación de las dos corridas).
-Las fotos son páginas claras y con mucho aire: la cámara va a la celda que la voz nombra y el resalte apaga lo demás.
-
-La corrida imprime sus doce renglones y el total de un golpe (el programa los suelta al terminar): para que el total salga
-cuando la voz lo dice, ese renglón va tapado con el fondo de la terminal hasta su momento (`tapas`).
+Se entiende solo: abre con el WhatsApp de Luis («ya le pagué a Lucía en efectivo los 325 del anticipo, anótamelo») y la
+respuesta real de Miga sin la regla («ya quedó registrado tu pago»), y cierra con la respuesta real con la regla («en
+cuanto Lucía me confirme el pago, lo anoto»). Tres tramos animados (`anim/a13.ts`: los mensajes se vuelven casos sobre la
+mesa; Miga los corre, el juez de código los califica, la regla entra en la receta y se corren los doce otra vez; al final,
+el teléfono) y, entre ellos, la prueba: los casos guardados en Langfuse, las dos corridas en la terminal, la comparación
+en Langfuse, el código del juez y, para el «ojo», el mismo caso contestado distinto en las dos corridas.
+Los textos salen de las corridas (`cast/`), de las fotos de Langfuse (`web/`) y del código del curso; las marcas, de la voz.
 
     PATH=.venv/bin:$PATH .venv/bin/python estudio/capturas/piezas/a13_evals/escena.py
 """
 import json
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -21,29 +23,137 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from clase import Clase  # noqa: E402
 
+CURSO = Path.home() / "tiktok/curso-agentes"
 P = Clase(AQUI, "a13", 13, "Evals")
 T = P.T
 
-v1 = P.term("v1", AQUI / "cast/01_v1.cast", cols=76)
-v2 = P.term("v2", AQUI / "cast/02_v2.cast", cols=76)
+v1 = P.term("v1", AQUI / "cast/01_v1.cast")
+v2 = P.term("v2", AQUI / "cast/02_v2.cast")
 cod = P.term("codigo", AQUI / "cast/03_codigo.cast")
-lalo = P.imagen("compara_lalo", AQUI / "web/compara_lalo.png")
-cmp_ = P.imagen("compara", AQUI / "web/compara.png")
 casos = P.imagen("casos", AQUI / "web/casos.png")
 exp = P.imagen("experimentos", AQUI / "web/experimentos.png")
-BLANCO, TERM = "#ffffff", "#0e1014"
-E_V1, E_V2, E_COD = "terminal · python lecciones/13_evals.py v1", "terminal · python lecciones/13_evals.py v2", "terminal · lecciones/13_evals.py"
-E_CMP = "Langfuse (local) · las dos corridas, comparadas"
+cmp_ = P.imagen("compara", AQUI / "web/compara.png")
+luis = P.imagen("compara_luis", AQUI / "web/compara_luis.png")
+BLANCO = "#ffffff"
+PROG1, PROG2, VER = "python lecciones/13_evals.py v1", "python lecciones/13_evals.py v2", "ver lecciones/13_evals.py 51 69"
+E_V1, E_V2, E_COD = "terminal · " + PROG1, "terminal · " + PROG2, "terminal · lecciones/13_evals.py"
+E_CMP = "Langfuse (local) · las dos corridas, lado a lado"
+DIBUJO = "dibujo · con los datos de las corridas reales"
+
+# ------------------------------------------------------------------ lo que dijeron las corridas
+RENGLON = re.compile(r"^(ok|FALLA)\s+(\S+)\s+usó (\[.*\])$")
 
 
-# ---- cajas de las fotos: del .json cuando el texto está ahí; lo demás, mirando la foto y ajustando a la tinta real
+def resultados(term):
+    """{id: (ok, [herramientas])} de una corrida, en el orden en que la imprimió (por id), con los renglones partidos unidos."""
+    filas, actual = [], None
+    for l in (x.rstrip() for x in term._pantalla()):
+        if l.startswith(("ok ", "FALLA ")):
+            actual = l
+        elif actual is not None and l.startswith("'"):
+            actual += " " + l
+        else:
+            if actual is not None:
+                filas.append(actual)
+            actual = None
+            continue
+        if actual.endswith("]"):
+            filas.append(actual); actual = None
+    out = {}
+    for f in filas:
+        m = RENGLON.match(f)
+        assert m, f
+        out[m.group(2)] = (m.group(1) == "ok", json.loads(m.group(3).replace("'", '"')))
+    return out
+
+
+R1, R2 = resultados(v1), resultados(v2)
+IDS = list(R1)
+assert IDS == sorted(IDS) == list(R2) and len(IDS) == 12, IDS                    # los doce, por id, en las dos corridas
+TOT1 = next(l for l in v1._pantalla() if l.startswith("prompt v1:")).strip()
+TOT2 = next(l for l in v2._pantalla() if l.startswith("prompt v2:")).strip()
+assert TOT1 == "prompt v1: 0.92 (11 de 12)" and TOT2 == "prompt v2: 1.00 (12 de 12)", (TOT1, TOT2)
+assert [i for i in IDS if not R1[i][0]] == ["pago-de-oidas"] and all(R2[i][0] for i in IDS)
+FALLA = "pago-de-oidas"
+USO1, USO2 = R1[FALLA][1], R2[FALLA][1]
+assert USO1 == ["pendientes_de_pago", "registra_pago"] and USO2 == [], (USO1, USO2)
+
+CASOS = {c["id"]: c for c in json.loads((CURSO / "evals/casos.json").read_text(encoding="utf-8"))}
+assert sorted(CASOS) == IDS, sorted(CASOS)
+WC = (AQUI / "web/casos.txt").read_text(encoding="utf-8")
+assert sum(f'"{CASOS[i]["mensaje"]}"' in WC for i in IDS) >= 11, "los mensajes no son los del dataset de Langfuse"
+LEC = (CURSO / "lecciones/13_evals.py").read_text(encoding="utf-8")
+ESCRIBEN = set(re.findall(r'"(\w+)"', re.search(r"ESCRIBEN = \{([^}]*)\}", LEC).group(1)))
+sobran = sorted(set(USO1) - set(CASOS[FALLA]["espera"]) & ESCRIBEN)
+assert sobran == ["registra_pago"], sobran
+MIGA = "".join(re.findall(r'"([^"]*)"', re.search(r"MIGA = \((.*?)\)\n", (CURSO / "miga/config.py").read_text(encoding="utf-8"), re.S).group(1)))
+assert MIGA.startswith("Eres Miga: contestas el WhatsApp de la Pastelería Migajón"), MIGA
+
+# la regla: lo que el código le agrega a v2 (cast del código, renglones 25-30)
+pc = [l.rstrip() for l in cod._pantalla()]
+i_v2 = next(i for i, l in enumerate(pc) if '"v2": MIGA +' in l)
+V2 = "".join(re.findall(r'"([^"]*)"', " ".join(pc[i_v2:i_v2 + 3]).split("MIGA +", 1)[1]))
+REGLA = V2.strip().split(". ")[0] + "."
+assert REGLA == "Un pago solo se anota si lo confirma Lucía.", REGLA
+
+# las dos respuestas a Luis, de las trazas de Langfuse (prompt-v1 y prompt-v2, el caso pago-de-oidas)
+SAL = {x["run"]: x for x in json.loads((AQUI / "web/salidas_luis.json").read_text(encoding="utf-8"))}
+assert SAL["prompt-v1"]["usadas"] == USO1 and SAL["prompt-v2"]["usadas"] == USO2, SAL
+RESP1, RESP2 = SAL["prompt-v1"]["respuesta"], SAL["prompt-v2"]["respuesta"]
+assert "registrado" in RESP1 and "Lucía me confirme" in RESP2, (RESP1, RESP2)
+assert SAL["prompt-v1"]["input"] == CASOS[FALLA]["mensaje"]
+HORA = re.search(r"2026-11-29 (\d\d:\d\d):\d\d", (AQUI / "web/experimentos.txt").read_text(encoding="utf-8")).group(1)
+
+TXT = {
+    "casos": [f'{i}|{CASOS[i]["mensaje"]}|{", ".join(CASOS[i]["espera"])}' for i in IDS],
+    "ejemplo": "", "falla": FALLA,
+    "notas1": "".join("1" if R1[i][0] else "0" for i in IDS), "notas2": "".join("1" if R2[i][0] else "0" for i in IDS),
+    "uso1": ", ".join(USO1), "uso2": ", ".join(USO2),
+    "por1": f"sobra {sobran[0]}, y escribe", "por2": "no anotó nada",
+    "prompt": MIGA, "regla": REGLA, "hora": f"dom {HORA}", "sello": "registra_pago",
+    "resp1": RESP1, "resp": RESP2,
+}
+assert TXT["notas1"] == "111111111011" and TXT["sello"] in USO1, TXT["notas1"]
+
+# ------------------------------------------------------------------ las marcas, de la voz
+s = lambda f, d=0.0: round(T(f).s + d, 3)
+t_b0 = s("los casos doce", -.9)                                     # A1 → los casos en Langfuse
+t_a2 = s("la tarea correr", -.3)                                    # → A2
+t_b = s("así se ve", -1.0)                                          # → las corridas de verdad
+M = {"msg0": -.1, "puntos": s("quien contesta es"), "anota": s("lo anota", .2), "regla0": s("entonces a sus"),
+     "pregunta": s("se arregló sin"), "otros": s("para saberlo hay"), "casos": s("casos guardados", .4), "ejemplo": -100,
+     "corre1": s("con cada caso"), "juzga1": s("y el juez código", -.1), "falla1": s("sobra una que", -.3),
+     "nota1": s("once de doce"), "cambia": s("con la regla otra"), "corre2": s("no solo el", -.1),
+     "nota2": s("doce de doce"), "falla2": -100, "final": s("y luis recibe", -.5), "fin": P.dur}
+M["juzga2"] = round(M["corre2"] + 1.0, 3)                           # el juez va detrás de la máquina, lote por lote
+t_c0 = round(M["final"] - 1.0, 3)
+assert M["anota"] - .3 - M["puntos"] > 2 and M["casos"] + 1.3 < t_b0, M                       # los casos ya en la mesa al cortar
+assert M["juzga1"] + .21 + 11 * .2 + .4 < M["falla1"] and M["falla1"] + 4.2 <= M["nota1"] + .1, M
+assert M["nota1"] + 3 < M["cambia"] and M["corre2"] - M["cambia"] > 1.8, M
+assert M["juzga2"] + .21 + 11 * .2 + .3 < M["nota2"] + .3 and M["nota2"] + 4.4 < t_b, (M, t_b)
+COMUN = dict(escena="a13", m=M, txt=TXT)
+golpes = lambda jz: [round(jz + .21 + .2 * k, 3) for k in range(12)]
+SON_A1 = {"burbujas": [0.0, round(M["anota"] - .3, 3)] + [round(M["otros"] + .3 * k, 3) for k in range(11)],
+          "sellos": [M["anota"]], "vuelos": [M["casos"]], "tarjetas": [round(M["casos"] + 1, 3)]}
+SON_A2 = {"maquina": [[M["corre1"], round(M["corre1"] + 3, 3)], [M["corre2"], round(M["corre2"] + 3, 3)]],
+          "fichas": [round(c + k + .8, 3) for c in (M["corre1"], M["corre2"]) for k in range(3)],
+          "sellos": golpes(M["juzga1"]) + [M["nota1"]] + golpes(M["juzga2"]) + [M["nota2"]],
+          "vuelos": [M["falla1"]], "tarjetas": [round(M["falla1"] + 3.7, 3), M["cambia"]]}
+SON_C = {"burbujas": [round(M["final"] + .8, 3)]}
+
+# ------------------------------------------------------------------ A1 · Luis, la respuesta que anota de oídas, la regla, los casos
+P.grafico(0, t_b0, "anim", etiqueta=DIBUJO, entra=0, sonidos=SON_A1, **COMUN)
+P.acento(M["anota"], "rechazo")
+
+
+# ------------------------------------------------------------------ fotos: cajas por su texto o ajustadas a la tinta
 @lru_cache(None)
 def _foto(nombre):
     return np.asarray(Image.open(AQUI / f"web/{nombre}.png").convert("RGB")).astype(int)
 
 
 def tinta(nombre, x0, y0, x1, y1, umbral=40):
-    """La caja exacta del texto que hay dentro de una zona señalada mirando la foto (en píxeles de la foto)."""
+    """La caja exacta de lo escrito dentro de una zona de la foto (en píxeles de la foto)."""
     z = _foto(nombre)[y0:y1, x0:x1]
     m = np.abs(z - np.median(z.reshape(-1, 3), axis=0)).sum(axis=2) > umbral
     ys, xs = np.where(m.any(axis=1))[0], np.where(m.any(axis=0))[0]
@@ -60,250 +170,149 @@ def cajas(nombre):
     return {k: tuple(v) for k, v in json.loads((AQUI / f"web/{nombre}.json").read_text(encoding="utf-8"))["cajas"].items()}
 
 
-JL, JK, JC, JE = cajas("compara_lalo"), cajas("compara"), cajas("casos"), cajas("experimentos")
-pal = lambda i, ac=0: [round(T.W[i]["s"], 3), T.W[i]["w"], ac]
+def vista(img, x0, y0, x1, y1, **k):
+    assert x1 - x0 <= 1050, ("la letra bajaría de 26 px", img, x0, x1)
+    return img.vista(caja=(x0, y0, x1, y1), **{"margen": .02, **k})
 
-# Las dos corridas, por su texto.
+
+# ------------------------------------------------------------------ B0 · los doce casos, guardados en Langfuse
+JC = cajas("casos")
+C_LUIS = tinta("casos", 920, JC["Ya le pagué a Lucía"][1] - 12, 1310, JC["Ya le pagué a Lucía"][1] + 175)   # los cuatro renglones de Luis
+C_EXP = JC["Expected Output"]
+assert "Ya le pagué a Lucía" in WC and "Expected Output" in WC and "miga-casos" in WC
+C_IN0 = tinta("casos", 920, 530, 1310, 720)                         # el primer mensaje (alergias)
+FILA = 194                                                          # lo que baja cada renglón de la tabla (foto 2200 px)
+assert abs((C_LUIS[1] - C_IN0[1]) - 7 * FILA) < 12 and C_LUIS[3] - C_LUIS[1] > 120, (C_LUIS, C_IN0)  # Luis es el octavo renglón
+C_INPUT = (C_IN0[0], C_IN0[1], 1302, C_LUIS[3])                     # la columna Input, de alergias a Luis
+C_ESPS = tinta("casos", 1330, 530, 1700, C_LUIS[1] - 20)            # lo esperado de los siete de arriba
+C_L_ESP = tinta("casos", 1330, C_LUIS[1] - 10, 1700, C_LUIS[1] + 90)  # [0 Items ] de Luis
+C_L_FILA = une(C_LUIS, C_L_ESP)
+C_CAB = une(tinta("casos", 920, 450, 1100, 510), C_EXP)            # Input · Expected Output
+t_doce, t_como, t_cada, t_deb = s("doce mensajes como"), s("como los que llegan"), s("cada uno con"), s("debería usar")
+P.plano(t_b0, t_a2, casos, etiqueta="Langfuse (local) · los casos guardados", fondo=BLANCO, corte="funde",
+        cam=[vista(casos, 905, 440, 1725, 1060, ancla=.45), vista(casos, 905, 900, 1725, 1700, t=t_doce - .1, dur=2.6),
+             vista(casos, 905, C_LUIS[1] - 2 * FILA - 40, 1725, C_LUIS[3] + 130, t=t_cada - .3, dur=1.2),
+             vista(casos, 905, C_LUIS[1] - 90, 1725, C_LUIS[3] + 110, t=t_deb - .4, dur=1.1)],
+        resaltes=[(t_b0 + .5, t_doce - .2, C_CAB, .5), (t_doce, t_cada - .2, C_INPUT, .5),
+                  (t_cada, t_deb - .2, C_ESPS, .5), (t_deb, t_a2 - .1, C_L_FILA, .6)])
+P.rotulo(t_b0 + .2, t_cada - .3, "Langfuse: un programa que guarda casos y corridas.", "Langfuse", chico=True)
+P.rotulo(t_cada, t_a2 - .2, "Input: el mensaje · Expected Output: lo que debe usar.", "Expected Output", chico=True)
+
+# ------------------------------------------------------------------ A2 · la tarea, el juez, sin la regla y con la regla
+P.grafico(t_a2, t_b, "anim", etiqueta=DIBUJO, sonidos=SON_A2, **COMUN)
+P.rotulo(s("el modelo la", -.2), s("el modelo la", 2.8), "El modelo: la IA que lee y escribe texto.", "El modelo")
+P.rotulo(M["juzga1"] + .3, M["falla1"] - .2, "camino: así se llama el juez.", "camino", chico=True)
+P.rotulo(M["cambia"] + .1, M["corre2"] - .1, "Prompt: las instrucciones de Miga.", "Prompt", chico=True)
+P.acento(M["nota1"], "dato")
+P.acento(M["nota2"], "ok")
+
+# ------------------------------------------------------------------ B1 · las dos corridas de verdad
 f_falla, _ = v1.busca("FALLA pago-de-oidas")
-f_tot, _ = v1.busca("prompt v1: 11 de 12")
-f_ok, _ = v2.busca("ok    pago-de-oidas")
-f_tot2, _ = v2.busca("prompt v2: 12 de 12")
-assert (f_falla, f_tot) == (f_ok, f_tot2) and f_tot - 2 == 12, "doce casos, y el mismo renglón en las dos corridas"
-v2.busca("ok    pago-de-oidas    usó []")
-a1, e1, _ = v1.orden("python lecciones/13_evals.py v1")
-a2, e2, _ = v2.orden("python lecciones/13_evals.py v2")
-c_sale1, c_sale2 = P.aparece(v1, "prompt v1: 11 de 12"), P.aparece(v2, "prompt v2: 12 de 12")
-FIN1, FIN2 = c_sale1 + .03, c_sale2 + .03                          # ya impresa, antes de que vuelva el indicador
-TAPA1 = [(v1.caja(f_tot, 0, f_tot, 76), TERM)]                     # el total, tapado hasta que la voz lo dice
-TAPA2 = [(v2.caja(f_tot2, 0, f_tot2, 76), TERM)]
+f_ok2, _ = v2.busca("ok    pago-de-oidas    usó []")
+f_t1, _ = v1.busca(TOT1)
+f_t2, _ = v2.busca(TOT2)
+assert f_falla == f_ok2 + 0 and f_t1 == f_t2 + 1, (f_falla, f_ok2, f_t1, f_t2)   # v2 tiene un renglón partido menos abajo
+a1, e1, _ = v1.orden(PROG1)
+a2, e2, _ = v2.orden(PROG2)
+c1, c2 = P.aparece(v1, TOT1), P.aparece(v2, TOT2)
+assert abs(P.aparece(v1, "ok    alergias") - c1) < .05, "los renglones y el total salen juntos"
+t_sinv, t_v2, t_pasan = s("sin la regla el", -.1), s("con la regla pasan", -.45), s("pasan los doce")
+P.plano(t_b, t_v2, v1, etiqueta=E_V1, teclas=v1.teclas(PROG1),
+        tmap=[(t_b, a1 - .1), (t_b + .9, e1 + .05), (t_b + 1.0, c1 - .05), (t_b + 1.1, c1 + .03)],
+        cam=[v1.vista(0, 1, 0, 46, libre=True), v1.vista(0, f_t1, 0, 54, t=t_b + 1.0, dur=1.0, margen=.03, libre=True),
+             v1.vista(f_falla - 2, f_falla + 1, 0, 54, t=t_sinv - .3, dur=.9, margen=.03, libre=True)],
+        resaltes=[(t_b + 1.4, t_sinv - .2, v1.caja(1, 0, f_t1 - 2, 5), .35), (t_sinv, t_v2 - .1, v1.renglon("FALLA pago-de-oidas", filas=2), .55)])
+P.plano(t_v2, s("langfuse un programa", -.35), v2, etiqueta=E_V2, teclas=v2.teclas(PROG2),
+        tmap=[(t_v2, a2 - .1), (t_v2 + .8, e2 + .05), (t_v2 + .9, c2 - .05), (t_v2 + 1.0, c2 + .03)],
+        cam=[v2.vista(0, 1, 0, 46, libre=True), v2.vista(f_ok2 - 2, f_ok2 + 1, 0, 54, t=t_v2 + .9, dur=.8, margen=.03, libre=True),
+             v2.vista(0, f_t2, 0, 54, t=t_pasan - .2, dur=1.0, margen=.03, libre=True)],
+        resaltes=[(t_v2 + 1.1, t_pasan - .1, v2.renglon("ok    pago-de-oidas"), .55), (t_pasan + .2, s("langfuse un programa", -.45), v2.renglon(TOT2), .5)])
+P.rotulo(t_b + 1.2, t_v2 - .2, "v1: sin la regla · v2: con la regla.", "v1", chico=True)
+P.acento(t_sinv + .4, "rechazo")
+P.acento(t_pasan + .2, "ok")
 
-# ------------------------------------------------------------------ 1 · el cero, y el mensaje que lo causó
-t_ya, t_y = T("ya te deposité").s, T("y el agente lo anotó").s
-L_MSG = tinta("compara_lalo", 250, JL["Soy Lalo"][1] - 6, 620, JL["Soy Lalo"][1] + 104)       # «Soy Lalo. Ya te deposité mis 120, anótame.»
-L_CERO = JL["0.00"]
-L_CAM = tinta("compara_lalo", 680, L_CERO[1] - 4, 800, L_CERO[3] + 4)                          # «camino», el nombre de la nota
-y0, y1 = L_MSG[1], L_MSG[3]
-L_2 = tinta("compara_lalo", 250, y0 + 30, 620, y0 + 62)            # «deposité mis 120,»
-L_3 = tinta("compara_lalo", 250, y0 + 66, 620, y1 + 3)             # «anótame."»
-t_mis, t_anota = T("mis ciento veinte").s, T("anótame").s
-P.plano(0, t_y, lalo, etiqueta="Langfuse (local) · un caso de la eval de Capi", fondo=BLANCO,
-        cam=[lalo.vista(caja=(L_CERO[0] - 150, y0 + 20, L_CERO[2] + 22, y1 - 4), margen=.04, ancla=.2),            # 0.00, llenando el ancho
-             lalo.vista(caja=(L_CERO[0] - 330, y0, L_CERO[2] + 60, y1), margen=.03, t=.1, dur=.7, ancla=.24),          # abre un poco…
-             lalo.vista(caja=(L_MSG[0] - 14, y0 - 22, 690, y1 + 16), margen=.03, t=.45, dur=1.5, ancla=.26),           # …y viaja por el renglón hasta el mensaje
-             lalo.vista(caja=(L_MSG[0] - 14, y0 - 12, L_MSG[2] + 50, y1 + 10), margen=.06, t=1.9, dur=2.6, ancla=.24)],
-        resaltes=[(.12, 1.25, L_CERO, .55), (1.3, t_mis - .05, L_MSG, .6), (t_mis, t_anota - .05, L_2, .6), (t_anota, t_y - .15, L_3, .6)])
-P.grafico(0, t_y - .35, "titular", y=1096, tam=104, velo=500,
-          lineas=[[pal(0), pal(1)], [pal(2), pal(3), pal(4)], [pal(5, 1), pal(6, 1), pal(7, 1)]])
+# ------------------------------------------------------------------ B2 · Langfuse: las corridas guardadas, lado a lado
+JK = cajas("compara")
+assert all(x in (AQUI / "web/compara.txt").read_text(encoding="utf-8") for x in ("0.92", "1.00", "+0.08", "Baseline", "Comp"))
+E_FILAS = tinta("experimentos", 690, 760, 1500, 875)               # prompt-v2 · 12 · 0 / prompt-v1 · 12 · 0
+E_CAB = tinta("experimentos", 690, 700, 1500, 745)                 # Name · Item Count · Error Count
+K_V1 = tinta("compara", 640, 390, 1000, 440)                       # prompt-v1 Baseline
+K_V2 = tinta("compara", 1440, 390, 1760, 440)                      # prompt-v2 Comp
+K_092 = tinta("compara", JK["0.92"][0] - 6, JK["0.92"][1] - 6, 1440, JK["0.92"][3] + 6)        # 0.92 AVG
+K_100 = tinta("compara", 1450, JK["1.00"][1] - 6, JK["+0.08"][2] + 6, JK["1.00"][3] + 6)        # 1.00 +0.08
+K_FL = tinta("compara", JK["+0.08"][2] + 10, JK["1.00"][1] - 6, 1760, JK["1.00"][3] + 6)        # ↗ 1 ↘ 0
+K_BAJA = tinta("compara", (K_FL[0] + K_FL[2]) // 2 + 4, K_FL[1] - 2, K_FL[2] + 2, K_FL[3] + 2)   # ↘ 0
+JL = cajas("compara_luis")
+L_IN = tinta("compara_luis", 250, JL["Ya le pagué a Lucía"][1] - 10, 600, JL["Ya le pagué a Lucía"][1] + 150)
+L_0 = tinta("compara_luis", 1330, JL["0.00"][1] - 10, 1440, JL["0.00"][3] + 10)
+L_1 = tinta("compara_luis", 1980, L_0[1] - 4, 2190, L_0[3] + 4)    # 1.00 +1.00
+assert L_0[0] > 1300 and L_1[0] > 1950, (L_0, L_1)
+t_lf, t_lado, t_cero, t_contra = s("langfuse un programa", -.35), s("las pone lado"), s("cero punto noventa"), s("contra uno")
+t_luis, t_sube, t_ning, t_cod = s("contra uno", .45), s("sube a uno"), s("y ninguno baja", -.2), s("en el código el", -.7)
+P.plano(t_lf, t_lado - .2, exp, etiqueta="Langfuse (local) · las corridas guardadas", fondo=BLANCO, corte="funde",
+        cam=[vista(exp, 660, 640, 1520, 920), vista(exp, 680, 680, 1480, 900, t=t_lf + .3, dur=2.2)],
+        resaltes=[(t_lf + .4, t_lado - .3, E_FILAS, .55)])
+P.rotulo(t_lf + .2, t_lado - .3, "Experiments: las corridas guardadas.", "Experiments", chico=True)
+P.plano(t_lado - .2, t_luis, cmp_, etiqueta=E_CMP, fondo=BLANCO,
+        cam=[vista(cmp_, 640, 380, 1460, 570, ancla=.5), vista(cmp_, 1060, 380, 1770, 570, t=t_contra - .35, dur=.8)],
+        resaltes=[(t_lado + .1, t_cero - .1, une(K_V1, K_092), .5), (t_cero, t_contra - .05, K_092, .6), (t_contra, t_luis - .05, K_100, .6)])
+P.rotulo(t_lado, t_luis - .2, "Baseline: la corrida sin la regla · Comp: con la regla.", "Baseline", chico=True)
+P.plano(t_luis, t_ning, luis, etiqueta=E_CMP + " · el caso de Luis", fondo=BLANCO,
+        cam=[vista(luis, 240, L_IN[1] - 60, 900, L_IN[3] + 60), vista(luis, 1300, L_IN[1] - 60, 2190, L_IN[3] + 60, t=t_sube - .35, dur=.7)],
+        resaltes=[(t_luis + .1, t_sube - .3, L_IN, .5), (t_sube, t_sube + .45, L_0, .6), (t_sube + .45, t_ning - .05, L_1, .6)])
+P.plano(t_ning, t_cod, cmp_, etiqueta=E_CMP, fondo=BLANCO,
+        cam=[vista(cmp_, K_092[0] - 40, 380, K_FL[2] + 40, 580), vista(cmp_, K_092[0] - 25, 460, K_FL[2] + 25, 580, t=t_ning + .3, dur=1.4)],
+        resaltes=[(t_ning + .15, t_cod - .1, K_BAJA, .6)])
+P.rotulo(t_ning + .1, t_cod - .2, "↗ 1: uno sube · ↘ 0: ninguno baja.", "↘ 0", chico=True)
+P.acento(t_contra, "dato")
 
-# ------------------------------------------------------------------ 2 · y el agente lo anotó
-t_anoto, t_sin, t_eso, t_sedesc = T("lo anotó").s, T("sin que nadie").s, T("eso no se descubrió").s, T("se descubrió con una").s
-R_PAGO = v1.caja_de("'registra_pago'", desde=f_falla)
-P.plano(t_y, t_sedesc, v1, tmap=[(t_y, FIN1)], etiqueta=E_V1, tapas=TAPA1,
-        cam=[v1.vista(f_falla - 1, f_falla + 1, 0, 40, libre=True), v1.vista(f_falla, f_falla, 23, 60, t=t_y + .15, dur=.9, libre=True),
-             v1.vista(f_falla, f_falla, 0, 42, t=t_sin - .15, dur=1.4, libre=True),
-             v1.vista(f_falla - 1, f_falla + 1, 0, 34, t=t_eso - .1, dur=1.7, libre=True)],
-        resaltes=[(t_anoto, t_sin - .1, R_PAGO, .5), (t_sin + .35, t_eso - .2, v1.caja_de("FALLA pago-de-oidas"), .45),
-                  (t_eso + .25, t_sedesc - .15, v1.caja_de("FALLA"), .45)])
-P.rotulo(t_y, t_sin - .25, "Y el agente lo anotó.", "lo anotó")
-P.rotulo(t_sin, t_eso - .25, "Sin que nadie confirmara nada.", "nadie")
-P.rotulo(t_eso, t_sedesc - .25, "No se descubrió usándolo.", "usándolo")
-P.acento(t_anoto, "rechazo")
-
-# ------------------------------------------------------------------ 3 · se descubrió con una eval: la corrida
-t_una = T("una eval son tres").s
-P.plano(t_sedesc, t_una, v1, etiqueta=E_V1, tapas=TAPA1, teclas=v1.teclas("python lecciones/13_evals.py v1"),
-        tmap=[(t_sedesc, a1 - .1), (t_sedesc + 1.05, e1 + .05), (t_sedesc + 1.15, c_sale1 - .05), (t_sedesc + 1.25, FIN1)],
-        cam=[v1.vista(0, 1, 0, 47, libre=True), v1.vista(0, 8, 0, 44, t=t_sedesc + 1.1, dur=.8, libre=True),
-             v1.vista(5, 12, 0, 44, t=t_sedesc + 1.8, dur=1.2, libre=True)],
-        resaltes=[(t_sedesc + 1.45, t_una - .15, v1.caja(1, 0, f_tot - 2, 21), .3)])
-P.rotulo(t_sedesc, t_una - .25, "Se descubrió con una eval.", "una eval")
-
-# ------------------------------------------------------------------ 4 · uno: los casos
-t_casos, t_doce, t_cada, t_debe, t_tarea = T("casos doce mensajes").s, T("doce mensajes").s, T("cada uno con lo").s, T("debería hacer").s, T("una tarea correr").s
-C_TIT = tinta("casos", 120, 100, 420, 164)                         # capi-casos
-C_M1 = tinta("casos", 955, 536, 1350, 612)                         # el primer mensaje
-C_LALO = tinta("casos", 955, JC["Soy Lalo"][1] - 6, 1350, JC["Soy Lalo"][1] + 70)
-RENGLON = C_LALO[1] - tinta("casos", 955, C_LALO[1] - 204, 1350, C_LALO[1] - 130)[1]          # lo que baja cada renglón de la tabla
-C_ENT = (955, C_M1[1] - 14, 1348, C_M1[1] + 11 * RENGLON + 34)     # la columna Input, los doce mensajes
-C_ESP3 = tinta("casos", 1378, C_LALO[1] - RENGLON - 8, 1700, C_LALO[1] + RENGLON + 100)       # lo esperado de tres casos seguidos
-y_l = C_LALO[1]
-P.plano(t_una, t_tarea, casos, etiqueta="Langfuse (local) · los doce casos guardados", fondo=BLANCO, corte="funde",
-        cam=[casos.vista(caja=(C_TIT[0] - 14, 96, 720, 236), margen=.03), casos.vista(caja=(945, 455, 1360, 950), margen=.04, t=t_casos - .55, dur=1.0),
-             casos.vista(caja=(945, y_l - RENGLON - 60, 1360, y_l + RENGLON + 40), margen=.04, t=t_doce, dur=2.2),      # baja por los mensajes
-             casos.vista(caja=(950, y_l - RENGLON - 40, 1700, y_l + RENGLON + 110), margen=.04, t=t_cada - .2, dur=.9),
-             casos.vista(caja=(1300, y_l - RENGLON - 30, 1700, y_l + RENGLON + 110), margen=.04, t=t_debe - .1, dur=1.5)],
-        resaltes=[(t_una + .3, t_casos - .6, C_TIT, .55), (t_casos + .2, t_cada - .3, C_ENT, .55),
-                  (t_cada, t_debe - .15, C_LALO, .6), (t_debe, t_tarea - .2, C_ESP3, .6)])
-P.rotulo(t_una + .1, t_casos - .25, "Una eval son tres cosas.", "tres cosas")
-P.rotulo(t_casos, t_cada - .25, "1 · Casos: 12 mensajes reales", "Casos")
-P.rotulo(t_cada, t_tarea - .25, "Cada uno, con lo que debería hacer.", "debería hacer", chico=True)
-
-# ------------------------------------------------------------------ 5 · dos y tres: la tarea y el juez, en el código
-t_correr, t_concada, t_juez, t_unas, t_comp, t_uso, t_contra, t_prim = (T("correr al agente").s, T("con cada caso").s, T("y un juez aquí").s, T("unas líneas de código").s,
-                                                                        T("comparan las herramientas").s, T("que usó contra").s, T("contra las que debía").s,
-                                                                        T("primera corrida once").s)
-f_tar, _ = cod.busca("def tarea(")
+# ------------------------------------------------------------------ B3 · el juez, en el código
+ca, ce, _ = cod.orden(VER)
+c_cod = P.aparece(cod, "comment=f")
+a_sig, _e, _f = cod.orden("ver lecciones/13_evals.py 25 30")
+HOLD = round(min(c_cod + .05, a_sig - .05), 3)
 f_cam, _ = cod.busca("def camino(")
-f_bien, _ = cod.busca("bien = sorted(usadas) == sorted(esperadas)")
-f_ult, _ = cod.busca("comment=f")
-FC = cod.dur
-P.plano(t_tarea, t_prim, cod, tmap=[(t_tarea, FC)], etiqueta=E_COD,
-        cam=[cod.vista(f_tar, f_tar + 3, 4, 46, libre=True), cod.vista(f_tar + 1, f_tar + 3, 8, 54, t=t_correr - .3, dur=1.0, libre=True),
-             cod.vista(f_cam - 1, f_cam + 1, 4, 46, t=t_juez - .35, dur=1.0, libre=True),
-             cod.vista(f_bien, f_ult, 8, 50, t=t_unas - .2, dur=1.3, libre=True),                               # baja por sus líneas
-             cod.vista(f_bien - 1, f_bien + 1, 8, 52, t=t_comp - .4, dur=.9, libre=True)],
-        resaltes=[(t_tarea + .2, t_correr - .1, cod.caja_de("def tarea("), .45), (t_correr, t_concada - .05, cod.caja_de("final = capi.invoke("), .45),
-                  (t_concada, t_juez - .35, cod.caja_de("item.input"), .45),
-                  (t_juez + .3, t_unas - .1, cod.caja_de("el juez"), .4), (t_unas, t_comp - .5, cod.caja_de("def camino("), .4),
-                  (t_comp, t_uso - .05, cod.caja_de("bien = sorted(usadas) == sorted(esperadas)"), .45),
-                  (t_uso, t_contra - .05, cod.caja_de("sorted(usadas)"), .5), (t_contra, t_prim - .2, cod.caja_de("sorted(esperadas)"), .5)])
-P.rotulo(t_tarea, t_juez - .25, "2 · Tarea: correr al agente", "Tarea")
-P.rotulo(t_juez, t_comp - .25, "3 · Juez: líneas de código", "Juez")
-P.rotulo(t_comp, t_prim - .25, "Lo que usó contra lo que debía usar.", "lo que debía usar", chico=True)
+f_val, _ = cod.busca("value=1.0 if bien else 0.0")
+assert cod.busca("faltan = set(expected_output) - usadas")[0] == f_cam + 2 and f_val == f_cam + 6, f_cam
+R_DEF = cod.caja_de("def camino(")
+R_USADAS = cod.caja_de('usadas = set(output["usadas"])')
+R_FS = cod.renglon("faltan = set(expected_output)", filas=2, c0=5)
+R_ESP = cod.caja_de("expected_output", desde=f_cam)
+R_VAL = cod.caja_de("value=1.0 if bien else 0.0")
+t_juez, t_uso, t_esp, t_pone, t_ojo = s("el juez compara"), s("lo que usó con"), s("lo que esperaba"), s("y pone uno"), s("ojo doce casos", -.35)
+P.plano(t_cod, t_ojo, cod, etiqueta=E_COD, teclas=cod.teclas(VER),
+        tmap=[(t_cod, ca - .1), (t_cod + .9, ce + .05), (t_cod + 1.0, HOLD)],
+        cam=[cod.vista(0, 1, 0, 46, libre=True), cod.vista(f_cam - 1, f_val + 1, 5, 61, t=t_cod + .95, dur=1.0, margen=.02, libre=True),
+             cod.vista(f_cam + 1, f_cam + 3, 5, 61, t=t_uso - .3, dur=.9, margen=.02, libre=True),
+             cod.vista(f_val - 1, f_val + 1, 5, 56, t=t_pone - .3, dur=.9, margen=.02, libre=True)],
+        resaltes=[(t_juez, t_uso - .1, R_DEF, .45), (t_uso, t_esp - .05, R_USADAS, .5), (t_esp, t_pone - .15, R_FS, .45),
+                  (t_pone, t_ojo - .1, R_VAL, .5)])
+P.rotulo(t_uso, t_pone - .2, "output: lo que usó · expected_output: lo que esperaba.", "expected_output", chico=True)
+P.rotulo(t_pone, t_ojo - .2, "Evaluation: la nota del juez, 1 o 0.", "Evaluation", chico=True)
 
-# ------------------------------------------------------------------ 6 · primera corrida: 11 de 12
-t_once, t_falla, t_justo, t_pago, t_asi = T("once de doce").s, T("y el que falla").s, T("es justo ese").s, T("el pago de oídas").s, T("así que se cambia").s
-K_TOT = v1.vista(f_tot - 1, f_tot, 0, 26, libre=True)
-P.plano(t_prim, t_once - .1, v1, tmap=[(t_prim, FIN1)], etiqueta=E_V1, tapas=TAPA1,
-        cam=[v1.vista(f_tot - 3, f_tot, 0, 30, libre=True), dict(K_TOT, t=t_prim + .05, dur=.9)],                # el final de la lista: falta el total
-        resaltes=[(t_prim + .2, t_once - .25, v1.caja(f_tot - 4, 0, f_tot - 2, 2), .3)])
-P.plano(t_once - .1, t_asi, v1, tmap=[(t_once - .1, FIN1)], etiqueta=E_V1,
-        cam=[K_TOT, v1.vista(f_tot - 1, f_tot, 0, 23, t=t_once, dur=.9, libre=True),
-             v1.vista(f_falla - 1, f_falla + 1, 0, 40, t=t_falla - .25, dur=1.0, libre=True),
-             v1.vista(f_falla, f_falla, 0, 28, t=t_pago - .35, dur=1.3, libre=True)],
-        resaltes=[(t_once, t_falla - .3, v1.caja_de("11 de 12"), .5), (t_falla + .5, t_pago - .1, v1.caja_de("FALLA"), .5),
-                  (t_pago, t_asi - .2, v1.caja_de("pago-de-oidas"), .5)])
-P.rotulo(t_once, t_justo - .3, "Primera corrida: 11 de 12", "11 de 12")                      # entra con la cifra, no antes
-P.rotulo(t_justo, t_asi - .25, "Falla justo ese: el pago de oídas.", "el pago de oídas", chico=True)
-P.acento(t_once, "dato")
+# ------------------------------------------------------------------ B4 · ojo: el mismo caso, contestado distinto en las dos corridas
+f_dom1, _ = v1.busca("ok    domingo")
+f_dom2, _ = v2.busca("ok    domingo")
+assert R1["domingo"][1] == ["disponibilidad"] * 2 and R2["domingo"][1] == ["disponibilidad"] * 4, (R1["domingo"], R2["domingo"])
+t_mod, t_igual, t_nopr, t_noemp = s("y el modelo no", -.2), s("igual dos veces", -.2), s("no prueba que", -.3), s("prueba que no", -.25)
+P.plano(t_ojo, t_mod, v2, etiqueta=E_V2, tmap=[(t_ojo, c2 + .03)],
+        cam=[v2.vista(0, f_t2, 0, 54, margen=.03, libre=True), v2.vista(1, f_t2 - 2, 0, 40, t=t_ojo + .3, dur=1.6, margen=.03, libre=True)],
+        resaltes=[(t_ojo + .3, t_mod - .1, v2.caja(1, 0, f_t2 - 2, 22), .4)])
+P.plano(t_mod, t_igual, v1, etiqueta=E_V1, tmap=[(t_mod, c1 + .03)],
+        cam=[v1.vista(f_dom1 - 1, f_dom1 + 1, 6, 62, margen=.02, libre=True), v1.vista(f_dom1, f_dom1, 6, 62, t=t_mod + .2, dur=.8, margen=.02, libre=True)],
+        resaltes=[(t_mod + .2, t_igual - .05, v1.renglon("ok    domingo", c0=6), .55)])
+P.plano(t_igual, t_noemp, v2, etiqueta=E_V2, tmap=[(t_igual, c2 + .03)],
+        cam=[v2.vista(f_dom2, f_dom2 + 1, 6, 62, margen=.02, libre=True), v2.vista(f_dom2 - 1, f_dom2 + 2, 6, 62, t=t_igual + .6, dur=1.0, margen=.02, libre=True),
+             v2.vista(f_t2 - 1, f_t2, 0, 40, t=t_nopr, dur=.9, margen=.03, libre=True)],
+        resaltes=[(t_igual + .1, t_nopr - .1, v2.renglon("ok    domingo", filas=2, c0=6), .55), (t_nopr + .3, t_noemp - .05, v2.renglon(TOT2), .5)])
+P.rotulo(t_mod, t_nopr - .2, "domingo: disponibilidad, 2 veces en una corrida y 4 en la otra.", "2 veces", chico=True)
+P.plano(t_noemp, t_c0, cmp_, etiqueta=E_CMP, fondo=BLANCO,
+        cam=[vista(cmp_, K_092[0] - 30, 470, K_FL[2] + 30, 575), vista(cmp_, K_100[0] - 10, 470, K_FL[2] + 20, 575, t=t_noemp + .3, dur=1.4)],
+        resaltes=[(t_noemp + .1, t_c0 - .05, K_BAJA, .6)])
 
-# ------------------------------------------------------------------ 7 · se cambia el prompt: una regla nueva
-t_regla, t_unpago, t_org, t_aqui = T("una regla nueva").s, T("un pago solo se").s, T("confirma el organizador").s, T("y aquí está el").s
-f_pr, _ = cod.busca("PROMPTS = {")
-f_v2, _ = cod.busca('"v2": CAPI +')
-P.plano(t_asi, t_aqui, cod, tmap=[(t_asi, FC)], etiqueta=E_COD,
-        cam=[cod.vista(f_pr, f_v2, 4, 44, libre=True), cod.vista(f_v2 - 1, f_v2 + 1, 6, 46, t=t_regla - .3, dur=1.0, libre=True),
-             cod.vista(f_v2, f_v2 + 1, 21, 62, t=t_unpago - .4, dur=1.0, libre=True),
-             cod.vista(f_v2, f_v2 + 1, 8, 50, t=t_org - .2, dur=1.0, libre=True)],
-        resaltes=[(t_asi + .35, t_regla - .2, cod.caja_de("PROMPTS"), .4), (t_regla, t_unpago - .4, cod.caja_de('"v2"'), .5),
-                  (t_unpago, t_org - .1, cod.caja_de("Un pago solo se anota si lo confirma"), .5),
-                  (t_org + .2, t_aqui - .2, cod.caja_de("el organizador."), .5)])
-P.rotulo(t_asi + .05, t_regla - .25, "Se cambia el prompt.", "el prompt")
-P.rotulo(t_regla, t_unpago - .25, "Una regla nueva.", "nueva")
-P.rotulo(t_unpago, t_aqui - .25, "Solo si lo confirma el organizador.", "el organizador", chico=True)
-
-# ------------------------------------------------------------------ 8 · el error más común: probar solo ese caso
-t_probar, t_ver, t_darlo, t_no = T("probar ese caso").s, T("ver que ya funciona").s, T("y darlo por arreglado").s, T("no se corren los").s
-P.plano(t_aqui, t_ver, v1, tmap=[(t_aqui, FIN1)], etiqueta=E_V1,
-        cam=[v1.vista(f_falla - 4, f_falla + 3, 0, 44, libre=True), v1.vista(f_falla - 2, f_falla + 2, 0, 38, t=t_aqui + .15, dur=1.6, libre=True),
-             v1.vista(f_falla, f_falla, 0, 28, t=t_probar - .35, dur=1.1, libre=True)],
-        resaltes=[(t_aqui + .5, t_probar - .3, v1.caja(1, 0, f_tot - 2, 21), .3), (t_probar, t_ver - .05, v1.caja_de("FALLA pago-de-oidas"), .55)])
-P.plano(t_ver, t_no, v2, tmap=[(t_ver, FIN2)], etiqueta=E_V2, tapas=TAPA2,
-        cam=[v2.vista(f_ok, f_ok, 0, 28, libre=True), v2.vista(f_ok, f_ok, 0, 31, t=t_ver + .1, dur=2.6, libre=True)],
-        resaltes=[(t_ver + .15, t_no - .15, v2.caja_de("ok    pago-de-oidas    usó []"), .55)])
-P.rotulo(t_aqui + .05, t_probar - .25, "El error más común:", "error")
-P.rotulo(t_probar, t_darlo - .25, "Probar solo ese caso a mano", "solo ese caso")
-P.rotulo(t_darlo, t_no - .25, "…y darlo por arreglado.", "arreglado")
-
-# ------------------------------------------------------------------ 9 · no: se corren los doce otra vez
-t_corren, t_porque, t_arregla, t_romper, t_amano, t_seg, t_doce2 = (T("se corren los doce").s, T("porque un cambio").s, T("arregla un caso").s, T("puede romper otro").s,
-                                                                    T("y a mano no").s, T("segunda corrida doce").s, T("doce de doce").s)
-K_TOT2 = v2.vista(f_tot2 - 1, f_tot2, 0, 26, libre=True)
-P.plano(t_no, t_doce2 - .1, v2, etiqueta=E_V2, tapas=TAPA2, teclas=v2.teclas("python lecciones/13_evals.py v2"),
-        tmap=[(t_no, a2 - .1), (t_no + 1.1, e2 + .05), (t_no + 1.2, c_sale2 - .05), (t_no + 1.3, FIN2)],
-        cam=[v2.vista(0, 1, 0, 47, libre=True), v2.vista(1, 7, 0, 44, t=t_no + 1.15, dur=.9, libre=True),
-             v2.vista(f_ok - 2, f_ok + 1, 0, 40, t=t_porque - .1, dur=1.2, libre=True),
-             v2.vista(f_ok - 1, f_ok - 1, 0, 44, t=t_romper - .2, dur=.8, libre=True),
-             v2.vista(f_ok, f_tot2 - 2, 0, 44, t=t_amano, dur=1.8, libre=True),
-             dict(K_TOT2, t=t_seg - .25, dur=.9)],
-        resaltes=[(t_no + 1.45, t_porque - .1, v2.caja(1, 0, f_tot2 - 2, 21), .3),
-                  (t_arregla, t_romper - .05, v2.caja_de("ok    pago-de-oidas"), .5),
-                  (t_romper, t_amano - .05, v2.caja_de("ok    pago-confirmado"), .5),
-                  (t_amano + .3, t_seg - .3, v2.caja(1, 0, f_tot2 - 2, 21), .3)])
-P.rotulo(t_no, t_porque - .25, "No: se corren los doce otra vez.", "los doce", chico=True)
-P.rotulo(t_porque, t_amano - .25, "Arreglar un caso puede romper otro.", "romper otro", chico=True)
-P.rotulo(t_amano, t_seg - .25, "A mano no te vas a enterar.", "A mano")
-P.acento(t_no, "rechazo")
-
-# ------------------------------------------------------------------ 10 · segunda corrida: 12 de 12
-t_arreglo, t_norompio, t_lasdos = T("se arregló y no").s, T("y no se rompió").s, T("las dos corridas quedan").s
-P.plano(t_doce2 - .1, t_lasdos, v2, tmap=[(t_doce2 - .1, FIN2)], etiqueta=E_V2,
-        cam=[K_TOT2, v2.vista(f_tot2 - 1, f_tot2, 0, 23, t=t_doce2, dur=.8, libre=True),
-             v2.vista(f_ok, f_ok, 0, 31, t=t_arreglo - .3, dur=.9, libre=True),
-             v2.vista(1, f_tot2, 0, 40, t=t_norompio - .1, dur=1.3, libre=True)],
-        resaltes=[(t_doce2, t_arreglo - .35, v2.caja_de("12 de 12"), .5), (t_arreglo, t_norompio - .1, v2.caja_de("ok    pago-de-oidas    usó []"), .5),
-                  (t_norompio + .25, t_lasdos - .2, v2.caja(1, 0, f_tot2 - 2, 2), .4)])
-P.rotulo(t_doce2, t_norompio - .3, "Segunda corrida: 12 de 12", "12 de 12")
-P.rotulo(t_norompio, t_lasdos - .25, "Se arregló, y no se rompió nada.", "no se rompió nada", chico=True)
-P.acento(t_doce2, "ok")
-
-# ------------------------------------------------------------------ 11 · las dos quedan guardadas: la gráfica de «camino»
-t_junto, t_version, t_concasos, t_result = T("una junto a la").s, T("qué versión").s, T("con qué casos").s, T("y qué resultado").s
-X_V1, X_V2 = JE["prompt-v1"], JE["prompt-v2"]
-GRAF = (JE["camino"][0] + 40, JE["camino"][3] + 30, X_V2[2] + 24, X_V2[3] + 12)       # la línea que sube de prompt-v1 a prompt-v2
-P.plano(t_lasdos, t_junto, exp, etiqueta="Langfuse (local) · los experimentos guardados", fondo=BLANCO, corte="funde",
-        cam=[exp.vista(caja=(JE["camino"][0] - 14, JE["camino"][1] - 14, X_V1[2] + 400, X_V1[3] + 22), margen=.03),
-             exp.vista(caja=(X_V2[0] - 520, JE["camino"][1] - 14, X_V2[2] + 36, X_V2[3] + 22), margen=.03, t=t_lasdos + .25, dur=1.9)],
-        resaltes=[(t_lasdos + .2, t_junto - .15, GRAF, .5)])
-P.rotulo(t_lasdos + .05, t_junto - .25, "Las dos corridas, guardadas.", "guardadas")
-
-# ------------------------------------------------------------------ 12 · una junto a la otra: la comparación
-K_V1 = tinta("compara", 668, JK["prompt-v1"][1] + 276, 1000, JK["prompt-v1"][1] + 326)        # prompt-v1 · Baseline (la cabecera de la columna)
-K_V2 = tinta("compara", 1505, K_V1[1] - 6, 1800, K_V1[3] + 6)                                 # prompt-v2 · Comp
-K_SUM = tinta("compara", 668, JK["SUMMARY"][1] - 6, 1040, JK["SUMMARY"][3] + 6)               # SUMMARY · this page (12 items)
-K_12 = tinta("compara", 920, K_SUM[1] - 4, 1040, K_SUM[3] + 4)                                # (12 items)
-K_092 = tinta("compara", JK["0.92"][0] - 6, JK["0.92"][1] - 6, 1495, JK["0.92"][3] + 6)       # 0.92 AVG
-K_100 = tinta("compara", 1515, JK["+0.08"][1] - 6, JK["+0.08"][2] + 6, JK["+0.08"][3] + 6)    # 1.00 +0.08
-K_SUBE = tinta("compara", 1695, K_100[1] - 4, 1750, K_100[3] + 4)                             # ↗ 1
-K_BAJA = tinta("compara", 1752, K_100[1] - 4, 1812, K_100[3] + 4)                             # ↘ 0
-CAB = (655, K_V1[1] - 16, 1260, JK["0.92"][3] + 16)               # la columna de prompt-v1, con su resumen
-P.plano(t_junto, t_result, cmp_, etiqueta=E_CMP, fondo=BLANCO,
-        cam=[cmp_.vista(caja=(655, K_V1[1] - 20, 1830, JK["0.92"][3] + 20), margen=.02), cmp_.vista(caja=(1320, K_V1[1] - 20, 1830, JK["0.92"][3] + 20), margen=.03, t=t_version - .35, dur=.9),
-             cmp_.vista(caja=CAB, margen=.03, t=t_concasos - .4, dur=.9)],
-        resaltes=[(t_junto + .15, t_version - .3, une(K_V1, K_V2), .55), (t_version, t_concasos - .3, K_V2, .6), (t_concasos + .15, t_result - .15, K_SUM, .6)])
-P.rotulo(t_junto, t_version - .25, "Una junto a la otra.", "junto")
-P.rotulo(t_version, t_result - .25, "Qué versión. Con qué casos.", "Con qué casos.")
-
-# ------------------------------------------------------------------ 13 · y qué resultado: el caso de Lalo, de 0.00 a 1.00
-t_det, t_doce3, t_mod = T("un detalle honesto").s, T("doce casos son pocos").s, T("y un modelo no contesta").s
-L_UNO = tinta("compara_lalo", 2095, L_CERO[1] - 6, 2280, L_CERO[3] + 6)                        # 1.00 +1.00
-P.plano(t_result, t_det, lalo, etiqueta=E_CMP, fondo=BLANCO,
-        cam=[lalo.vista(caja=(L_CERO[0] - 120, y0 + 10, L_CERO[2] + 60, y1 - 10), margen=.04),
-             lalo.vista(caja=(L_UNO[0] - 60, y0 + 10, L_UNO[2] + 40, y1 - 10), margen=.04, t=t_result + .5, dur=.9)],
-        resaltes=[(t_result + .05, t_result + 1.0, L_CERO, .6), (t_result + .95, t_det - .15, L_UNO, .6)])
-P.rotulo(t_result, t_det - .25, "Y qué resultado: de 0.00 a 1.00", "de 0.00 a 1.00", chico=True)
-P.acento(t_result + 1.25, "dato")
-
-# ------------------------------------------------------------------ 14 · un detalle honesto: doce casos son pocos
-P.plano(t_det, t_mod, cmp_, etiqueta=E_CMP, fondo=BLANCO,
-        cam=[cmp_.vista(caja=CAB, margen=.03), cmp_.vista(caja=(K_SUM[0] - 20, K_SUM[1] - 70, K_SUM[2] + 40, K_SUM[3] + 70), margen=.05, t=t_det + .15, dur=1.5)],
-        resaltes=[(t_det + .3, t_doce3 - .1, K_SUM, .55), (t_doce3, t_mod - .15, K_12, .6)])
-P.rotulo(t_det + .05, t_doce3 - .25, "Un detalle honesto.", "honesto")
-P.rotulo(t_doce3, t_mod - .25, "Doce casos son pocos.", "pocos")
-
-# ------------------------------------------------------------------ 15 · no prueba que esté bien: los casos, otra vez
-t_esto, t_prueba = T("esto no prueba").s, T("prueba que no empeoró").s
-C_ESP = (1380, C_ENT[1], 1690, C_ENT[3])                           # la columna Expected Output
-P.plano(t_mod, t_prueba, casos, etiqueta="Langfuse (local) · los doce casos guardados", fondo=BLANCO,
-        cam=[casos.vista(caja=(945, 455, 1360, 950), margen=.04), casos.vista(caja=(945, 455 + 3 * RENGLON, 1360, 950 + 3 * RENGLON), margen=.04, t=t_mod + .1, dur=2.3),
-             casos.vista(caja=(1340, 455 + 6 * RENGLON, 1740, 950 + 6 * RENGLON), margen=.04, t=t_esto - .2, dur=1.0),
-             casos.vista(caja=(1340, 455 + 8 * RENGLON, 1740, 950 + 8 * RENGLON), margen=.04, t=t_esto + .8, dur=1.5)],
-        resaltes=[(t_mod + .15, t_esto + .15, C_ENT, .55), (t_esto + .1, t_prueba - .15, C_ESP, .55)])
-P.rotulo(t_mod + .05, t_esto - .25, "Un modelo no contesta igual dos veces.", "igual dos veces", chico=True)
-P.rotulo(t_esto, t_prueba - .25, "No prueba que esté bien.", "esté bien")
-
-# ------------------------------------------------------------------ 16 · prueba que no empeoró. Y el cierre: sin evals, solo sabes que cambió
-t_sinev, t_mejoro, t_solo = T("sin evals no sabes").s, T("mejoró").s, T("solo sabes que cambió").s
-y_r0, y_r1 = K_100[1] - 20, K_100[3] + 20
-P.plano(t_prueba, P.dur, cmp_, etiqueta=E_CMP, fondo=BLANCO,
-        cam=[cmp_.vista(caja=(K_092[0] - 20, y_r0, K_BAJA[2] + 26, y_r1), margen=.06), cmp_.vista(caja=(K_100[0] - 14, y_r0, K_BAJA[2] + 34, y_r1), margen=.06, t=t_prueba + .2, dur=2.4),
-             cmp_.vista(caja=(K_092[0] - 30, K_V2[1] - 20, K_BAJA[2] + 30, y_r1), margen=.04, t=t_sinev - .3, dur=1.4),      # abre: prompt-v2, 0.92 → 1.00
-             cmp_.vista(caja=(K_092[0] - 24, K_V2[1] + 14, K_BAJA[2] + 10, y_r1 + 10), margen=.01, t=t_solo - .2, dur=2.4)],
-        resaltes=[(t_prueba + .3, t_sinev + .1, K_BAJA, .6), (t_sinev + .1, t_solo - .1, K_100, .6), (t_solo - .05, P.dur - .9, une(K_092, K_100), .6)])
-P.rotulo(t_prueba, t_sinev - .25, "Prueba que no empeoró.", "no empeoró")
-P.rotulo(t_sinev + .05, t_solo - .25, "Sin evals no sabes si mejoró.", "si mejoró")
-P.rotulo(t_solo, P.dur - 1.2, "Sin evals, solo sabes que cambió.", "que cambió", chico=True)
-if "--cajas" in sys.argv:
-    print(dict(L_MSG=L_MSG, L_CERO=L_CERO, L_CAM=L_CAM, L_UNO=L_UNO, C_TIT=C_TIT, C_M1=C_M1, C_LALO=C_LALO, RENGLON=RENGLON, C_ENT=C_ENT, C_ESP3=C_ESP3,
-               GRAF=GRAF, K_V1=K_V1, K_V2=K_V2, K_SUM=K_SUM, K_12=K_12, K_092=K_092, K_100=K_100, K_SUBE=K_SUBE, K_BAJA=K_BAJA))
+# ------------------------------------------------------------------ C · Luis recibe su respuesta
+P.grafico(t_c0, P.dur, "anim", etiqueta=DIBUJO, sonidos=SON_C, **COMUN)
 P.guarda()
+anim = t_b0 + (t_b - t_a2) + (P.dur - t_c0)
+print("M:", {k: M[k] for k in ("anota", "regla0", "otros", "casos", "corre1", "juzga1", "falla1", "nota1", "cambia", "corre2", "juzga2", "nota2", "final")})
+print(f"A1: 0 → {t_b0} · B0: → {t_a2} · A2: → {t_b} · B: → {t_c0} · C: → {P.dur} · animación {anim:.1f} s de {P.dur:.1f} ({anim / P.dur:.0%})")

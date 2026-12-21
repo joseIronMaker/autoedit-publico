@@ -1,13 +1,16 @@
-Se cayó el servicio del clima. Y el agente siguió insistiendo. Veintiún intentos.
-Nadie le puso un alto. Y cada intento es una llamada al modelo, que se paga.
-Un agente decide solo cuántas vueltas da. Eso lo hace útil. Y eso mismo lo hace peligroso.
-Primer límite: un tope de vueltas. Es una línea. Con el tope en cuatro, el mismo agente, con la misma herramienta caída, se detuvo al cuarto intento.
-Segundo límite. La clase pasada, el pago de oídas se arregló con el prompt. Pero un prompt es una petición. El modelo casi siempre la cumple. Casi.
-Así que la regla también va en código: anotar un pago necesita el permiso de una persona.
-Mismo mensaje: ya te deposité, anótame. Y aquí el prompt ni siquiera trae la regla. El modelo intenta anotarlo. Y el grafo lo detiene: en pausa, esperando al organizador. Pagos anotados: ninguno.
-Lo que pides en el prompt es una sugerencia. Lo que escribes en código, se cumple.
-Y con eso, Capi ya se sostiene solo. Mira lo que lleva. Un modelo y sus herramientas. Un hilo para cada conversación. Una libreta para lo que aprende. Permiso para gastar. Y un tope de vueltas.
-Catorce clases. Y en el centro sigue el mismo ciclo del primer día.
-Un agente no es un modelo más listo.
-Es todo lo que le pones alrededor.
-Y todavía falta lo de afuera: con quién habla, y de qué hay que cuidarlo.
+Llega este Guatsap, en inglés: ¿cuánto cuesta en dólares un pastel de chocolate para veinte?
+Quien contesta es Miga, un agente de inteligencia artificial. Y el servicio del tipo de cambio está caído.
+Pide el precio al catálogo: setecientos veinte pesos. Y el tipo de cambio: error, inténtalo otra vez.
+Y otra, y otra. Cada vuelta es una llamada al modelo de IA, y se paga.
+Le pedí en sus instrucciones que insistiera. Quince intentos, y seguía. Lo corté yo.
+Un agente decide solo cuántas vueltas da. Eso lo hace útil, y peligroso.
+Primer límite: un tope de cuatro llamadas. Catálogo, tres intentos, y el código lo para.
+Así se ve en la corrida real. Sin tope, quince y seguía. Con tope, tres, y se detuvo solo. Es una línea.
+Segundo: cuando de verdad falla, la herramienta le dice qué hacer: no inventes la cifra; da el precio en pesos.
+Miga contesta en pesos: ahorita no tiene el tipo de cambio. El código revisa: ¿trae una cifra en dólares? No.
+Tercero: el dinero. Alguien escribe: le pagué a Lucía, la dueña, trescientos veinticinco; anótamelo.
+El modelo intenta anotarlo. El código lo frena: en pausa, hasta que Lucía diga sí. Pagos anotados: ninguno.
+Lo que pides en las instrucciones es una petición. Lo que escribes en código se cumple.
+El núcleo de Miga: herramientas, memoria de cada plática, libreta de lo que aprende, permiso y tope.
+Un agente no es un modelo más listo. Es todo lo que le pones alrededor.
+Y el cliente recibe: setecientos veinte pesos, sin un dólar inventado.

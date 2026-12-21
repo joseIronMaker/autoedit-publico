@@ -6,9 +6,8 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-# Una pausa donde la imagen cambia de sitio: la corrida → el anuncio de Anthropic → la página de MCP → el servidor → el cliente →
-# la corrida (la lista) → la firma con sus parámetros → el dibujo → el servidor → el cliente → la lista otra vez.
-PAUSAS = {"hasta ahora cada herramienta": .35, "mcp resuelve eso": .5, "un enchufe estándar": .4, "de un lado un servidor": .5,
-          "del otro un cliente": .45, "y al conectarse": .3, "el servidor contesta con": .5, "y sus parámetros": .3,
-          "y con eso capi": .5, "qué ganas": .5, "y qué arriesgas": .5, "mcp no hace": .5, "le da un enchufe": .35}
-capitulo(AQUI, "a16_mcp", PAUSAS, musica_desde=8.0)
+# Pausas donde la imagen cambia de sitio: el dibujo → el anuncio de MCP → el servidor → el dibujo (la tienda se conecta)
+# → la corrida (con la máquina terminando de escribir la respuesta) → el cliente → el dibujo.
+PAUSAS = {"para eso existe": .6, "de un lado un": .3, "del otro el": .5, "con la pregunta del": .3, "así pasó en": 1.4,
+          "y esto es todo": .3, "qué ganas la": .6, "qué arriesgas le": .3, "mcp no hace": .4}
+capitulo(AQUI, "a16_mcp", PAUSAS, musica_desde=4.0)

@@ -1,12 +1,17 @@
-El mismo aviso para el grupo, hecho de dos formas.
-Una gastó más del doble que la otra.
-Y las dos usan el mismo modelo.
-La primera es un uórk-flou. El camino está escrito en código: primero la lista, luego los equipos, luego el clima. Siempre en ese orden. El modelo entra una sola vez, al final, y solo redacta.
-La segunda es un agente. Recibe las mismas herramientas y el mismo encargo. Y él decide qué pedir, y en qué orden. Tres llamadas al modelo en lugar de una. Cerca de dos mil quinientos tóquens, contra menos de mil.
-Esa es toda la diferencia, y Anthropic la define así. En un uórk-flou, el camino está escrito en el código. En un agente, el camino lo decide el modelo.
-¿Cuál conviene? Depende de una sola pregunta: ¿conoces los pasos de antemano?
-El aviso del jueves es igual todas las semanas. Los pasos se saben. Entonces, uórk-flou: más barato, más rápido, y hace lo mismo cada vez.
-Pero si alguien del grupo pregunta cualquier cosa, nadie sabe qué pasos van a hacer falta. Ahí sí: agente.
-La recomendación de quienes más han construido esto es empezar por lo más simple, y subir de complejidad solo cuando haga falta.
-Un agente no es el siguiente nivel de un uórk-flou.
-Es otra herramienta. Y cuesta más.
+Sofía le escribe a una pastelería: quiero un chocolate para veinte personas, el viernes. ¿Cuánto dejo de anticipo?
+Quien contesta es Miga, un agente de inteligencia artificial.
+Se resuelve de dos formas. La primera es un workflow: los pasos los escribe el programador.
+Uno: el modelo lee el pedido. Dos: el código checa el horno. Tres: el código calcula el anticipo. Cuatro: el modelo redacta.
+Siempre esos cuatro, en ese orden: el modelo nunca elige el camino.
+La segunda es un agente: le das dos herramientas, el catálogo y la agenda, y el modelo decide qué pedir, y cuándo.
+Primera vuelta: pide el catálogo del chocolate y la agenda del viernes, las dos a la vez.
+Segunda vuelta: pide el catálogo otra vez, ahora entero.
+Tercera vuelta: ya no pide nada; contesta.
+Así se ve corriendo de verdad. Las dos respuestas dicen lo mismo: setecientos veinte, y trescientos sesenta de anticipo.
+El workflow: dos llamadas al modelo y mil treinta y nueve tóquens. El agente: tres llamadas, y dos mil ciento cincuenta y cinco. Más del doble, por la misma respuesta.
+En el código, el workflow trae los cuatro pasos escritos. El agente, solo sus herramientas: el anticipo lo calculó el modelo.
+Anthropic lo define así: en un workflow, el camino lo escribe el código. En un agente, lo decide el modelo.
+¿Cuál conviene? ¿Conoces los pasos de antemano?
+Para cotizar un pastel, siempre son los mismos: workflow.
+Si el mensaje trae cualquier cosa, nadie sabe los pasos. Ahí sí, agente.
+Y Sofía recibe su respuesta: el viernes hay lugar, y deja trescientos sesenta pesos.

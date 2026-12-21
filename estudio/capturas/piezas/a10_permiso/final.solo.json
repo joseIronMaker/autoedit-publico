@@ -1,0 +1,54 @@
+{
+  "que_entendi_en_una_frase": "Cómo poner una pausa (interrupt) en el código de una herramienta de IA para pedir aprobación humana antes de hacer acciones irreversibles como devolver dinero.",
+  "el_problema_del_principio": {
+    "cual_es": "Una clienta pide a una IA un reembolso de dinero, pero como devolver dinero no se puede deshacer, es peligroso que la IA lo haga sola si se equivoca de clienta o de monto.",
+    "en_que_segundo_lo_entendi": 16
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "01:13",
+      "termino": "grafo / hilo",
+      "por_que": "El comentario del código dice 'aquí el grafo se detiene y guarda todo en el hilo' y abajo ponen 'grafo: los pasos del agente', pero no sé qué es un grafo en programación ni qué es el hilo."
+    },
+    {
+      "t": "01:21",
+      "termino": "herramientas.reembolsa.invoke",
+      "por_que": "La función que están definiendo ya se llama reembolsa, no entiendo por qué adentro llama a otra cosa que también se llama reembolsa con .invoke."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "Arriba dice 'CURSO DE AGENTES 10 / 20' y 'con los datos de la corrida real', dando por hecho que vengo siguiendo una serie y un caso práctico."
+    },
+    {
+      "t": "00:57",
+      "que": "Revisan el archivo 'datos/estado.json' y dicen 'el archivo de la caja ni siquiera existe', asumiendo que ya sé cómo funciona su sistema de archivos o qué es esa caja."
+    },
+    {
+      "t": "01:28",
+      "que": "Muestran cuatro herramientas (catalogo, disponibilidad, reembolsa, avisa_al_cliente) como si yo ya conociera la arquitectura completa del bot de la pastelería."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:00",
+      "quien": "Pastelería Migajón (solo aparece en la pantalla del celular, aunque se entiende por contexto)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "La dueña (Lucía) aprueba el reembolso desde la terminal, el programa retoma donde se quedó, ejecuta la devolución de los 575 pesos y le confirma a Sofía por mensaje."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:46",
+      "por_que": "Dice 'arranca otro programa, lee el archivo y sigue exactamente donde se quedó', pero en el 01:02 corre exactamente el mismo archivo python (10_permiso.py) solo que con '--responde sí'. No entendí dónde se guardó la pausa si antes dijo que estado.json no existía."
+    },
+    {
+      "t": "01:40",
+      "por_que": "Aparece un texto abajo que dice 'Ojo: no tiene con qué cancelar. Eso lo inventó', mientras la voz en off sigue cerrando el video normal. Me sacó de onda porque introduce un error nuevo de la IA al último segundo sin explicarlo."
+    }
+  ],
+  "se_entiende_solo_0a10": 8
+}

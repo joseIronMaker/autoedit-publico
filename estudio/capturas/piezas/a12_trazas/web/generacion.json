@@ -1,1 +1,1 @@
-{"url":"http://localhost:3000/project/capi/traces/52c8d689a3ff97f536f5766adb05ec5d?observation=279959dbe9514356","cajas":{"ChatGoogleGenerativeAI":[248,556,570,586],"gemini-3.8-flash":[1773,325,2004,355],"tokens":[408,167,494,197],"$":[246,167,261,197]}}
+{"url":"http://localhost:3000/project/miga/traces/2baa32e521c3b51a6af445b3a49bfe9d?observation=a65f0d6295748176","cajas":{"ChatGoogleGenerativeAI":[248,556,570,586],"gemini":[1756,325,1843,355],"tokens":[408,167,494,197],"$0.001833":[344,1558,474,1588],"5.09s":[248,1558,320,1588]}}

@@ -1,0 +1,54 @@
+{
+  "que_entendi_en_una_frase": "Que para que un agente de IA use bien una función de tu código, tienes que escribirle descripciones claras en los comentarios de la función (sobre qué valores espera cada parámetro) y devolverle errores en texto que le expliquen qué pasó y qué alternativa ofrecerle al cliente.",
+  "el_problema_del_principio": {
+    "cual_es": "Una clienta (Paty) pide por mensaje un pastel de tres leches para 20 personas para el domingo, pero la pastelería maneja tamaños por nombre (chico, mediano, grande) y además cierra los domingos.",
+    "en_que_segundo_lo_entendi": 17
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:10",
+      "termino": "Modelo (en la máquina de escribir)",
+      "por_que": "Aparece una máquina de escribir con la etiqueta 'MODELO' y en 00:18 la voz dice 'el modelo no ve nada de eso', sin haber explicado antes qué es 'el modelo' ni qué relación tiene con el 'agente de IA' mencionado en 00:08."
+    },
+    {
+      "t": "00:22",
+      "termino": "string",
+      "por_que": "En la ficha aparece 'string' al lado de cliente, producto, tamano y dia; la narradora dice en 00:30 'solo que es texto', pero nunca aclara que 'string' significa texto."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "El encabezado dice 'CURSO DE AGENTES 3 / 20' y 'dibujo • con los datos de la corrida real', dando por hecho que sé de qué curso se trata y qué significa 'con los datos de la corrida real'."
+    },
+    {
+      "t": "00:10",
+      "que": "La metáfora visual de la máquina de escribir como 'MODELO', la 'COMANDA' y la ventanilla con cortina metálica parece venir de lecciones anteriores porque no se presenta qué representa cada parte."
+    },
+    {
+      "t": "01:23",
+      "que": "Da por sentado que sé cómo un comentario docstring de Python (con 'Args:') se convierte automáticamente en el JSON con 'parameters', 'properties' y 'required' que se mostró en 01:08."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:00",
+      "quien": "Pastelería Migajón y Miga (solo se dice en 00:01 'una pastelería' y en 00:07 'contesta Miga, un agente de IA', pero en la terminal en 01:23 ya existe todo un proyecto `miga/herramientas.py` como ejemplo recurrente del curso)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "En 01:43 vuelve al chat del teléfono y Miga le responde a Paty que los domingos cierran y le ofrece agendar su pastel mediano de tres leches para el lunes 30 de noviembre o el martes 1 de diciembre."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:18",
+      "por_que": "Se cierra una persiana sobre el código y aparece una tarjeta llamada 'FICHA DE LA HERRAMIENTA'; en ese momento no queda claro qué es esa ficha en la vida real ni de dónde sale (recién se explica en 01:08 y 01:23)."
+    },
+    {
+      "t": "01:06",
+      "por_que": "Cambia de golpe de la animación de la máquina de escribir a una terminal ejecutando `python lecciones/03_herramientas.py` que escupe un bloque grande de JSON en inglés (`properties`, `required`, `type: object`) apenas unos segundos antes de hacer scroll."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

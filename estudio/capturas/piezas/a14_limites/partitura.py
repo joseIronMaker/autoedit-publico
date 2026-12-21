@@ -6,8 +6,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-# Una pausa donde la imagen cambia de sitio (de la corrida al dibujo, del dibujo al código, del código a la corrida…).
-PAUSAS = {"nadie le puso": .45, "primer límite": .5, "se detuvo al cuarto": .35, "segundo límite": .5, "así que la regla": .5,
-          "mismo mensaje": .5, "lo que pides en": .45, "y con eso capi": .55, "mira lo que lleva": .55, "catorce clases": .5,
-          "un agente no es": .45, "y todavía falta": .5}
-capitulo(AQUI, "a14_limites", PAUSAS, musica_desde=2.0)
+# Pausas donde la imagen cambia de sitio: la larga antes de la corrida real deja que la pluma del tope termine su gesto.
+PAUSAS = {"primer límite": .35, "así se ve": 2.0, "segundo cuando de": .5, "el código revisa": .4, "tercero el dinero": .3,
+          "un agente no es": .5}
+capitulo(AQUI, "a14_limites", PAUSAS, musica_desde=4.0)

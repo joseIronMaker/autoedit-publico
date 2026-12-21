@@ -1,1 +1,1 @@
-estudio/capturas/piezas/a13_evals/final.mp4: parados 10.5% | mediana 1.88 | primeros 3 s 8.18 | tramo parado máx 1.1 s
+estudio/capturas/piezas/a13_evals/final.mp4: parados 14.3% | mediana 1.22 | primeros 3 s 1.74 | tramo parado máx 2.0 s

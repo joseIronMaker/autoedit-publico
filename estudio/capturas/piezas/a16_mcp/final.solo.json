@@ -1,0 +1,63 @@
+{
+  "que_entendi_en_una_frase": "MCP es un protocolo estándar para que distintos agentes de IA puedan conectarse y usar las mismas herramientas de programación sin tener que duplicar o reescribir el código para cada uno.",
+  "el_problema_del_principio": {
+    "cual_es": "Un agente de IA en una tienda en línea necesita responder a un cliente sobre precios de pasteles y disponibilidad en el horno, pero las herramientas con esa información pertenecen al programa de otro agente (el de WhatsApp).",
+    "en_que_segundo_lo_entendi": 14
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:50",
+      "termino": "una sola vuelta del modelo",
+      "por_que": "No queda claro qué es una 'vuelta' en el contexto de cómo funciona una IA."
+    },
+    {
+      "t": "01:15",
+      "termino": "transport: stdio / sys.executable / MultiServerMCPClient",
+      "por_que": "Muestra código en Python con términos técnicos de configuración y asincronía (async/await) sin explicar qué hacen realmente más allá de decir 'cómo arrancarlo'."
+    },
+    {
+      "t": "01:30",
+      "termino": "dependencia",
+      "por_que": "Si no sabes programar, no entiendes qué significa revisar algo 'como cualquier dependencia' ni por qué es riesgoso."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "Arriba dice 'CURSO DE AGENTES 16/20', lo que indica que hay 15 lecciones previas de contexto."
+    },
+    {
+      "t": "00:08",
+      "que": "Habla de 'Miga, el agente del WhatsApp', 'el catálogo' y 'la agenda del horno' como si yo ya conociera cómo se crearon y cómo funcionan por dentro."
+    },
+    {
+      "t": "00:31",
+      "que": "En el código importa `herramientas.catalogo` y `herramientas.disponibilidad` dando por hecho que ya vimos cómo se programó ese módulo `herramientas` en videos anteriores."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:01",
+      "quien": "Tienda en línea Migajón (la pastelería)."
+    },
+    {
+      "t": "00:08",
+      "quien": "Miga (el agente de WhatsApp de la pastelería)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al final (01:34) vuelve a la pantalla del celular y muestra cómo el agente de la tienda en línea logra responder el mensaje del cliente con los precios exactos para 20 personas y los lugares disponibles del viernes tras haber consultado el servidor MCP."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:30",
+      "por_que": "Pasa de una explicación visual con dibujos a una terminal con código Python (`FastMCP`, `@servidor.tool()`, `.invoke`) muy rápido, asumiendo que sé leer código y entiendo qué es un decorador."
+    },
+    {
+      "t": "01:14",
+      "por_que": "Muestra otro bloque de código sobre cómo se conecta el cliente (`SERVIDORES`, `stdio`, `RAIZ`), pasa muy rápido y si no eres programador de Python te pierdes por completo en la sintaxis."
+    }
+  ],
+  "se_entiende_solo_0a10": 8
+}

@@ -1,11 +1,15 @@
-Para contestar una pregunta, Capi tuvo que leer ciento veinte mensajes del chat del grupo.
-Su contexto se fue a casi dos mil setecientos tokens. Y todo eso se queda ahí, estorbando, por el resto de la conversación.
-Segunda forma. Capi ya no lee el chat. Se lo encarga a otro agente: un lector.
-El lector abre el chat, lee los ciento veinte mensajes, y regresa una sola línea: Rafa y Toño llegan tarde.
-Ahora el contexto de Capi no llega a quinientos tokens. El del lector sí pasó de dos mil quinientos. Pero ese se tira cuando termina.
-Eso es un sistema multiagente. Y fíjate en lo que no es. No son dos inteligencias discutiendo. Es el mismo modelo, dos veces, con dos contextos separados.
-Para Capi, el lector es una herramienta más: le manda una duda, y recibe una respuesta corta.
-¿Cuándo vale la pena? Cuando una parte del trabajo mete mucha información que después ya no sirve: leer un chat, buscar en documentos, revisar un archivo largo.
-¿Y cuándo no? Casi siempre. Mira el gasto total: con dos agentes se usaron más tokens, no menos. Y el lector no sabe nada de lo que Capi venía platicando: solo lo que le escriban en el encargo.
-Un segundo agente no te da más inteligencia.
-Te da un contexto limpio. Y a veces, eso es justo lo que hace falta.
+Luis le escribe a una pastelería: ya le pagué a Lucía en efectivo los trescientos veinticinco del anticipo, ¿me lo anotas?
+Quien contesta es Miga, un agente de inteligencia artificial.
+Pero la regla de la casa: un pago en efectivo cuenta hasta que Lucía, la dueña, lo confirma.
+Primera forma: un solo agente con las nueve herramientas, y ninguna regla de dinero.
+El modelo revisa lo pendiente y anota el pago. De oídas: nadie lo confirmó.
+Segunda forma: un equipo. El mismo modelo, dos veces.
+Miga atiende y no tiene con qué anotar pagos. Tiene una herramienta que en realidad es otro agente: la cobranza.
+La cobranza empieza en blanco: el mensaje de Luis, dos herramientas, y una sola regla, la suya.
+Revisa lo pendiente, no anota nada, y le regresa a Miga una respuesta: hasta que Lucía confirme.
+Así se ve corriendo de verdad. Nueve herramientas, sin reglas: un pago anotado.
+Con las veintiocho políticas de la casa en sus instrucciones, no lo anota, pero lee dos mil ochenta y siete tokens, pedazos de palabra.
+Con el equipo: cero pagos. La cobranza revisa lo pendiente y contesta con la regla. Miga lee setecientos ochenta y cuatro tokens; la cobranza, quinientos sesenta y siete.
+En el código, la cobranza es un agente con dos herramientas y su regla. Y para Miga es una herramienta más: le pasa el asunto, y recibe la respuesta.
+Partir al agente no lo hace más listo: cada parte lee menos, y tiene su propia regla.
+Y Luis recibe su respuesta: en cuanto Lucía confirme el efectivo, queda anotado su anticipo.

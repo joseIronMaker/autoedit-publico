@@ -1,7 +1,11 @@
-"""a02 · ReAct: razona, actúa, observa. Y otra vuelta.
+"""a02 · ReAct: razona, actúa, observa. Y otra vuelta (segunda versión: la pastelería).
 
-Capturas reales (la corrida de `lecciones/02_react.py`, su ciclo, la página del artículo en arxiv.org) y UN dibujo: el ciclo
-de la clase 1 con los nombres de esta (razona, actúa, observa) y los pedidos de esta misma corrida.
+Se entiende solo: abre con el WhatsApp de un cliente de Texas que quiere el precio en dólares y cierra con la respuesta en el
+teléfono. Dos tramos animados (`anim/a02.ts`: la comanda recibe tres sellos por vuelta, RAZONA, ACTÚA y OBSERVA; el 690 que
+observó la vuelta 1 brinca al argumento de la vuelta 2) y, entre los dos, la prueba: la corrida real, el código y la página
+del artículo en arxiv.org. Los textos de la animación salen de la corrida real (`cast/01_corre.cast`) y los tiempos, de la voz.
+La corrida hizo TRES llamadas al modelo, una tras otra (VUELTA 1 a los 7.3 s, VUELTA 2 a los 10.4, VUELTA 3 a los 16.1): la
+segunda pidió el tipo de cambio de 690 pesos, el precio que observó la primera.
 
     PATH=.venv/bin:$PATH .venv/bin/python estudio/capturas/piezas/a02_react/escena.py
 """
@@ -19,12 +23,14 @@ from clase import Clase  # noqa: E402
 
 P = Clase(AQUI, "a02", 2, "ReAct")
 T = P.T
+CURSO = Path.home() / "tiktok/curso-agentes"
+DIBUJO = "dibujo · con los datos de la corrida real"
 
 
 def por_renglones(origen, destino, marcas, hueco=.05):
-    """La corrida imprime `razona`, `actúa` y `observa` en el mismo milisegundo (el modelo ya contestó) y el reproductor los
-    junta en un solo cuadro. Esta copia no cambia ni una letra de la salida: solo la parte donde empieza cada renglón de
-    `marcas` y separa esos trozos `hueco` segundos, para que el `tmap` traiga cada uno cuando la voz lo nombra."""
+    """La corrida imprime `VUELTA`, `razona`, `actúa` y `observa` en el mismo milisegundo (el modelo ya contestó) y el
+    reproductor los junta en un solo cuadro. Esta copia no cambia ni una letra de la salida: solo parte donde empieza cada
+    renglón de `marcas` y separa esos trozos `hueco` segundos, para que el `tmap` traiga cada uno cuando la voz lo nombra."""
     lineas = Path(origen).read_text(encoding="utf-8").splitlines()
     corta = re.compile("(?<=\r\n)(?=" + "|".join(re.escape(m) for m in marcas) + ")")
     sal, corr, ultimo = [lineas[0]], 0.0, -9.0
@@ -75,131 +81,153 @@ def frase(im, banda, renglon, texto, umbral=110):
     return int(ws[i][0]), y0, int(ws[i + len(q) - 1][1]), y1
 
 
-MARCAS = ("razona  :", "actúa   :", "observa :", "responde:")
-corre = P.term("corre", por_renglones(AQUI / "cast/01_corre.cast", AQUI / "_corre_renglones.cast", MARCAS), filas=44, cols=56)
-cod = P.term("codigo", AQUI / "cast/02_codigo.cast", cols=66)      # 66: el renglón 34 mide 65 y a 64 se partía
+MARCAS = ("VUELTA", "razona  :", "actúa   :", "observa :", "responde:", "La lista")
+corre = P.term("corre", por_renglones(AQUI / "cast/01_corre.cast", AQUI / "_corre_renglones.cast", MARCAS), filas=44)
+cod = P.term("codigo", AQUI / "cast/02_codigo.cast", cols=66)      # 66: el renglón 42 mide 65 y a 64 se partía
 pag = P.imagen("arxiv", AQUI / "web/arxiv_react.png")
-CORRE = "terminal · python lecciones/02_react.py"
-FC = corre.dur
+
+# ------------------------------------------------------------------ los textos de la animación: los de la corrida real
+pant = [l.rstrip() for l in corre._pantalla()]
+ROTULOS = ("VUELTA", "razona", "actúa", "observa", "responde", "La lista", "agentes $", "[")
 
 
-def vis(f0, f1, c0=0, c1=40, **k):
-    """La corrida de cerca: esas filas y columnas, centradas en la ventana."""
-    k.setdefault("margen", .04)
-    return corre.vista(f0, f1, c0, c1, libre=True, **k)
+def tras(rotulo, n=0):
+    """Lo que la corrida imprimió después de la n-ésima aparición de `rotulo`, uniendo los renglones partidos."""
+    idx = [k for k, l in enumerate(pant) if rotulo in l]
+    i = idx[n]
+    txt = [pant[i].split(rotulo, 1)[1].strip()]
+    for l in pant[i + 1:]:
+        if not l.strip() or l.lstrip().startswith(ROTULOS):
+            break
+        txt.append(l.strip())
+    return " ".join(x for x in txt if x)
 
 
+assert [l for l in pant if l.startswith("VUELTA")] == ["VUELTA 1", "VUELTA 2", "VUELTA 3"], "tres llamadas al modelo"
+assert sum(l.startswith("actúa") for l in pant) == 2, "una herramienta por vuelta, en las vueltas 1 y 2"
+r3 = tras("razona  :", 2)
+TXT = {"pregunta": tras("» "), "razona1": tras("razona  :", 0), "actua1": tras("actúa   :", 0), "observa1": tras("observa :", 0),
+       "razona2": tras("razona  :", 1), "actua2": tras("actúa   :", 1), "observa2": tras("observa :", 1),
+       "razona3": "…" + r3[r3.rindex('" ') + 2:],                   # el final de lo que resumió (antes cita su propio borrador)
+       "respuesta": tras("responde:"), "dato1": "690"}
+TXT["tasa"] = re.search(r"1 USD = ([\d.]+)", TXT["observa2"]).group(1)
+assert "mediano (20) $690" in TXT["observa1"] and "'pesos': 690" in TXT["actua2"], "la vuelta 2 usa el 690 de la 1"
+assert TXT["observa2"].startswith("690 pesos = 35.36 USD") and TXT["tasa"] == "19.5117", TXT["observa2"]
+assert TXT["razona3"][1:] in r3 and "35.36" in TXT["respuesta"] and "690" in TXT["respuesta"]
+assert TXT["actua1"] == "catalogo {'producto': 'tres leches'}", TXT["actua1"]
+CAT = json.loads((CURSO / "datos/catalogo.json").read_text(encoding="utf-8"))["productos"]
+pz = {p["nombre"]: [t["precio"] for t in p["tamanos"]] for p in CAT}
+fmt = lambda v: f"${v:,}"
+TXT["cat"] = [["tres leches", f"{fmt(pz['tres leches'][0])} · {fmt(pz['tres leches'][1])}"],
+              ["chocolate", f"{fmt(pz['chocolate'][0])} · {fmt(pz['chocolate'][1])}"],
+              ["zanahoria", f"{fmt(pz['zanahoria con nuez'][0])} · {fmt(pz['zanahoria con nuez'][1])}"],
+              ["pay de queso", fmt(pz["pay de queso"][0])]]
+assert TXT["cat"][0][1] == "$380 · $690"
+CPS, CPS_O, CPS_R = 26, 45, 50                                     # la máquina teclea: razona/actúa a 26, la respuesta a 50
+
+# ------------------------------------------------------------------ las marcas, de la voz
+s = lambda f, d=0.0: round(T(f).s + d, 3)
+M = {"msg": -.12, "puntos": 2.3, "miga": s("quien contesta es"), "entra": s("miga no trae"), "nR": s("razona actúa y"), "nA": s("actúa y observa"), "nO": s("y observa primera", .35),
+     "v1": s("primera vuelta"), "r1": s("razona empiezo", -.4), "a1": s("actúa pide el", -.4), "lleva1": s("una herramienta"),
+     "o1": s("observa el mediano", -.4), "vuelve1": s("pesos segunda", .55),
+     "v2": s("segunda vuelta"), "r2": s("razona otra vez", -.4), "liga": s("sin ese seiscientos", .4), "a2": s("así que actúa", .03),
+     "o2": s("observa treinta", -.4), "vuelve2": s("por dólar", .7),
+     "v3": s("tercera vuelta"), "r3": s("razona y ya", -.4), "nopide": s("ya no pide"), "contesta": s("que contesta", .2),
+     "sale": s("y el cliente de"), "fin": P.dur}
+pos690 = TXT["actua2"].index("690")
+t_llega = M["a2"] + .55 + pos690 / CPS                             # la ficha del 690 aterriza en el argumento
+M["lleva2"] = round(max(t_llega + .35, M["a2"] + .55 + len(TXT["actua2"]) / CPS + .1), 3)
+fin_t = lambda t0, k, cps=CPS: t0 + .55 + len(TXT[k]) / cps
+assert fin_t(M["r1"], "razona1") < M["a1"] + .4 and fin_t(M["a1"], "actua1") < M["lleva1"], "vuelta 1: cada texto antes del siguiente sello"
+assert M["lleva1"] + 1.1 < M["o1"] and fin_t(M["o1"], "observa1", CPS_O) < M["vuelve1"] and M["vuelve1"] + 1.1 < M["r2"]
+assert fin_t(M["r2"], "razona2") < M["a2"] + .4 and M["lleva2"] + 1.1 < M["o2"] + .3 and fin_t(M["o2"], "observa2", CPS_O) < M["vuelve2"]
+assert M["vuelve2"] + 1.1 < M["r3"] and fin_t(M["r3"], "razona3") < M["contesta"]
+assert abs(t_llega - s("seiscientos noventa pesos a")) < .6, "el 690 aterriza cuando la voz lo dice"
+t_asi = s("así se ve")
+assert M["contesta"] + len(TXT["respuesta"]) / CPS_R + .3 < t_asi - .35, "la respuesta se termina de teclear antes de la corrida real"
+
+tec = lambda t0, k, cps=CPS: [round(t0 + .55, 3), round(fin_t(t0, k, cps), 3)]
+SON = {"maquina": [tec(M["r1"], "razona1"), tec(M["a1"], "actua1"), tec(M["r2"], "razona2"), tec(M["a2"], "actua2"), tec(M["r3"], "razona3"),
+                   [M["contesta"], round(M["contesta"] + len(TXT["respuesta"]) / CPS_R, 3)]],
+       "sellos": [round(M[k] + .4, 3) for k in ("r1", "a1", "o1", "r2", "a2", "o2", "r3")],
+       "vuelos": [M["entra"], M["lleva1"], M["vuelve1"], round(t_llega - .85, 3), M["lleva2"], M["vuelve2"]],
+       "fichas": [round(M["o2"] + .1, 3)],
+       "tarjetas": [M["nR"], M["nA"], M["nO"], M["nopide"]],
+       "burbujas": [0.0]}
+COMUN = dict(escena="a02", m=M, txt=TXT, cps_resp=CPS_R)
+
+# ------------------------------------------------------------------ A · el mensaje y las tres vueltas, dibujadas
+P.grafico(0, t_asi, "anim", etiqueta=DIBUJO, entra=0, sonidos=SON, **COMUN)
+P.rotulo(s("quien contesta es"), M["entra"] - .3, "Contesta Miga, un agente de IA.", "agente de IA")
+P.rotulo(M["entra"], M["nR"] - .3, "El modelo: la IA que lee y escribe texto.", "El modelo", chico=True)
+P.rotulo(M["lleva1"], M["o1"] - .2, "Herramienta: una función de tu programa.", "función", chico=True)
+P.rotulo(s("esta no podía"), M["a2"] - .2, "Sin el 690, no hay nada que convertir.", "690", chico=True)
+P.rotulo(s("observa treinta", .6), M["v3"] - .3, "Tipo de cambio real (Banco Central Europeo).", "real", chico=True)
+
+# ------------------------------------------------------------------ B · la prueba: así se ve corriendo de verdad
+a, e, f = corre.orden("python lecciones/02_react.py")
+t_tres, t_una, t_seg, t_lode, t_cod = s("tres llamadas"), s("una tras otra"), s("la segunda con"), s("lo de razona"), s("este es el código")
+c_q = P.aparece(corre, "» Hi!")
+c_v1, c_v2, c_v3 = P.aparece(corre, "VUELTA 1"), P.aparece(corre, "VUELTA 2"), P.aparece(corre, "VUELTA 3")
+c_resp = P.aparece(corre, "responde:")
+c_lista = P.aparece(corre, "La lista")
+fq, _ = corre.busca("» Hi!")
 fv1, _ = corre.busca("VUELTA 1")
 fv2, _ = corre.busca("VUELTA 2")
 fv3, _ = corre.busca("VUELTA 3")
-fq, _ = corre.busca("» Arma los equipos")
-fr1, fr2, fr3 = (corre.busca("razona  :", n=0)[0], corre.busca("razona  :", desde=fv2)[0], corre.busca("razona  :", desde=fv3)[0])
-fa1, fa2 = corre.busca("actúa   :")[0], corre.busca("actúa   :", desde=fv2)[0]
-fo1, fo2 = corre.busca("observa :")[0], corre.busca("observa :", desde=fv2)[0]
+fo1, _ = corre.busca("observa : Tres leches")
+fa2, _ = corre.busca("actúa   : tipo_de_cambio")
+fr1, _ = corre.busca("razona  : …I'll")
 fresp, _ = corre.busca("responde:")
-flista, _ = corre.busca("['sistema'")
-assert corre._pantalla()[flista].rstrip().endswith("'ai']"), "la lista de mensajes cabe en un renglón"
-VUELTAS = [corre.caja_de(f"VUELTA {n}") for n in (1, 2, 3)]
+flis, _ = corre.busca("La lista")
+C = 54
+c690o = corre.caja_de("$690,")
+c690a = corre.caja_de("690}")
+P.plano(t_asi - .35, t_cod, corre, etiqueta="terminal · python lecciones/02_react.py",
+        tmap=[(t_asi - .35, a - .1), (t_asi + .4, e + .05), (t_asi + .9, c_q + .3), (t_tres - .05, c_v1 - .02), (t_tres + .1, c_v1 + .25),
+              (t_una - .25, c_v2 - .02), (t_una - .1, c_v2 + .25), (t_seg - .5, c_v3 - .02), (t_seg - .35, c_resp + .1)],
+        teclas=corre.teclas("python lecciones/02_react.py"),
+        cam=[corre.vista(0, 3, 0, 40, libre=True), corre.vista(fq, fv2 + 2, 0, C, t=t_asi + .7, dur=1.0, margen=.05, libre=True),
+             corre.vista(fq, fresp + 3, 0, C, t=t_una - .4, dur=1.0, margen=.04, libre=True),
+             corre.vista(fv1, fa2 + 2, 0, C, t=t_seg - .2, dur=1.0, margen=.05, libre=True),
+             corre.vista(fv1, fv3 + 3, 0, C, t=t_lode - .3, dur=1.0, margen=.04, libre=True)],
+        resaltes=[(t_tres, t_una - .1, corre.caja(fv1, 0, fv1, 8), .3), (t_una - .2, t_seg - .2, corre.caja(fv2, 0, fv2, 8), .3),
+                  (t_una + .1, t_seg - .2, corre.caja(fv3, 0, fv3, 8), .3),
+                  (t_seg, t_lode - .15, c690o, .45), (t_seg + .5, t_lode - .15, c690a, .45),
+                  (t_lode, t_cod - .15, corre.caja(fr1, 0, fr1 + 1, C - 4), .35)])
+P.rotulo(t_tres, t_seg - .3, "Tres llamadas al modelo, una tras otra.", "una tras otra", chico=True)
+P.rotulo(t_seg, t_lode - .3, "La segunda usa el 690 de la primera.", "690")
+P.rotulo(t_lode - .1, t_cod - .3, "El modelo resume lo que pensó: eso es lo que ves en «razona».", "resume", chico=True)
+P.acento(t_seg + .55, "dato")
 
-# ------------------------------------------------------------------ 1 · una petición, y tres vueltas
-t_arma, t_para, t_tres, t_mira, t_v1 = T("arma los equipos").s, T("y para hacerlo").s, T("tres veces").s, T("mira por qué").s, T("primera vuelta").s
-P.plano(0, t_v1, corre, tmap=[(0, FC)], etiqueta=CORRE,
-        cam=[vis(fq, fq, 0, 30, margen=.03, ancla=.3), vis(fq, fa1, 0, 35, t=.1, dur=1.6, ancla=.3),      # la petición llena el ancho, y abre
-             vis(fq, fa1, 0, 40, t=1.45, dur=2.3, ancla=.37), vis(fv1 - 1, fv3 + 1, 0, 45, t=t_para - .1, dur=1.2),
-             vis(fq, fv2 + 1, 0, 40, t=t_mira - .1, dur=1.7)],
-        resaltes=[(t_arma, t_para - .2, corre.renglon("» Arma los equipos"), .35),
-                  (t_tres - .7, t_v1 - .2, VUELTAS[0], .15), (t_tres - .25, t_v1 - .2, VUELTAS[1], .15), (t_tres + .2, t_v1 - .2, VUELTAS[2], .15)])
-pal = lambda i, ac=0: [round(T.W[i]["s"], 3), T.W[i]["w"], ac]
-P.grafico(0, t_para - .05, "titular", y=1190, tam=104, velo=430, lineas=[[pal(0), pal(1), pal(2)], [pal(3, 1), pal(4, 1)]])
-P.rotulo(t_tres - .7, t_v1 - .45, "Una petición. Tres vueltas.", "Tres vueltas.")
-P.acento(t_tres, "dato")
+# ------------------------------------------------------------------ el código: no hay plan, hay un ciclo
+fw, _ = cod.busca("while True:")
+fi, _ = cod.busca("r = agente.invoke(mensajes)")
+ffor, _ = cod.busca("for pedido in r.tool_calls")
+fapp, _ = cod.busca("mensajes.append(obs)")
+fif, _ = cod.busca("if not r.tool_calls")
+fb, _ = cod.busca("break")
+FC, ANCHO = cod.dur, 66
+t_while, t_llama, t_sip, t_sino, t_art = s("un while"), s("llama al modelo"), s("si pidió una"), s("si no termina"), s("a esto se le")
 
-# ------------------------------------------------------------------ 2 · la corrida otra vez, renglón por renglón
-ap = lambda txt, n=0: P.aparece(corre, txt, n)
-esc = lambda tv, tc: [(tv - .04, tc - .015), (tv, tc + .015)]         # ese renglón aparece en el instante tv
-t_raz, t_prim, t_act, t_pide, t_obs, t_van = (T("razona lo primero").s, T("lo primero es").s, T("y actúa pide").s + .24, T("pide la lista").s,
-                                              T("observa el resultado").s, T("van diez").s)
-t_v2, t_con, t_raz2, t_act2, t_dos, t_obs2, t_ahi = (T("segunda vuelta").s, T("con la lista").s, T("razona otra vez").s, T("actúa pide armar").s,
-                                                     T("dos equipos").s, T("observa ahí están").s, T("ahí están los").s)
-t_v3, t_ya, t_resp = T("tercera vuelta").s, T("ya no le").s, T("responde lo que").s
-t_ves, t_entrega, t_sale, t_aunque = T("lo que ves").s, T("que entrega el").s, T("sale en inglés").s, T("aunque le hablé").s
-t_ciclo = T("razonar actuar observar").s
-t_react = T("react de reason").s
-t_art = t_react - .15                                              # el artículo entra en la palabra «ReAct»
-tmap = [(t_v1, ap("VUELTA 1") - .02)]
-for tv, tc in [(t_v1 + .06, ap("VUELTA 1")), (t_raz - .05, ap("razona  :")), (t_act - .1, ap("actúa   :")), (t_obs - .05, ap("observa :")),
-               (t_v2, ap("VUELTA 2")), (t_raz2 - .05, ap("razona  :", 1)), (t_act2 - .1, ap("actúa   :", 1)), (t_obs2 - .05, ap("observa :", 1)),
-               (t_v3, ap("VUELTA 3")), (t_ya - .08, ap("razona  :", 2)), (t_resp - .05, ap("responde:"))]:
-    tmap += esc(tv, tc)
-fl, cl = corre.busca("Let's get that list")
-fe, ce = corre.busca("'equipos': 2")
-ff, _ = corre.busca("I'll focus on delivering")
-cam = [vis(fq, fv1 + 2, 0, 36),                                                          # » Arma… y VUELTA 1
-       vis(fv1, fr1 + 3, 0, 40, t=t_raz - .25, dur=.8),                                  # razona
-       vis(fl - 1, fl + 1, 54 - 33, 54, t=t_prim - .15, dur=1.0),                        # «Let's get that list»
-       vis(fa1 - 2, fa1 + 1, 0, 34, t=t_act - .7, dur=.8),                               # actúa : quienes_van {}
-       vis(fo1 - 1, fo1 + 2, 0, 40, t=t_obs - .35, dur=.8),                              # observa : Van 10…
-       vis(fo1 - 1, fo1 + 2, 0, 30, t=t_van - .3, dur=.9),                               # Van 10
-       vis(fo1, fv2 + 1, 0, 40, t=t_v2 - .4, dur=.9),                                    # la lista enfrente, y VUELTA 2
-       vis(fv2, fr2 + 3, 0, 40, t=t_raz2 - .3, dur=.8),                                  # razona otra vez
-       vis(fa2 - 1, fa2 + 3, 0, 40, t=t_act2 - .55, dur=.8),                             # actúa : arma_equipos {…}
-       vis(fa2 - 1, fa2 + 2, 2, 38, t=t_dos - .5, dur=1.1),                              # 'equipos': 2
-       vis(fo2 - 1, fo2 + 2, 0, 40, t=t_obs2 - .3, dur=.8),                              # observa : Equipo 1…
-       vis(fo2 - 1, fo2 + 2, 0, 50, t=t_ahi - .25, dur=1.0),                             # los dos equipos enteros
-       vis(fv3 - 1, fv3 + 2, 0, 36, t=t_v3 - .35, dur=.8),                               # VUELTA 3
-       vis(fv3, fr3 + 4, 0, 40, t=t_ya - .25, dur=.7),                                   # razona
-       vis(fresp - 1, fresp + 3, 0, 44, t=t_resp - .3, dur=.7),                          # responde
-       vis(fr3 - 1, fr3 + 4, 0, 40, t=t_ves - .5, dur=.8),                               # los tres resúmenes, de abajo hacia arriba
-       vis(fr2 - 1, fr2 + 4, 0, 42, t=t_entrega - .25, dur=1.0),
-       vis(fr1 - 1, fr1 + 3, 0, 40, t=t_sale - .45, dur=.9),
-       vis(fq - 1, fq + 2, 0, 34, t=t_aunque + .15, dur=.7)]                             # …y la petición, en español
-R1, R2, R3 = corre.caja(fr1, 0, fr1 + 2, 54), corre.caja(fr2, 0, fr2 + 3, 54), corre.caja(fr3, 0, fr3 + 3, 54)
-P.plano(t_v1, t_art, corre, tmap=tmap, etiqueta=CORRE, cam=cam,
-        resaltes=[(t_v1 + .1, t_raz - .2, VUELTAS[0], .3),
-                  (t_prim + .1, t_act - .75, corre.caja_de("Let's get that list"), .4),
-                  (t_act, t_obs - .4, corre.renglon("actúa   : quienes_van"), .4),
-                  (t_obs + .1, t_van - .15, corre.caja(fo1, 0, fo1 + 1, 49), .35), (t_van, t_v2 - .45, corre.caja_de("Van 10"), .45),
-                  (t_v2 + .06, t_con - .1, VUELTAS[1], .3), (t_con, t_raz2 - .3, corre.caja(fo1, 0, fo1 + 1, 49), .3),
-                  (t_raz2 + .15, t_act2 - .6, corre.caja_de("`arma_equipos` function"), .35),
-                  (t_act2, t_dos - .1, corre.caja_de("actúa   : arma_equipos"), .4), (t_dos, t_obs2 - .35, corre.caja_de("'equipos': 2"), .45),
-                  (t_obs2 + .1, t_ahi + .15, corre.caja_de("observa :", desde=fv2), .35), (t_ahi, t_v3 - .4, corre.caja(fo2, 0, fo2 + 1, 50), .4),
-                  (t_v3 + .06, t_ya - .25, VUELTAS[2], .3), (t_ya + .2, t_resp - .3, corre.caja_de("I'll focus on delivering that summary"), .35),
-                  (t_resp + .05, t_ves - .55, corre.caja(fresp, 0, fresp + 3, 50), .4),
-                  (t_ves + .1, t_entrega - .2, R3, .45), (t_entrega + .5, t_sale - .45, R2, .45), (t_sale, t_aunque + .2, R1, .45),
-                  (t_aunque + .5, t_ciclo - .6, corre.renglon("» Arma los equipos"), .45)])
-P.rotulo(t_raz, t_act - .5, "Razona: ¿quiénes van?", "Razona")
-P.rotulo(t_act, t_obs - .3, "Actúa: pide la lista.", "Actúa")
-P.rotulo(t_obs, t_v2 - .35, "Observa: van diez.", "Observa")
-P.rotulo(t_raz2, t_obs2 - .3, "Razona otra vez, y actúa.", "y actúa")
-P.rotulo(t_obs2, t_v3 - .3, "Observa: ya hay equipos.", "Observa")
-P.rotulo(t_ya, t_resp - .3, "Ya no le falta nada.", "nada")
-P.rotulo(t_resp, t_ves - .35, "Responde.", "Responde.")
-P.rotulo(t_ves + .1, t_sale - .3, "El resumen de lo que pensó el modelo", "lo que pensó", chico=True)
-P.rotulo(t_sale, t_ciclo - .75, "Sale en inglés.", "inglés")
-P.acento(t_van, "dato")
-P.acento(t_resp + .05, "ok")
 
-# ------------------------------------------------------------------ 3 · el ciclo, dibujado con los pedidos de esta corrida
-t_actuar, t_observar, t_otra, t_esto = T("actuar observar").s, T("observar y otra").s, T("y otra vez").s, T("a esto se").s
-for dicho in ("actúa   : quienes_van {}", "observa : Van 10:", "actúa   : arma_equipos {'equipos': 2", "observa : Equipo 1:", "Equipo 2:",
-              "responde: Los equipos para el jueves quedaron así:"):
-    corre.busca(dicho)                                             # lo que el dibujo dice es lo que la corrida hizo
-assert len(corre._pantalla()[fo1 + 1].split(",")) + len(corre._pantalla()[fo1].split(":")[2].strip(" ,").split(",")) == 10, "van 10"
-t0c = t_ciclo - .85
-P.grafico(t0c, t_art + .35, "ciclo", etiqueta="dibujo · el mismo ciclo, con los nombres de ReAct",
-          pregunta="Arma los equipos del jueves.", t_pregunta=round(t0c + .05, 3), t_modelo=round(t0c + .2, 3), t_programa=round(t0c + .4, 3),
-          izq=["MODELO", "razona"], der=["TU PROGRAMA", "ejecuta"], arriba="actúa", abajo="observa",
-          pasos=[[round(t_ciclo - .74, 3), "baja", "Arma los equipos"],
-                 [round(t_actuar - .2, 3), "pide", "quienes_van()"],
-                 [round(t_observar - .12, 3), "recibe", "Van 10"],
-                 [round(t_otra - .22, 3), "pide", "arma_equipos(10, 2)"],
-                 [round(t_otra + .52, 3), "recibe", "Equipo 1 · Equipo 2"],
-                 [round(t_otra + 1.3, 3), "sube", "Los equipos quedaron así"]])
-P.rotulo(t_otra, t_esto - .3, "Y otra vez.", "otra vez")
+def codigo(f0, f1, c0=0, c1=ANCHO, **k):
+    return cod.vista(f0, f1, c0, c1, libre=True, **{"margen": .04, **k})
 
-# ------------------------------------------------------------------ 4 · el artículo que le puso nombre
-t_reason, t_propuso, t_2022, t_idea, t_inter, t_pensar, t_volver, t_fij = (T("de reason y").s, T("lo propuso un").s, T("dos mil veintidós").s, T("y la idea").s,
-                                                                           T("intercalar las dos").s, T("pensar un poco").s, T("y volver a").s, T("fíjate en lo").s)
+
+P.plano(t_cod, t_art, cod, tmap=[(t_cod, FC)], etiqueta="terminal · lecciones/02_react.py",
+        # la cámara se queda en el while (Gemini: «pasa muy rápido, con nombres propios»); solo los resaltes siguen a la voz
+        cam=[codigo(fw, fb, margen=.05), codigo(fw, fb, t=t_while + .3, dur=t_art - t_while - .6, margen=.025)],
+        resaltes=[(t_while, t_llama - .1, cod.caja_de("while True:"), .6), (t_llama, t_sip - .1, cod.renglon("r = agente.invoke", c0=5), .6),
+                  (t_sip, t_sino - .15, cod.caja(ffor, 5, fapp, ANCHO - 2), .6), (t_sino, t_art - .2, cod.caja(fif, 5, fb, 40), .6)])
+P.rotulo(t_while, t_llama - .15, "Un while.", "while")
+P.rotulo(t_llama, t_sip - .2, "Llama al modelo.", "modelo", chico=True)
+P.rotulo(t_sip, t_sino - .2, "Si pidió algo: lo ejecuta y se lo regresa.", "lo ejecuta", chico=True)
+P.rotulo(t_sino, t_art - .3, "Si no pidió nada: termina.", "termina", chico=True)
+
+# ------------------------------------------------------------------ el artículo que le puso nombre
+t_reason, t_propuso, t_2022, t_pensar, t_volver, t_cada = (s("de reason y"), s("lo propuso un"), s("dos mil veintidós"), s("pensar un poco"),
+                                                            s("y volver a"), s("cada vuelta cuesta"))
 J = json.loads((AQUI / "web/arxiv_react.json").read_text(encoding="utf-8"))
 im = np.asarray(Image.open(AQUI / "web/arxiv_react.png").convert("L")).astype(int)
 tit = J["lineas"][0]                                                                     # el primer renglón del título, según la página
@@ -210,63 +238,40 @@ L4 = "topics. In this paper, we explore the use of LLMs to generate both reasoni
 L5 = "actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help"
 c_fecha = frase(im, b_fecha, "[Submitted on 6 Oct 2022 (v1), last revised 10 Mar 2023 (this version, v3)]", "[Submitted on 6 Oct 2022", umbral=190)
 TITULO = "ReAct: Synergizing Reasoning and Acting in Language"
-c_react, c_rya, c_corto = frase(im, b_tit, TITULO, "ReAct:"), frase(im, b_tit, TITULO, "Reasoning and Acting"), frase(im, b_tit, TITULO, "ReAct: Synergizing Reasoning and Acting")
+c_react, c_rya = frase(im, b_tit, TITULO, "ReAct:"), frase(im, b_tit, TITULO, "Reasoning and Acting")
 c_gen = frase(im, resto[4], L4, "generate both reasoning traces and task-specific")
 c_act = frase(im, resto[5], L5, "actions in an interleaved manner,")
 c_inter = frase(im, resto[5], L5, "in an interleaved manner,")
 arr = lambda c, dx0=0, dy0=0, dx1=0, dy1=0: (c[0] - dx0, c[1] - dy0, c[2] + dx1, c[3] + dy1)
-P.plano(t_art, t_fij, pag, etiqueta="arxiv.org/abs/2210.03629 · «ReAct», 6 oct 2022", fondo="#ffffff",
-        cam=[pag.vista(caja=arr(c_react, 16, 60, 500, 110), margen=.03, ancla=.4, libre=True),             # «ReAct: Synergizing…», no la página
+P.plano(t_art, t_cada, pag, etiqueta="arxiv.org/abs/2210.03629 · «ReAct», 6 oct 2022", fondo="#ffffff", corte="funde",
+        cam=[pag.vista(caja=arr(c_react, 16, 60, 500, 110), margen=.03, ancla=.4, libre=True),
              pag.vista(caja=arr(c_rya, 40, 50, 40, 60), margen=.05, ancla=.42, t=t_reason - .3, dur=1.1),
              pag.vista(caja=arr(c_fecha, 10, 30, 330, 80), margen=.04, ancla=.42, t=t_propuso - .2, dur=1.0),
-             pag.vista(caja=arr(c_gen, 60, 90, 30, 90), margen=.03, t=t_idea - .15, dur=1.1),
-             pag.vista(caja=arr(c_act, 20, 90, 280, 60), margen=.03, t=t_pensar - .45, dur=1.2),
-             pag.vista(caja=arr(c_inter, 70, 80, 150, 60), margen=.03, t=t_volver - .2, dur=2.4)],
-        resaltes=[(t_art + .12, t_reason + .1, c_react, .55), (t_reason + .05, t_2022 + .1, c_rya, .6),      # el velo no se suelta: la página es blanca
-                  (t_2022 - .1, t_inter + .2, c_fecha, .6),
-                  (t_inter, t_pensar + .1, c_gen, .6), (t_pensar - .05, t_volver + .2, c_act, .6), (t_volver + .05, t_fij - .2, c_inter, .6)])
+             pag.vista(caja=arr(c_gen, 60, 90, 30, 90), margen=.03, t=t_pensar - .5, dur=1.0),
+             pag.vista(caja=arr(c_act, 20, 90, 280, 60), margen=.03, t=t_volver - .4, dur=1.2)],
+        resaltes=[(t_art + .12, t_reason + .1, c_react, .55), (t_reason + .05, t_propuso + .1, c_rya, .6),
+                  (t_propuso + .1, t_pensar - .2, c_fecha, .6),
+                  (t_pensar - .1, t_volver + .1, c_gen, .6), (t_volver, t_cada - .2, c_inter, .6)])
 P.rotulo(t_reason, t_propuso - .3, "ReAct = reason + act", "reason + act")
-P.rotulo(t_propuso + .5, t_idea + .3, "Un artículo de 2022.", "2022")
-P.rotulo(t_inter, t_fij - .45, "Intercalar: pensar, hacer, pensar.", "Intercalar", chico=True)
+P.rotulo(t_propuso + .4, t_pensar - .3, "Un artículo de 2022.", "2022")
+P.rotulo(t_pensar, t_cada - .35, "Pensar, hacer, y volver a pensar.", "volver a pensar", chico=True)
 P.acento(t_2022, "dato")
 
-# ------------------------------------------------------------------ 5 · el código: no hay plan, hay un ciclo
-t_trae, t_decide, t_cuando, t_puede = T("el agente no trae").s, T("decide el siguiente").s, T("cuando ve cómo").s, T("por eso puede con").s
-a, e, f = cod.orden("ver lecciones/02_react.py")
-fw, _ = cod.busca("while True:")
-fi, ci = cod.busca("r = agente.invoke(mensajes)")
-fm, cm = cod.busca("mensajes.append(obs)")
-fb, _ = cod.busca("break")
-cv = lambda f0, f1, c0, c1, **k: cod.vista(f0, f1, c0, c1, libre=True, **{"margen": .04, **k})
-P.plano(t_fij, t_puede, cod, tmap=[(t_fij, a - .1), (t_fij + .1, a), (t_fij + 1.0, e), (t_fij + 1.08, f)], teclas=cod.teclas("ver lecciones/02_react.py"),
-        etiqueta="terminal · lecciones/02_react.py",
-        cam=[cv(0, 1, 0, 42), cv(fw - 1, fw + 4, 0, 40, t=t_fij + .9, dur=.9), cv(fw, fb, 0, 46, t=t_trae + 1.0, dur=2.0),
-             cv(fi - 1, fi + 1, 5, 42, t=t_decide - .4, dur=.8), cv(fm - 2, fm, 5, 45, t=t_cuando - .3, dur=1.0)],
-        resaltes=[(t_trae + .1, t_decide - .45, cod.caja_de("while True:"), .4),
-                  (t_decide, t_cuando - .1, cod.caja_de("r = agente.invoke(mensajes)"), .45),
-                  (t_cuando + .5, t_puede - .2, cod.caja_de("mensajes.append(obs)"), .45)])
-P.rotulo(t_trae, t_decide - .3, "No trae un plan completo.", "un plan completo")
-P.rotulo(t_decide, t_puede - .4, "Decide el siguiente paso al ver el anterior.", "el siguiente paso", chico=True)
+# ------------------------------------------------------------------ cada vuelta cuesta: la lista que se relee entera
+t_lista, t_larga, t_adiv = s("toda la lista"), s("cada vez más"), s("miga no adivinó")
+fl1 = flis + 1
+P.plano(t_cada, t_adiv - .1, corre, etiqueta="terminal · python lecciones/02_react.py", corte="funde",
+        tmap=[(t_cada, c_lista - .05), (t_cada + .6, c_lista + .4)],
+        cam=[corre.vista(fresp, fl1 + 1, 0, C, margen=.05, libre=True), corre.vista(flis, fl1 + 1, 0, C, t=t_lista - .3, dur=1.0, margen=.06, libre=True)],
+        resaltes=[(t_lista, t_adiv - .3, corre.caja(fl1, 0, fl1, C - 4), .4), (t_larga, t_adiv - .3, corre.caja(fl1 + 1, 0, fl1 + 1, 8), .4),
+                  (t_larga, t_adiv - .3, corre.caja_de("'sistema'"), .4)])
+P.rotulo(t_cada, t_larga - .3, "Cada vuelta relee la lista entera.", "entera", chico=True)
+P.rotulo(t_larga, t_adiv - .4, "«sistema»: las instrucciones de Miga.", "instrucciones", chico=True)
 
-# ------------------------------------------------------------------ 6 · lo que eso permite, y lo que cuesta
-t_cuesta, t_cada, t_vuelve, t_todo, t_adiv = T("y por eso cada").s, T("en cada vuelta").s, T("el modelo vuelve").s, T("todo lo anterior").s, T("un agente no adivina").s
-ai = [corre.busca("'ai'", n=k, desde=flista)[1] + 4 for k in range(3)]                                 # hasta dónde lee el modelo en cada vuelta
-lee = lambda k: corre.caja(flista, 0, flista, ai[k] - 4 - 2)                             # todo lo anterior a su turno
-P.plano(t_puede, t_adiv, corre, tmap=[(t_puede, FC)], etiqueta="terminal · la misma corrida: respuesta y mensajes",
-        cam=[vis(fresp - 1, fresp + 4, 0, 44), vis(fresp, fresp + 3, 0, 40, t=t_puede + .2, dur=2.6),
-             vis(flista - 2, flista + 1, 0, 40, t=t_cuesta - .25, dur=1.0), vis(flista - 1, flista + 1, 0, 34, t=t_cada - .4, dur=.9),
-             vis(flista - 1, flista + 1, 0, 43, t=t_vuelve - .3, dur=.9), vis(flista - 1, flista + 1, 14, 56, t=t_todo - .35, dur=1.0)],
-        resaltes=[(t_puede + .15, t_cuesta - .3, corre.caja(fresp, 0, fresp + 3, 50), .4),
-                  (t_cuesta + .65, t_cada - .15, corre.renglon("['sistema'"), .3),
-                  (t_cada, t_vuelve - .1, lee(0), .4), (t_vuelve, t_todo - .1, lee(1), .4), (t_todo, t_adiv - .2, lee(2), .4)])
-P.rotulo(t_puede + .2, t_cuesta - .3, "Nadie le explicó los pasos.", "Nadie")
-P.rotulo(t_cuesta + .65, t_adiv - .4, "Cada vuelta relee todo lo anterior.", "todo lo anterior", chico=True)
-
-# ------------------------------------------------------------------ 7 · el final vuelve a las tres vueltas
-t_lova, t_una = T("lo va descubriendo").s, T("una vuelta a la vez").s
-P.plano(t_adiv, P.dur, corre, tmap=[(t_adiv, FC)], etiqueta=CORRE,
-        cam=[vis(fv1 - 1, fv3 + 1, 0, 45), vis(fv1, fv3, 0, 41, t=t_adiv + .1, dur=4.6)],
-        resaltes=[(t_lova, P.dur - .9, VUELTAS[0], .15), (t_lova + .65, P.dur - .9, VUELTAS[1], .15), (t_una, P.dur - .9, VUELTAS[2], .15)])
-P.rotulo(t_adiv, t_lova - .3, "Un agente no adivina el camino.", "no adivina", chico=True)
-P.rotulo(t_lova + .1, P.dur - 1.2, "Una vuelta a la vez.", "Una vuelta")
+# ------------------------------------------------------------------ C · una vuelta a la vez; la respuesta llega
+P.grafico(t_adiv - .1, P.dur, "anim", etiqueta=DIBUJO, sonidos={"vuelos": [M["sale"]], "burbujas": [round(M["sale"] + 1.3, 3)]}, **COMUN)
+P.rotulo(s("una vuelta a"), M["sale"] - .2, "Una vuelta a la vez.", "a la vez")
 P.guarda()
+anim = t_asi + (P.dur - t_adiv + .1)
+print(f"A: 0 → {t_asi:.2f} · B: {t_asi:.2f} → {t_adiv - .1:.2f} · C: {t_adiv - .1:.2f} → {P.dur:.2f} · animación {anim:.1f} s de {P.dur:.1f} ({anim / P.dur:.0%})")
+print("textos:", json.dumps({k: v for k, v in TXT.items() if k != "cat"}, ensure_ascii=False)[:900])

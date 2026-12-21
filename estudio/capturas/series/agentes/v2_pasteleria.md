@@ -17,13 +17,17 @@ escriben por WhatsApp. **Miga** es el agente que contesta ese WhatsApp. **Lucía
 dinero. Todos los datos son de mentira; lo que el agente hace con ellos es de verdad.
 
 - **Catálogo** (pesos mexicanos):
-  - Tres leches: chico (10 personas) 380, mediano (20) 650, grande (40) 1,150.
+  - Tres leches: chico (10 personas) 380, mediano (20) 690, grande (40) 1,150. (Con 650 el modelo solo «adivinaba» el precio
+    exacto en 4 de 4 sondeos; por eso es 690. La fuente de verdad es `~/tiktok/curso-agentes/datos/catalogo.json`.)
   - Chocolate: 420 / 720 / 1,280.
   - Zanahoria con nuez: 450 / 780 / 1,350. **Lleva nuez.**
   - Pay de queso (12 rebanadas): 320.
   - Docena de cupcakes: 300.
   - Docena de galletas decoradas: 260.
-- **Capacidad**: el horno saca 6 pasteles por día. Cierra los domingos. El sábado ya casi está lleno.
+- **Capacidad**: el horno saca 6 pasteles por día. Cierra los domingos. El sábado está LLENO (6 de 6), para que el «sí
+  tenemos» del modelo solo sea falso a la vista. Lo apartado por día está en `catalogo.json` → `horno.ya_apartados`.
+- **Ojo al contar vueltas**: en la clase 1 el modelo pidió las dos herramientas en la MISMA respuesta (en paralelo). Las
+  vueltas se cuentan como llamadas al modelo, con los tiempos del cast, no como renglones «pide».
 - **Clientes** (`clientes.json`): Ana (alérgica a la nuez), Luis, Sofía, don Ramiro, Paty, Memo, Karla y Toño. Cada uno
   con teléfono de mentira (55 5550 01xx), dirección de mentira y saldo.
 - **Políticas** (`politicas.md`, unas 28 reglas numeradas, para RAG):

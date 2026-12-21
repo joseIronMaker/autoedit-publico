@@ -1,1 +1,1 @@
-a20_servicio {"cortes":[{"t":"01:06","que":"corte abrupto en 'trazas de cada conversación' (suena 'trazas de-cada')"}],"tapa_la_voz":[],"limpio":false}
+a20_servicio {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": [{"t": "01:30", "que": "La palabra 'hecho' al final de 'reembolso hecho' se corta abruptamente en la primera sílaba ('he-').", "pasada": "tal cual"}]}

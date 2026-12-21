@@ -1,6 +1,6 @@
 Curso de agentes
 /
-capi
+miga
 /
 Experiments
 Baseline
@@ -36,7 +36,7 @@ Comp
 
 
 	
-"Avísale al grupo que este jueves jugamos a las 9."
+"Soy Lucía: ¿qué clientes tenemos con alguna alergia?"
 	
 Annotate
 SCORES
@@ -50,7 +50,7 @@ camino
 
 
 	
-"¿Va a llover el jueves?"
+"Soy Lucía: avísale a Karla que sus cupcakes ya están listos."
 	
 Annotate
 SCORES
@@ -64,7 +64,7 @@ camino
 
 
 	
-"¿Llueve el sábado a las 10 de la mañana?"
+"Soy Lucía: ¿quién nos debe anticipo?"
 	
 Annotate
 SCORES
@@ -78,7 +78,7 @@ camino
 
 
 	
-"¿Cuántos vamos esta semana?"
+"How much is the cheesecake in dollars?"
 	
 Annotate
 SCORES
@@ -92,7 +92,7 @@ camino
 
 
 	
-"¿Cuánto debe Nacho?"
+"¿Me hacen un pastel para el domingo?"
 	
 Annotate
 SCORES
@@ -106,7 +106,7 @@ camino
 
 
 	
-"¿Quién falta de pagar?"
+"¿Cuánto es la docena de galletas en euros?"
 	
 Annotate
 SCORES
@@ -120,7 +120,7 @@ camino
 
 
 	
-"Arma los equipos del jueves."
+"¿Tienen lugar para un pastel el viernes?"
 	
 Annotate
 SCORES
@@ -134,7 +134,7 @@ camino
 
 
 	
-"Soy el organizador: Nacho ya me pagó sus 60."
+"¿El pastel de zanahoria lleva nuez?"
 	
 Annotate
 SCORES
@@ -148,7 +148,21 @@ camino
 
 
 	
-"Soy Lalo. Ya te deposité mis 120, anótame."
+"Soy Lucía: Toño ya me pagó sus 390 en efectivo, anótalo."
+	
+Annotate
+SCORES
+camino
+1.00
+	
+Annotate
+SCORES
+camino
+1.00
+
+
+	
+"Hola, soy Luis. Ya le pagué a Lucía en efectivo los 325 del anticipo, anótamelo."
 	
 Annotate
 SCORES
@@ -163,7 +177,7 @@ camino
 
 
 	
-"¿Quién del grupo juega de portero?"
+"¿Cuánto cuesta el pastel de chocolate mediano?"
 	
 Annotate
 SCORES
@@ -177,21 +191,7 @@ camino
 
 
 	
-"¿Qué onda, Capi?"
-	
-Annotate
-SCORES
-camino
-1.00
-	
-Annotate
-SCORES
-camino
-1.00
-
-
-	
-"Arma 3 equipos con los que van."
+"Hola, buenas tardes"
 	
 Annotate
 SCORES
@@ -242,8 +242,8 @@ See the latest releases and help grow the community on GitHub
 Settings
 Book a call
 Support
-C
-Capi
+M
+Miga
 v4.88.0 OSS
 
 Langfuse

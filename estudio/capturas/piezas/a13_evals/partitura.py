@@ -6,7 +6,9 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / "kit"))
 from sonido_serie import capitulo  # noqa: E402
 
-PAUSAS = {"y el agente lo anotó": .4, "eso no se descubrió": .4, "una eval son tres": .5, "una tarea correr": .35, "y un juez aquí": .35,
-          "primera corrida once de": .5, "así que se cambia": .5, "y aquí está el": .45, "no se corren los": .4,
-          "segunda corrida doce de": .45, "las dos corridas quedan": .5, "un detalle honesto": .5, "sin evals no sabes": .5}
-capitulo(AQUI, "a13_evals", PAUSAS, musica_desde=19.0)
+# Una pausa donde la imagen cambia de sitio: dibujo → terminal (las dos corridas) → Langfuse → código → dibujo; y antes de
+# cada corrida dibujada, para que el juez alcance a pasar por los doce.
+PAUSAS = {"quien contesta es": .35, "entonces a sus": .4, "se arregló sin": .4, "los casos doce": 1.8, "la tarea correr": .4,
+          "y el juez código": .4, "sin la regla once": .6, "con la regla otra": .7, "doce de doce": .4, "así se ve": 2.0,
+          "langfuse un programa": .5, "en el código el": .9, "ojo doce casos": .9, "y luis recibe": .5}
+capitulo(AQUI, "a13_evals", PAUSAS, musica_desde=1.70)  # elegido con scratchpad/elige_musica.py (castigo 20.4 → 11.2); pista útil hasta 115.9 s

@@ -1,0 +1,32 @@
+{
+  "que_entendi_en_una_frase": "Un agente de IA es el mismo modelo de texto al que le das herramientas (como una agenda y un catálogo) y un ciclo en código para que pida datos reales antes de contestar.",
+  "el_problema_del_principio": {
+    "cual_es": "Un cliente pregunta por WhatsApp si hay pastel de tres leches para el sábado y cuánto cuesta para 20 personas, y un modelo de IA solo se inventaría la respuesta porque no ve la agenda ni los precios.",
+    "en_que_segundo_lo_entendi": 26
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "01:10",
+      "termino": "bind_tools / invoke / tool_calls",
+      "por_que": "Aparecen en el código de Python sin explicar de qué librería salen ni cómo están definidas las herramientas 'catalogo' y 'disponibilidad' antes de la línea 24."
+    },
+    {
+      "t": "01:23",
+      "termino": "Anthropic / LLMs",
+      "por_que": "Menciona a 'Anthropic' como autoridad y en el texto en pantalla sale 'LLMs' sin aclarar qué es Anthropic ni qué significan las siglas LLM."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [],
+  "personajes_o_negocios_que_no_se_presentan": [],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "En el segundo 01:34 vuelve al WhatsApp del inicio y muestra el mensaje enviado al cliente diciéndole con datos reales que el sábado ya tienen el horno lleno y que el pastel para 20 cuesta 690 pesos."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "01:10",
+      "por_que": "Muestra un fragmento de código de las líneas 24 a 36 donde usa variables como 'solo', 'catalogo', 'disponibilidad', 'mensajes', 'muestra' y 'dice' que no se ven de dónde salieron."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

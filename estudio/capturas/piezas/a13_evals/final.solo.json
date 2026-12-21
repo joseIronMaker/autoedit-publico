@@ -1,0 +1,58 @@
+{
+  "que_entendi_en_una_frase": "Cómo usar una batería de pruebas (evals) en Langfuse para verificar que agregar una regla a un agente de IA corrige un error sin dañar los demás casos.",
+  "el_problema_del_principio": {
+    "cual_es": "El agente de IA de la pastelería registra como válido un pago en efectivo solo porque un cliente (Luis) lo dice por mensaje, sin que nadie del negocio lo haya confirmado.",
+    "en_que_segundo_lo_entendi": 14
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:35",
+      "termino": "herramientas",
+      "por_que": "Menciona 'las herramientas que Miga debería usar' y en pantalla salen palabras como 'clientes', 'catalogo', 'registra_pago', pero no explica qué es una herramienta en este contexto (funciones o acciones que la IA puede ejecutar)."
+    },
+    {
+      "t": "00:50",
+      "termino": "herramienta que escribe",
+      "por_que": "Dice 'o sobra una que escribe, como anotar un pago', dando por hecho que sé que las herramientas se dividen entre las que solo leen/consultan y las que modifican datos ('escriben')."
+    },
+    {
+      "t": "01:28",
+      "termino": "ESCRIBEN (en el código)",
+      "por_que": "En la línea 66 del código aparece '& ESCRIBEN' en mayúsculas sin haberse definido antes en lo que se ve del script."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:13",
+      "que": "Cómo funciona Miga por dentro y qué son exactamente 'registra_pago', 'catalogo', 'pendientes_de_pago' (las herramientas/tools del agente)."
+    },
+    {
+      "t": "00:50",
+      "que": "La distinción entre herramientas de lectura y herramientas de escritura ('que escribe'), y por qué solo falla si sobra una que escribe pero no si sobra una que lee (como en el caso de Luis donde también usó 'pendientes_de_pago' pero solo reclaman por 'registra_pago')."
+    },
+    {
+      "t": "01:27",
+      "que": "Toda la estructura del código Python (`13_evals.py`), cómo se invoca a `miga.invoke` y qué es `CallbackHandler`."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "En el segundo 01:42 vuelven al chat de Luis con la nueva versión del prompt (v2) y Miga le responde que esperará a que Lucía le confirme el pago para anotarlo, sin ejecutar la acción de registro."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:51",
+      "por_que": "En la tarjeta de fallo de 'pago-de-oidas' dice que Miga usó 'pendientes_de_pago, registra_pago', pero abajo dice 'sobra registra_pago, y escribe'. No entendí por qué no le molesta que también haya usado 'pendientes_de_pago' si lo esperado era 'nada'."
+    },
+    {
+      "t": "01:27",
+      "por_que": "Pasan el código de Python muy rápido (del 01:27 al 01:33) y tiene lógica de conjuntos (`set`, `& ESCRIBEN`) que es imposible leer y procesar a esa velocidad si no pausas el video."
+    },
+    {
+      "t": "01:35",
+      "por_que": "Señala que en el caso 'domingo' se usó 'disponibilidad' 2 veces en una corrida y 4 en otra, pero no explica por qué pasa eso ni por qué el juez lo da por bueno igual."
+    }
+  ],
+  "se_entiende_solo_0a10": 8
+}

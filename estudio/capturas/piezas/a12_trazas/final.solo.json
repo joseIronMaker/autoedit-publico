@@ -1,0 +1,72 @@
+{
+  "que_entendi_en_una_frase": "Cuando un agente de inteligencia artificial tarda mucho en responder o inventa datos, puedes revisar la 'traza' (el registro paso a paso de lo que hizo) en un programa como Langfuse para ver en qué se fue el tiempo y qué información real le dieron sus herramientas.",
+  "el_problema_del_principio": {
+    "cual_es": "El agente de IA tardó casi 12 segundos en contestar un mensaje de WhatsApp y queremos saber en qué se le fue ese tiempo.",
+    "en_que_segundo_lo_entendi": 15
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:30",
+      "termino": "herramientas (catalogo, disponibilidad, tipo_de_cambio)",
+      "por_que": "Dicen que el modelo 'pide herramientas', pero no explican qué son exactamente (¿son funciones de código, bases de datos, APIs externas?)."
+    },
+    {
+      "t": "00:55",
+      "termino": "LangGraph",
+      "por_que": "Aparece hasta arriba en la pantalla de la traza como el contenedor de todo, pero nunca lo mencionan ni explican qué es."
+    },
+    {
+      "t": "00:55",
+      "termino": "2k tokens",
+      "por_que": "Aparece en el resumen de la traza y luego en el resumen dibujado (01:10), pero nunca explican qué es un token ni por qué importa."
+    },
+    {
+      "t": "01:36",
+      "termino": "escucha()",
+      "por_que": "En el código aparece `(\"user\", escucha())` dentro de `messages`, pero no se explica de dónde sale esa función ni qué hace."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:08",
+      "que": "Cómo está construido 'Miga' y cómo funcionan por dentro sus herramientas (`catalogo`, `disponibilidad`, `tipo_de_cambio`)."
+    },
+    {
+      "t": "00:48",
+      "que": "El entorno de programación en la terminal (`agentes $ python lecciones/12_trazas.py`) y que estamos en la lección 12 de 20 de un curso."
+    },
+    {
+      "t": "00:53",
+      "que": "Cómo se instaló y levantó el servidor de Langfuse en `localhost:3000` antes de correr el script."
+    },
+    {
+      "t": "01:36",
+      "que": "El comando personalizado `ver` en la terminal (`ver lecciones/12_trazas.py 24 29`) y el objeto `miga` que ya está creado en las líneas anteriores del código."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:00",
+      "quien": "Paty (la clienta) y Pastelería Migajón (el negocio). Solo aparecen de golpe en el chat, aunque se entiende por contexto que es un ejemplo."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al minuto 01:10 (y de nuevo al 01:46) muestran que de los 11.7 segundos totales, 11.4 segundos se fueron en las tres llamadas al modelo de IA (especialmente 5.09 s escribiendo la respuesta final) y solo 0.28 segundos en las herramientas."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:34",
+      "por_que": "En la animación de la máquina de escribir, la herramienta `disponibilidad(\"domingo\")` responde solo `domingo: cerrado`. Pero más adelante (01:07 y 01:21) dicen que la herramienta en realidad también propuso lunes o martes. Esa diferencia entre el primer dibujo y la traza real confunde un poco."
+    },
+    {
+      "t": "01:27",
+      "por_que": "La narradora dice: 'el sábado lo inventó, y ese día el horno ya está lleno' (y el subtítulo dice: 'Preguntada aparte, la herramienta: sábado lleno'). No queda claro cómo sabemos que el sábado está lleno si en la traza que nos están mostrando nunca se consultó el día sábado."
+    },
+    {
+      "t": "01:35",
+      "por_que": "Muestran solo 6 líneas de código (de la 24 a la 29). Sin ver de dónde se importa `CallbackHandler` ni cómo se configuró la conexión con Langfuse, no sabría cómo replicarlo en mi propio código."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

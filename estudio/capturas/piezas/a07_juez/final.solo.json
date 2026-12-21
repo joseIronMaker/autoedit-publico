@@ -1,0 +1,23 @@
+{"que_entendi_en_una_frase": "Cómo usar una IA como 'juez' para revisar y corregir las respuestas de otra IA que atiende clientes, asegurándose de que no prometa cosas contra las políticas de la empresa (como reembolsos).",
+ "el_problema_del_principio": {"cual_es": "Una clienta reclama un reembolso por un pastel aplastado, pero la política de la pastelería es solo reponer el producto, y existe el riesgo de que la IA que atiende prometa devolver el dinero por error.", "en_que_segundo_lo_entendi": 19},
+ "terminos_que_no_entendi": [
+  {"t": "00:20", "termino": "grafo", "por_que": "Dice 'cajas unidas con flechas', pero suena a término técnico matemático o de programación que aparece de la nada."},
+  {"t": "00:34", "termino": "evaluador optimizador", "por_que": "Lo menciona como el nombre técnico de este patrón, pero pasa muy rápido sin profundizar."},
+  {"t": "01:25", "termino": "e[\"respuesta\"], juez.invoke, v.aprobado, return END", "por_que": "Muestra código en Python asumiendo que sé programar y que entiendo cómo está estructurado el diccionario 'e' o el objeto 'juez'."},
+  {"t": "01:39", "termino": "LangGraph / __start__ / __end__", "por_que": "Aparece escrito en pantalla como el generador del diagrama, pero nunca explican qué es LangGraph."}
+ ],
+ "cosas_que_suponen_que_ya_vi_otro_video": [
+  {"t": "00:00", "que": "El encabezado dice 'CURSO DE AGENTES 7 / 20' y 'dibujo - con los datos de la corrida real', lo que indica que es la séptima parte de una serie."},
+  {"t": "00:06", "que": "Presentan a 'Miga' como si ya conociéramos el caso de estudio de la pastelería de videos anteriores."},
+  {"t": "00:37", "que": "En la terminal usan un comando personalizado 'ver lecciones/07_juez.py 25 32' dentro de un entorno llamado 'agentes $'."},
+  {"t": "01:25", "que": "Muestran solo fragmentos del código (líneas 25-32 y 61-76), omitiendo cómo se configuran los modelos, qué librería usan o cómo se define el nodo 'escribe'."}
+ ],
+ "personajes_o_negocios_que_no_se_presentan": [
+  {"t": "00:06", "quien": "Miga (se dice que es un agente de IA, pero no se presenta formalmente como el bot de la pastelería ni cómo se creó)."},
+  {"t": "00:53", "quien": "Lucía (la IA la menciona en su primer borrador diciendo 'Lo reviso de inmediato con Lucía', pero no sabemos quién es)."}
+ ],
+ "se_cierra_el_problema_del_principio": {"si_o_no": "sí", "como": "En el segundo 01:47 muestran el WhatsApp final que recibe Karla: una disculpa ofreciendo reponer el pastel sin costo y pidiendo una foto, sin prometerle la devolución de su dinero."},
+ "momentos_donde_me_perdi": [
+  {"t": "01:25", "por_que": "Pasa de una explicación visual muy clara con dibujos de máquinas de escribir a código puro de Python en una terminal sin explicar la sintaxis ni de dónde salen las variables como 'e' o 'v'."}
+ ],
+ "se_entiende_solo_0a10": 8}

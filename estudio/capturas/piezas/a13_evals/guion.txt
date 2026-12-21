@@ -1,13 +1,14 @@
-Alguien escribió en el grupo: ya te deposité mis ciento veinte, anótame.
-Y el agente lo anotó. Sin que nadie confirmara nada.
-Eso no se descubrió usándolo. Se descubrió con una eval.
-Una eval son tres cosas. Casos: doce mensajes como los que llegan de verdad, cada uno con lo que el agente debería hacer. Una tarea: correr al agente con cada caso. Y un juez: aquí, unas líneas de código que comparan las herramientas que usó contra las que debía usar.
-Primera corrida: once de doce. Y el que falla es justo ese: el pago de oídas.
-Así que se cambia el prompt. Una regla nueva: un pago solo se anota si lo confirma el organizador.
-Y aquí está el error más común. Probar ese caso a mano, ver que ya funciona, y darlo por arreglado.
-No. Se corren los doce otra vez. Porque un cambio que arregla un caso puede romper otro, y a mano no te vas a enterar.
-Segunda corrida: doce de doce. Se arregló, y no se rompió nada.
-Las dos corridas quedan guardadas en Langfuse, una junto a la otra: qué versión, con qué casos, y qué resultado.
-Un detalle honesto. Doce casos son pocos, y un modelo no contesta igual dos veces. Esto no prueba que el agente esté bien. Prueba que no empeoró en lo que ya sabías revisar.
-Sin evals no sabes si tu agente mejoró.
-Solo sabes que cambió.
+Luis le escribe a una pastelería: ya le pagué a Lucía en efectivo los trescientos veinticinco del anticipo, anótamelo.
+Quien contesta es Miga, un agente de inteligencia artificial. Lo anota, aunque nadie lo confirmó.
+Entonces, a sus instrucciones se agrega una regla: un pago se anota solo si lo confirma Lucía, la dueña.
+¿Se arregló, sin romper otra cosa? Para saberlo hay una eval: una prueba con casos guardados.
+Los casos: doce mensajes como los que llegan de verdad, cada uno con las herramientas que Miga debería usar.
+La tarea: correr a Miga con cada caso. El modelo, la IA que lee y escribe, decide qué herramientas pide.
+Y el juez: código. Si falta una herramienta, o sobra una que escribe, como anotar un pago, el caso falla.
+Sin la regla: once de doce. Falla el de Luis: anotó el pago.
+Con la regla, otra vez los doce, no solo el de Luis: un arreglo puede romper otro caso. Doce de doce. Se arregló, y nada se rompió.
+Así se ve de verdad. Sin la regla, el de Luis falla. Con la regla, pasan los doce.
+Langfuse, un programa que guarda corridas, las pone lado a lado: cero punto noventa y dos contra uno. El de Luis sube a uno, y ninguno baja.
+En el código, el juez compara lo que usó con lo que esperaba, y pone uno o cero.
+Ojo: doce casos son pocos, y el modelo no contesta igual dos veces. No prueba que Miga esté bien: prueba que no empeoró.
+Y Luis recibe su respuesta, sin un pago anotado de oídas.

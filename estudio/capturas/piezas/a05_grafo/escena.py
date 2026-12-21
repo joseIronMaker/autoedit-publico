@@ -1,11 +1,18 @@
-"""a05 · LangGraph: el programa escrito como un grafo. Un workflow va derecho; un agente tiene una flecha que regresa.
+"""a05 · LangGraph: estado, nodos y flechas. Un workflow es un grafo que va derecho; un agente, uno con una flecha que regresa.
 
-Todo son capturas: los dos dibujos que LangGraph genera del código (`web/05_*.png`, con la caja de cada nodo en su `.json`),
-el código de las dos lecciones y sus dos corridas. Ningún dibujo propio.
+Se entiende solo: abre con el WhatsApp de Sofía («quiero un chocolate para 20 personas el viernes; ¿cuánto dejo de
+anticipo?») y cierra con la respuesta en su teléfono. Dos tramos animados (`anim/a05.ts`: el grafo como vías de tren; el
+estado es la comanda que viaja en un vagón, cada nodo un andén que anota su renglón, cada flecha la vía) y, entre los dos, la
+prueba: las dos corridas, el código de los dos grafos y los dos dibujos que LangGraph genera de ese código.
+
+Lo que pasó de verdad: el workflow (cast/02_corre.cast) anotó pedido, horno («quedan 2 lugares de 6»), anticipo 360 y la
+respuesta. El agente (cast/04_corre_agente.cast) dio tres vueltas por el modelo: en la primera pidió disponibilidad y catálogo a
+la vez, en la segunda otra vez el catálogo (llegó entero) y en la tercera contestó: $720 el pastel y $360 de anticipo.
 
     PATH=.venv/bin:$PATH .venv/bin/python estudio/capturas/piezas/a05_grafo/escena.py
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,24 +25,20 @@ from clase import Clase  # noqa: E402
 
 P = Clase(AQUI, "a05", 5, "LangGraph")
 T = P.T
-
-wf = P.imagen("workflow", AQUI / "web/05_workflow.png")
-ag = P.imagen("agente", AQUI / "web/05_agente.png")
-cod = P.term("codigo", AQUI / "cast/01_codigo.cast", cols=70)            # 70 columnas: los comentarios largos no se parten
-corre = P.term("corre", AQUI / "cast/02_corre.cast")
-codag = P.term("codag", AQUI / "cast/03_codigo_agente.cast", cols=70)
-corag = P.term("corag", AQUI / "cast/04_corre_agente.cast")
-NW = json.loads((AQUI / "web/05_workflow.json").read_text(encoding="utf-8"))["nodos"]      # cajas en píxeles de la foto
-NA = json.loads((AQUI / "web/05_agente.json").read_text(encoding="utf-8"))["nodos"]
-BLANCO = "#ffffff"
-E_WF, E_AG = "LangGraph · el dibujo que genera de 05_grafo.py", "LangGraph · el dibujo que genera de 05_agente.py"
-E_COD, E_CODAG = "terminal · lecciones/05_grafo.py", "terminal · lecciones/05_agente.py"
+CURSO = Path.home() / "tiktok/curso-agentes"
+DIBUJO = "dibujo · con los datos de la corrida real"
 E_RUN, E_RUNAG = "terminal · python lecciones/05_grafo.py", "terminal · python lecciones/05_agente.py"
+E_COD, E_CODAG = "terminal · lecciones/05_grafo.py", "terminal · lecciones/05_agente.py"
+E_WF, E_AG = "LangGraph · el dibujo que genera de 05_grafo.py", "LangGraph · el dibujo que genera de 05_agente.py"
+BLANCO = "#ffffff"
 VELO = .58                                                               # en una foto blanca, lo de alrededor queda en penumbra
 
 
-def une(*cajas):
-    return min(c[0] for c in cajas), min(c[1] for c in cajas), max(c[2] for c in cajas), max(c[3] for c in cajas)
+def texto(cast):
+    """Lo que la grabación imprimió, sin colores (como `vecast.py`)."""
+    filas = [json.loads(l) for l in Path(cast).read_text(encoding="utf-8").splitlines()[1:]]
+    t = "".join(f[2] for f in filas if f[1] == "o")
+    return re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]|\x1b\]133;A\x07", "", t).replace("\r", "").split("agentes $ exit")[0]
 
 
 def tinta(ruta, x0, y0, x1, y1):
@@ -45,209 +48,213 @@ def tinta(ruta, x0, y0, x1, y1):
     return int(x0 + xs.min()) - 4, int(y0 + ys.min()) - 4, int(x0 + xs.max()) + 4, int(y0 + ys.max()) + 4
 
 
-def v(cap, f0, f1, c0, c1, **k):
-    """Esas filas y columnas de una terminal, centradas en la ventana."""
-    return cap.vista(f0, f1, c0, c1, libre=True, **{"margen": .04, **k})
+def une(*cajas):
+    return min(c[0] for c in cajas), min(c[1] for c in cajas), max(c[2] for c in cajas), max(c[3] for c in cajas)
 
 
-def foto(cap, caja, **k):
-    return cap.vista(caja=caja, libre=True, **k)
+corre = P.term("corre", AQUI / "cast/02_corre.cast")
+cod = P.term("codigo", AQUI / "cast/01_codigo.cast", cols=70)            # 70: los comentarios no se parten
+corag = P.term("corag", AQUI / "cast/04_corre_agente.cast")
+codag = P.term("codag", AQUI / "cast/03_codigo_agente.cast", cols=70)
+wf = P.imagen("workflow", AQUI / "web/05_workflow.png")
+ag = P.imagen("agente", AQUI / "web/05_agente.png")
+NW = json.loads((AQUI / "web/05_workflow.json").read_text(encoding="utf-8"))["nodos"]      # cajas en píxeles de la foto
+NA = json.loads((AQUI / "web/05_agente.json").read_text(encoding="utf-8"))["nodos"]
 
+# ------------------------------------------------------------------ los textos de la animación: los de las corridas reales
+junta = lambda b: " ".join(l.strip() for l in b.strip().splitlines())
+t2 = texto(AQUI / "cast/02_corre.cast")
+pregunta = junta(t2.split("» ", 1)[1].split("\n\n", 1)[0])
+bloque = lambda nodo, campo: junta(t2.split(f"[{nodo}]", 1)[1].split("\n\n", 1)[0]).split(f"{campo} = ", 1)[1]
+ped = re.fullmatch(r"cliente='(.*?)' producto='(.*?)' tamano='(.*?)' dia='(.*?)'", bloque("lee", "pedido"))
+horno, anticipo, resp_w = bloque("checa", "horno"), bloque("calcula", "anticipo"), bloque("redacta", "respuesta")
+assert ped and ped.groups() == ("Sofía", "chocolate", "mediano", "viernes"), bloque("lee", "pedido")
+assert "quedan 2 lugares" in horno and anticipo == "360", (horno, anticipo)   # la voz: «quedan dos lugares», «trescientos sesenta»
+assert "$360" in resp_w, resp_w
+t4 = texto(AQUI / "cast/04_corre_agente.cast")
+assert junta(t4.split("» ", 1)[1].split("[modelo]", 1)[0]) == pregunta
+msgs = []                                                                # [(quién, texto)] en el orden en que llegaron
+for l in t4.split("[modelo]", 1)[1].join(["[modelo]", ""]).splitlines():
+    if (q := re.match(r"\[(modelo|herramientas)\] (.*)$", l)):
+        msgs.append([q[1], q[2]])
+    elif l.strip() and not l.startswith("agentes $"):
+        msgs[-1][1] += " " + l.strip()
+vueltas, resp_a = [], None
+for quien, txt in msgs:
+    if quien == "modelo" and txt.startswith("pide "):
+        vueltas.append({"pide": txt, "devuelve": [], "usa": txt[5:].split(", ")})
+    elif quien == "herramientas":
+        vueltas[-1]["devuelve"].append(txt)
+    else:
+        resp_a = txt
+assert [v["pide"] for v in vueltas] == ["pide disponibilidad, catalogo", "pide catalogo"], vueltas   # «a la vez» / «otra vez»
+assert [len(v["devuelve"]) for v in vueltas] == [2, 1] and msgs[-1][0] == "modelo" and resp_a == msgs[-1][1], msgs
+assert "quedan 2 lugares" in vueltas[0]["devuelve"][0] and vueltas[0]["devuelve"][1].startswith("Chocolate:")
+assert "(+5 renglones)" in vueltas[1]["devuelve"][0], "la segunda vez llegó el catálogo entero"
+assert "$720" in resp_a and "$360" in resp_a, resp_a                     # la voz: «setecientos veinte… trescientos sesenta»
+for v in vueltas:
+    v["cat"] = "todo" if any("(+" in d for d in v["devuelve"]) else "uno"
+    # en la hoja no cabe el catálogo entero: el primer pastel y cuántos renglones más trajo
+    v["devuelve"] = [d.split(",")[0] + " … " + re.search(r"\(\+\d+ renglones\)", d)[0] if "(+" in d else d for d in v["devuelve"]]
+CATALOGO = json.loads((CURSO / "datos/catalogo.json").read_text(encoding="utf-8"))
+pz = {p["nombre"]: [t["precio"] for t in p["tamanos"]] for p in CATALOGO["productos"]}
+H = CATALOGO["horno"]
+assert not (CURSO / "datos/estado.json").exists(), "hay pedidos nuevos: contarlos en la agenda"
+assert H["pedidos_por_dia"] - H["ya_apartados"]["viernes"] == 2 and H["pedidos_por_dia"] == 6
+fmt = lambda v: f"${v:,}"
+CAT = [["tres leches", f"{fmt(pz['tres leches'][0])} · {fmt(pz['tres leches'][1])}"],
+       ["chocolate", f"{fmt(pz['chocolate'][0])} · {fmt(pz['chocolate'][1])}"],
+       ["zanahoria", f"{fmt(pz['zanahoria con nuez'][0])} · {fmt(pz['zanahoria con nuez'][1])}"],
+       ["pay de queso", fmt(pz["pay de queso"][0])]]
+assert CAT[1][1] == "$420 · $720" and pz["chocolate"][1] // 2 == 360
+TXT = {"pregunta": pregunta, "pedido": f"{ped[2]}, {ped[3]}, {ped[4]}", "horno": horno, "anticipo": anticipo, "respuesta": resp_w,
+       "vueltas": vueltas, "respuesta_ag": resp_a,
+       "agenda": [[d, H["ya_apartados"][d], H["pedidos_por_dia"]] for d in ("jueves", "viernes", "sábado")], "resalta_dia": 1,
+       "cat": CAT, "resalta_cat": 1}
+# el código grabado: el que la voz describe
+tc, ta = texto(AQUI / "cast/01_codigo.cast"), texto(AQUI / "cast/03_codigo_agente.cast")
+for a_, b_ in (("START", "lee"), ("lee", "checa"), ("checa", "calcula"), ("calcula", "redacta"), ("redacta", "END")):
+    assert (f'g.add_edge({a_}, "{b_}")' if a_ == "START" else f'g.add_edge("{a_}", {b_})' if b_ == "END" else f'g.add_edge("{a_}", "{b_}")') in tc
+assert "tools_condition" in ta and 'g.add_edge("herramientas", "modelo")' in ta
+CPS_R = 110                                                       # las respuestas largas, en la hoja, rápido: se leen en el teléfono
+
+# ------------------------------------------------------------------ las marcas, de la voz
+s = lambda f, d=0.0: round(T(f).s + d, 3)
+M = {"msg": -.12, "puntos": 2.3, "miga": s("quien contesta es"), "grafo": s("por dentro miga", -.1),
+     "sube": s("el estado una", -.2), "arranca": s("los nodos funciones"), "lee": s("lee anota el", -.15),
+     "va2": s("y las flechas", -.1), "checa": s("checa anota el"), "va3": s("calcula el anticipo", -1.25),
+     "calcula": s("calcula el anticipo", .1), "va4": s("y redacta la", -1.3), "redacta": s("y redacta la"),
+     "fin_a": s("este grafo va"), "agente": s("ahora un agente", -.2), "n_modelo": s("modelo y las"),
+     "n_herr": s("las herramientas aquí"), "entra": s("aquí la hoja", -.1),
+     "piensa1": s("el modelo pide"), "aguja1": s("sí va a", -.35), "va_h1": s("sí va a", -.1), "regresa1": s("y una flecha lo", .2),
+     "piensa2": s("pide el catálogo otra"), "va_h2": s("herramientas y de", -1.4), "regresa2": s("y de regreso", .1),
+     "piensa3": s("tercera ya no"), "aguja_fin": s("y sale al", -.3), "va_fin": s("y sale al"),
+     "derecho": s("un workflow es", -.2), "vuelta_c": s("un agente es", -.2), "sale": s("y sofía recibe", .5), "fin": P.dur}
+M["aguja2"] = round(M["piensa2"] + .65, 3)
+llegaH = lambda k: M[f"va_h{k}"] + (1.8 if k == 1 else 1.3) + .05              # la estación sella cuando el vagón llega
+fin_red, fin_ag = M["redacta"] + .5 + len(resp_w) / CPS_R, M["piensa3"] + len(resp_a) / CPS_R
+assert M["miga"] + 2 < M["grafo"] and M["grafo"] + 1.6 < M["sube"] and M["sube"] + 1.2 < M["arranca"] and M["arranca"] + 1.2 < M["lee"]
+assert M["lee"] + .5 + len(TXT["pedido"]) / 26 < M["va2"] and M["va2"] + 1.2 < M["checa"] and M["checa"] + 1 < M["va3"], M
+assert M["va3"] + 1.2 < M["calcula"] and M["calcula"] + 1 < M["va4"] and M["va4"] + 1.2 < M["redacta"] and fin_red < M["fin_a"] + .3, (M, fin_red)
+assert M["fin_a"] + 1.4 < M["agente"] and M["agente"] + 1.6 < M["n_modelo"] < M["n_herr"] < M["entra"] and M["entra"] + 1.3 < M["piensa1"]
+assert M["piensa1"] + len(vueltas[0]["pide"]) / 26 < M["aguja1"] < M["va_h1"] and llegaH(1) + .7 < M["regresa1"], M
+assert M["regresa1"] + 1.9 < M["piensa2"] and M["aguja2"] < M["va_h2"] and llegaH(2) + .4 < M["regresa2"], (M, llegaH(2))
+assert M["regresa2"] + 1.4 < M["piensa3"] and fin_ag < M["aguja_fin"] < M["va_fin"] and M["va_fin"] + 1.5 < s("así se ve", -.4), (M, fin_ag)
+assert M["derecho"] + 1.5 < M["vuelta_c"] and M["vuelta_c"] + 1.5 < M["sale"]
+SON = {"maquina": [[round(M["lee"] + .5, 3), round(M["lee"] + .5 + len(TXT["pedido"]) / 26, 3)], [round(M["redacta"] + .5, 3), round(fin_red, 3)],
+                   [M["piensa1"], round(M["piensa1"] + len(vueltas[0]["pide"]) / 26, 3)], [M["piensa2"], round(M["piensa2"] + len(vueltas[1]["pide"]) / 26, 3)],
+                   [M["piensa3"], round(fin_ag, 3)]],
+       "vuelos": [M[k] for k in ("sube", "arranca", "va2", "va3", "va4", "fin_a", "agente", "entra", "va_h1", "regresa1", "va_h2", "regresa2", "va_fin")],
+       "tarjetas": [M[k] for k in ("lee", "checa", "calcula", "redacta")],
+       "fichas": [M["aguja1"], M["aguja2"], M["aguja_fin"]],
+       "sellos": [round(llegaH(1) + .35, 3), round(llegaH(2) + .35, 3)],
+       "burbujas": [0.0]}
+COMUN = dict(escena="a05", m=M, txt=TXT, cps_resp=CPS_R)
+
+# ------------------------------------------------------------------ A · el grafo: el workflow derecho y las vueltas del agente
+t_b = s("así se ve", -.55)                                         # la terminal entra en la pausa antes de «así se ve»
+P.grafico(0, t_b + .35, "anim", etiqueta=DIBUJO, entra=0, sonidos=SON, **COMUN)
+P.rotulo(M["miga"], M["grafo"] + .2, "Contesta Miga, un agente de IA.", "agente de IA")
+P.rotulo(M["grafo"] + .5, M["sube"] - .2, "START y END: donde empieza y donde acaba.", "START y END", chico=True)
+P.rotulo(M["lee"] + .1, M["lee"] + 3.1, "El modelo: la IA que lee y escribe texto.", "El modelo", chico=True)
+P.rotulo(M["n_modelo"], M["entra"] + .9, "Herramientas: código que el modelo puede pedir.", "Herramientas", chico=True)
+
+# ------------------------------------------------------------------ B · las corridas, el código y los dibujos de LangGraph
+t_asi, t_cada, t_cod = s("así se ve"), s("cada nodo devuelve"), s("en el código el")
+CC = 54
+a1, e1, _f1 = corre.orden("python lecciones/05_grafo.py")
+c_lee, c_red = P.aparece(corre, "[lee]"), P.aparece(corre, "[redacta]")
+fq, _ = corre.busca("» Soy Sofía")
+fl, fc, fk, fr = (corre.busca(f"[{n}]")[0] for n in ("lee", "checa", "calcula", "redacta"))
+fF, _ = corre.busca("apartar tu pedido?")
+assert (fc - fl, fk - fc, fr - fk) == (4, 4, 3), (fl, fc, fk, fr)
+nodo = lambda f0, f1: corre.caja(f0, 0, f1, CC - 1)                 # el bloque de un nodo: su nombre y lo que devolvió
+P.plano(t_b, t_cod, corre, etiqueta=E_RUN, corte="funde",
+        tmap=[(t_b, a1 - .1), (t_b + .8, e1 + .05), (t_asi + .2, c_lee - .02), (t_asi + .25, c_lee + .05),
+              (t_asi + 1.0, c_red - .02), (t_asi + 1.05, corre.dur)],
+        teclas=corre.teclas("python lecciones/05_grafo.py"),
+        cam=[corre.vista(0, 4, 0, CC, libre=True, margen=.05), corre.vista(fq, fF, 0, CC, t=t_asi, dur=1.0, margen=.04, libre=True),
+             corre.vista(fl, fF, 0, CC, t=t_cada - .2, dur=1.2, margen=.04, libre=True)],
+        # varios a la vez: sin velo (solo el trazo), porque un velo por resalte los oscurece entre sí
+        resaltes=[(t_cada + .1, t_cod - .15, nodo(fl, fl + 2), 0), (t_cada + .45, t_cod - .15, nodo(fc, fc + 2), 0),
+                  (t_cada + .8, t_cod - .15, nodo(fk, fk + 1), 0), (t_cada + 1.15, t_cod - .15, nodo(fr, fF), 0)])
+P.rotulo(t_cada, t_cod - .3, "Cada nodo devuelve solo lo que cambió.", "lo que cambió", chico=True)
+
+t_clase, t_campo, t_flecha, t_lg = s("el estado es una"), s("un campo por"), s("y cada flecha"), s("langgraph dibuja el")
+a2, e2, f2 = cod.orden("ver lecciones/05_grafo.py", n=1)
+f_cls, _ = cod.busca("class Estado")
+f_sg, _ = cod.busca("g = StateGraph(Estado)")
+f_e0, _ = cod.busca('g.add_edge(START, "lee")')
+f_e4, _ = cod.busca('g.add_edge("redacta", END)')
+f_comp, _ = cod.busca("grafo = g.compile()")
+assert cod.busca("respuesta: str")[0] == f_cls + 5 and f_e4 - f_e0 == 4
+P.plano(t_cod, t_lg, cod, tmap=[(t_cod, f2 + .05)], etiqueta=E_COD, corte="funde",
+        cam=[cod.vista(f_cls - 1, f_cls + 5, 0, 70, margen=.05), cod.vista(f_sg, f_comp, 0, 70, t=t_flecha - .35, dur=1.0, margen=.05)],
+        resaltes=[(t_clase - .1, t_campo - .1, cod.caja_de("class Estado(TypedDict):"), .45),
+                  (t_campo, t_flecha - .3, cod.caja(f_cls + 1, 4, f_cls + 5, 30), .45),
+                  (t_flecha + .1, t_lg - .15, cod.caja(f_e0, 4, f_e4, 40), .45)])
+P.rotulo(t_clase, t_flecha - .2, "str: texto. int: número entero.", "str", chico=True)
+P.rotulo(t_flecha, t_lg - .2, "add_edge: agrega una flecha.", "add_edge", chico=True)
+
+t_agc = s("el agente corriendo")
+P.plano(t_lg, t_agc, wf, etiqueta=E_WF, fondo=BLANCO, corte="funde",
+        cam=[wf.vista(caja=une(NW["__start__"], NW["checa"]), margen=.12, libre=True),
+             wf.vista(caja=une(NW["calcula"], NW["__end__"]), margen=.12, libre=True, t=t_lg + .35, dur=1.6)])
+P.rotulo(t_lg, t_agc - .2, "LangGraph: la librería con que se arma el grafo.", "LangGraph", chico=True)
+
+# «modelo, herramientas, modelo, herramientas, modelo»: cada palabra enciende su renglón de la corrida
+i0 = next(i for i, w in enumerate(T.W) if w["s"] >= t_agc - .05)
+W5 = [w for w in T.W[i0:i0 + 9] if re.sub(r"\W", "", w["w"].lower()) in ("modelo", "herramientas")]
+assert [re.sub(r"\W", "", w["w"].lower()) for w in W5] == ["modelo", "herramientas"] * 2 + ["modelo"], [w["w"] for w in T.W[i0:i0 + 9]]
+tw = [round(w["s"], 3) for w in W5]
+t_su = s("en su código")
+a3, e3, _f3 = corag.orden("python lecciones/05_agente.py")
+c_m1, c_h1 = P.aparece(corag, "[modelo] pide disponibilidad"), P.aparece(corag, "[herramientas] viernes")
+c_m2, c_h2 = P.aparece(corag, "[modelo] pide catalogo"), P.aparece(corag, "[herramientas] Tres leches")
+c_m3 = P.aparece(corag, "[modelo] Hola")
+assert c_m1 == c_h1 < c_m2 == c_h2 < c_m3, (c_m1, c_h1, c_m2, c_h2, c_m3)   # el pedido y lo que devolvió salen en el mismo cuadro
+gq, _ = corag.busca("» Soy Sofía")
+g_m1, g_h1, g_m2, g_h2, g_m3 = (corag.busca(x)[0] for x in ("[modelo] pide disponibilidad", "[herramientas] viernes", "[modelo] pide catalogo",
+                                                              "[herramientas] Tres leches", "[modelo] Hola"))
+gF, _ = corag.busca("apartar tu pedido?")
+assert (g_h1 - g_m1, g_m2 - g_h1, g_h2 - g_m2, g_m3 - g_h2) == (1, 4, 1, 2), (g_m1, g_h1, g_m2, g_h2, g_m3)
+ren = lambda f0, f1: corag.caja(f0, 0, f1, CC - 1)
+P.plano(t_agc, t_su, corag, etiqueta=E_RUNAG, corte="funde",
+        tmap=[(t_agc, a3 - .1), (t_agc + .7, e3 + .05), (t_agc + .75, c_m1 - .3), (tw[0] - .05, c_m1 - .002), (tw[0], c_m1 + .02),
+              (tw[2] - .05, c_m2 - .002), (tw[2], c_m2 + .02), (tw[4] - .05, c_m3 - .002), (tw[4], c_m3 + .05)],
+        teclas=corag.teclas("python lecciones/05_agente.py"),
+        cam=[corag.vista(0, 4, 0, CC, libre=True, margen=.05), corag.vista(gq, gF, 0, CC, t=t_agc + .7, dur=1.0, margen=.04, libre=True)],
+        resaltes=[(tw[0], tw[1] - .03, ren(g_m1, g_m1), .45), (tw[1], tw[2] - .03, ren(g_h1, g_m2 - 1), .45),
+                  (tw[2], tw[3] - .03, ren(g_m2, g_m2), .45), (tw[3], tw[4] - .03, ren(g_h2, g_m3 - 1), .45),
+                  (tw[4], t_su - .15, ren(g_m3, gF), .45)])
+
+t_preg, t_esta, t_dib = s("la pregunta es"), s("y esta es"), s("en el dibujo")
+a4, e4, f4 = codag.orden("ver lecciones/05_agente.py")
+f_cond, _ = codag.busca("g.add_conditional_edges(")
+f_reg, _ = codag.busca('g.add_edge("herramientas", "modelo")')
+f_sg2, _ = codag.busca("g = StateGraph(MessagesState)")
+f_comp2, _ = codag.busca("agente = g.compile()")
+assert f_reg == f_cond + 3 and codag.busca("# la flecha que regresa")[0] == f_reg
+P.plano(t_su, t_dib, codag, tmap=[(t_su, f4 + .05)], etiqueta=E_CODAG, corte="funde",
+        cam=[codag.vista(f_sg2, f_comp2, 0, 70, margen=.05), codag.vista(f_cond, f_reg, 0, 70, t=t_preg - .3, dur=1.0, margen=.05)],
+        resaltes=[(t_preg, t_esta - .1, codag.caja(f_cond, 4, f_cond + 2, 69), .45),
+                  (t_esta, t_dib - .15, codag.caja(f_reg, 4, f_reg, 70), .45)])
+P.rotulo(t_preg, t_esta - .2, "tools_condition: ¿pidió una herramienta?", "tools_condition", chico=True)
 
 # La flecha que regresa: de `herramientas` a `modelo`. Es lo único oscuro entre los dos nodos a la derecha del rótulo «tools».
 FLECHA = tinta(AQUI / "web/05_agente.png", NA["modelo"][2] - 25, NA["modelo"][3] - 2, NA["herramientas"][2], NA["herramientas"][1] - 2)
 assert FLECHA[2] - FLECHA[0] > 120 and FLECHA[3] - FLECHA[1] > 180, FLECHA
-TODO_WF, TODO_AG = (0, 0, wf.ancho, wf.alto), (0, 0, ag.ancho, ag.alto)
-DOS = une(NA["modelo"], NA["herramientas"])                              # los dos nodos del agente
-# el modelo, la flecha que le llega y el borde de `herramientas` del que sale
-VUELTA = (NA["modelo"][0], NA["modelo"][1], FLECHA[2] + 140, NA["herramientas"][1] + 130)
-pal = lambda i, ac=0: [round(T.W[i]["s"], 3), T.W[i]["w"], ac]
+t_C = s("un workflow es", -.3)
+P.plano(t_dib, t_C + .35, ag, etiqueta=E_AG, fondo=BLANCO, corte="funde",
+        cam=[ag.vista(caja=(0, 0, ag.ancho, ag.alto), margen=.0, libre=True),
+             ag.vista(caja=une(NA["modelo"], NA["herramientas"], NA["__end__"]), margen=.04, libre=True, t=t_dib + .3, dur=1.2)],
+        resaltes=[(t_dib + .35, t_C + .3, FLECHA, VELO)])
+P.rotulo(t_dib, t_C - .1, "tools: herramientas. __end__: el final.", "tools", chico=True)
+P.acento(t_dib + .4, "dato")
 
-# ------------------------------------------------------------------ 1 · los dos dibujos, desde el segundo 0
-# Dos titulares de dos líneas (uno por dibujo): el velo solo tapa el tercio de abajo y el dibujo se ve grande arriba.
-t_este, t_dif, t_fle, t_los = T("este un agente").s - .2, T("la diferencia entre").s, T("una flecha").s, T("los dos están hechos").s
-P.plano(0, t_este, wf, etiqueta=E_WF, fondo=BLANCO,
-        cam=[foto(wf, NW["lista"], margen=.35, ancla=.28),
-             foto(wf, une(NW["lista"], NW["redacta"]), margen=.4, ancla=.29, t=.06, dur=1.5),
-             foto(wf, une(NW["__start__"], NW["__end__"]), margen=.36, ancla=.29, t=1.45, dur=1.3)])
-P.plano(t_este, t_los, ag, etiqueta=E_AG, fondo=BLANCO,
-        cam=[foto(ag, NA["modelo"], margen=.35, ancla=.28),
-             foto(ag, une(*NA.values()), margen=.4, ancla=.29, t=t_este + .04, dur=1.15),
-             foto(ag, DOS, margen=.08, t=t_dif - .25, dur=1.3),
-             foto(ag, VUELTA, margen=.1, t=t_fle - .4, dur=1.5)],
-        resaltes=[(t_fle + .2, t_los - .15, FLECHA, VELO)])
-P.grafico(0, t_este, "titular", y=1202, tam=104, velo=470, lineas=[[pal(0), pal(1)], [pal(2), pal(3), pal(4, 1)]])
-P.grafico(t_este, t_dif - .12, "titular", y=1202, tam=104, velo=470, lineas=[[pal(5), pal(6)], [pal(7), pal(8, 1)]])
-P.rotulo(t_fle - .1, t_los - .25, "La diferencia: una flecha.", "una flecha")
-P.acento(t_fle + .3, "dato")
-
-# ------------------------------------------------------------------ 2 · LangGraph: el programa, escrito como un grafo
-FC = cod.dur
-f_sg, _ = cod.busca("g = StateGraph(Estado)")
-f_for, _ = cod.busca("for nodo in")
-f_e0, _ = cod.busca('g.add_edge(START, "lista")')
-f_e4, _ = cod.busca('g.add_edge("redacta", END)')
-f_comp, _ = cod.busca("grafo = g.compile()")
-f_cls, _ = cod.busca("class Estado")
-assert f_e4 - f_e0 == 4 and cod.busca("aviso: str")[0] == f_cls + 4 and cod.busca("g.add_node(nodo.__name__, nodo)")[0] == f_for + 1
-t_lg, t_esc, t_como, t_tres, t_est = T("langgraph que sirve").s, T("escribir tu programa").s, T("como un grafo").s, T("un grafo tiene tres").s, T("estado una hoja").s
-P.plano(t_los, t_tres, cod, tmap=[(t_los, FC)], etiqueta=E_COD,
-        # de cerca en la primera línea del armado, y la cámara baja por él hasta `grafo = g.compile()`
-        cam=[v(cod, f_sg, f_sg + 1, 5, 41, margen=.025), v(cod, f_sg, f_sg, 5, 35, t=t_los + .15, dur=1.4, margen=.03),
-             v(cod, f_for, f_e0 + 1, 5, 43, t=t_lg + .9, dur=1.7, margen=.025),
-             v(cod, f_e4 - 1, f_comp, 5, 41, t=t_esc - .1, dur=1.6, margen=.025)],
-        resaltes=[(t_lg, t_lg + 1.2, cod.caja_de("StateGraph"), .45),
-                  (t_como, t_tres - .15, cod.caja_de("grafo = g.compile()"), .45)])
-P.rotulo(t_lg, t_esc - .3, "Hechos con LangGraph.", "LangGraph")
-P.rotulo(t_esc, t_tres - .25, "Tu programa, escrito como un grafo.", "como un grafo", chico=True)
-# «Un grafo tiene tres cosas»: un vistazo al archivo con las tres marcadas, y la cámara aterriza en la primera
-t_hoja, t_todo, t_nod = T("una hoja compartida").s, T("con todo lo que").s, T("nodos funciones cada").s
-P.plano(t_tres, t_nod, cod, tmap=[(t_tres, FC)], etiqueta=E_COD,
-        cam=[v(cod, f_cls, f_comp, 0, 58, margen=.03), v(cod, f_cls, f_comp, 0, 57, t=t_tres + .1, dur=1.4, margen=.01),
-             v(cod, f_cls, f_cls + 4, 0, 36, t=t_est - 1.15, dur=1.1, margen=.03, ancla=.34),
-             v(cod, f_cls, f_cls + 4, 0, 31, t=t_est + .1, dur=4.2, margen=.03, ancla=.34)],
-        resaltes=[(t_tres + .15, t_est - .95, cod.caja(f_cls, 5, f_cls + 4, 29), .14),
-                  (t_tres + .5, t_est - .95, cod.caja(f_for, 5, f_for + 1, 56), .14),
-                  (t_tres + .85, t_est - .95, cod.caja(f_e0, 5, f_e4, 43), .14),
-                  (t_est, t_hoja - .1, cod.caja_de("Estado"), .45),
-                  (t_hoja, t_todo, cod.caja(f_cls, 5, f_cls + 4, 29), .14),
-                  (t_todo + .25, t_nod - .2, cod.caja(f_cls + 1, 9, f_cls + 4, 23), .4)])
-P.rotulo(t_tres, t_est - .25, "Un grafo tiene tres cosas.", "tres cosas")
-P.rotulo(t_est, t_nod - .25, "Estado: una hoja compartida.", "Estado")
-
-# ------------------------------------------------------------------ 4 · nodos: funciones que devuelven lo que cambió
-t_fun, t_cada, t_hace, t_dev, t_fl = T("funciones cada una").s, T("cada una lee").s, T("hace su parte").s, T("devuelve lo que").s, T("y flechas quién").s
-P.plano(t_nod, t_cada, cod, tmap=[(t_nod, FC)], etiqueta=E_COD,
-        cam=[v(cod, f_for, f_for + 1, 5, 57, margen=.03), v(cod, f_for, f_for + 1, 5, 56, t=t_nod + .1, dur=1.7, margen=.012)],
-        resaltes=[(t_nod, t_fun - .1, cod.caja_de("g.add_node"), .45),
-                  (t_fun, t_cada - .15, cod.caja_de("(lista, equipos, pronostico, redacta)"), .55)])
-P.rotulo(t_nod, t_cada - .25, "Nodos: funciones.", "Nodos")
-c_lista = P.aparece(corre, "[lista]")
-assert c_lista < P.aparece(corre, "[equipos]")
-fl, _ = corre.busca("[lista]")
-assert corre.busca("van = [")[0] == fl + 1 and corre.busca("'Kike']")[0] == fl + 2
-P.plano(t_cada, t_fl, corre, tmap=[(t_cada, c_lista + .01)], etiqueta=E_RUN,
-        cam=[v(corre, fl - 1, fl + 3, 0, 38), v(corre, fl, fl + 2, 0, 36, t=t_cada + .1, dur=1.6),
-             v(corre, fl, fl + 2, 0, 51, t=t_dev - .5, dur=1.6, margen=.03)],
-        resaltes=[(t_cada + .1, t_dev - .2, corre.caja_de("[lista]"), .4),
-                  (t_dev, t_fl - .2, corre.caja(fl + 1, 2, fl + 2, 49), .4)])
-P.rotulo(t_cada + .3, t_fl - .25, "Lee el estado. Devuelve lo que cambió.", "lo que cambió", chico=True)
-
-# ------------------------------------------------------------------ 5 · flechas: quién sigue después de quién
-t_flechas, t_quien, t_desp, t_aviso = T("flechas quién sigue").s, T("quién sigue después").s, T("después de quién").s, T("el aviso del jueves").s
-P.plano(t_fl, t_aviso, cod, tmap=[(t_fl, FC)], etiqueta=E_COD,
-        cam=[v(cod, f_e0, f_e4, 5, 45, margen=.025), v(cod, f_e0 + 1, f_e0 + 2, 5, 41, t=t_quien - .45, dur=1.4, margen=.025)],
-        resaltes=[(t_flechas, t_quien - .1, cod.caja(f_e0, 5, f_e4, 43), .14),
-                  (t_quien, t_desp + .15, cod.renglon('g.add_edge("lista", "equipos")', c0=5), .4),
-                  (t_desp + .2, t_aviso - .2, cod.renglon('g.add_edge("equipos", "pronostico")', c0=5), .4)])
-P.rotulo(t_flechas, t_aviso - .25, "Flechas: quién sigue de quién.", "Flechas")
-
-# ------------------------------------------------------------------ 6 · el aviso del jueves: cuatro nodos en fila
-t_cuatro, t_pasa, t_ahora = T("cuatro nodos en").s, T("el estado pasa").s, T("ahora el agente").s
-t_n = [T("lista equipos pronóstico").s, T("equipos pronóstico redacta").s, T("pronóstico redacta").s, T("redacta el estado").s]
-FILA = ["lista", "equipos", "pronostico", "redacta"]
-P.plano(t_aviso, t_pasa, wf, etiqueta=E_WF, fondo=BLANCO,
-        cam=[foto(wf, TODO_WF, margen=.03),
-             foto(wf, une(NW["lista"], NW["equipos"]), margen=.3, t=t_aviso + .4, dur=1.5),
-             foto(wf, une(NW["pronostico"], NW["redacta"]), margen=.3, t=t_n[1] - .2, dur=1.9)],
-        resaltes=[(t_n[i], (t_n[i + 1] + .05) if i < 3 else t_pasa - .15, NW[FILA[i]], VELO) for i in range(4)])
-P.rotulo(t_cuatro, t_pasa - .25, "Cuatro nodos en fila.", "en fila")
-# …y la corrida: cada bloque es lo que ese nodo le agregó al estado
-c_eq, c_pr, c_re = P.aparece(corre, "[equipos]"), P.aparece(corre, "[pronostico]"), P.aparece(corre, "[redacta]")
-fe, fp, fr = corre.busca("[equipos]")[0], corre.busca("[pronostico]")[0], corre.busca("[redacta]")[0]
-t_uno, t_cadan, t_agrega = T("de uno a otro").s, T("cada nodo le").s, T("agrega su parte").s
-P.plano(t_pasa, t_ahora, corre, etiqueta=E_RUN,
-        tmap=[(t_pasa, c_lista + .01), (t_uno - .1, c_eq - .02), (t_uno, c_eq + .02), (t_cadan - .1, c_pr - .02), (t_cadan, c_pr + .02),
-              (t_agrega - .1, c_re - .02), (t_agrega, c_re + .02), (t_ahora, corre.dur)],
-        cam=[v(corre, fl - 1, fe + 2, 0, 40), v(corre, fe, fp + 2, 0, 40, t=t_uno - .2, dur=1.3), v(corre, fp, fr + 4, 0, 40, t=t_cadan - .1, dur=1.5)],
-        resaltes=[(t_pasa + .15, t_uno, une(corre.caja_de("[lista]"), corre.caja_de("van =")), .3),
-                  (t_uno + .1, t_cadan, une(corre.caja_de("[equipos]"), corre.caja_de("equipos =")), .3),
-                  (t_cadan + .1, t_agrega, une(corre.caja_de("[pronostico]"), corre.caja_de("clima =")), .3),
-                  (t_agrega + .1, t_ahora - .2, une(corre.caja_de("[redacta]"), corre.caja_de("aviso =")), .3)])
-P.rotulo(t_pasa + .1, t_ahora - .25, "Cada nodo le agrega su parte.", "su parte")
-
-# ------------------------------------------------------------------ 7 · el agente: solo dos nodos
-t_solo, t_mod, t_her, t_del = T("solo dos nodos").s, T("modelo y las").s, T("herramientas del modelo").s, T("del modelo sale").s
-P.plano(t_ahora, t_del, ag, etiqueta=E_AG, fondo=BLANCO,
-        cam=[foto(ag, TODO_AG, margen=.0), foto(ag, DOS, margen=.1, t=t_ahora + .45, dur=1.3),
-             foto(ag, NA["modelo"], margen=.5, t=t_mod - .45, dur=.9), foto(ag, NA["herramientas"], margen=.12, t=t_her - .4, dur=1.0)],
-        resaltes=[(t_mod, t_her - .1, NA["modelo"], VELO), (t_her, t_del - .15, NA["herramientas"], VELO)])
-P.rotulo(t_solo, t_del - .25, "Solo dos nodos.", "dos")
-
-# ------------------------------------------------------------------ 8 · las dos flechas del agente, en el código
-FA = codag.dur
-f_cond, _ = codag.busca("g.add_conditional_edges(")
-f_reg, c_reg = codag.busca('g.add_edge("herramientas", "modelo")')
-_, c_com = codag.busca("# la flecha que regresa")                       # el comentario es del propio código de la lección
-assert f_reg == f_cond + 3 and codag.busca("# la flecha que regresa")[0] == f_reg and codag.busca('"tools": "herramientas"')[0] == f_cond + 2
-t_cond, t_si, t_sino, t_yde = T("flecha con condición").s, T("si pidió una").s, T("si no termina").s, T("y de las herramientas").s
-t_sale, t_cambia, t_reg, t_esa = T("sale la flecha").s, T("que lo cambia").s, T("regresa al modelo").s, T("esa flecha es").s
-t_dib = t_reg - .2                                                       # corte al dibujo: «…regresa al modelo»
-P.plano(t_del, t_dib, codag, tmap=[(t_del, FA)], etiqueta=E_CODAG,
-        cam=[v(codag, f_cond, f_cond + 2, 5, 47, margen=.025), v(codag, f_cond, f_cond + 1, 5, 41, t=t_del + .1, dur=1.6, margen=.025),
-             v(codag, f_cond + 1, f_cond + 2, 8, 47, t=t_si - .4, dur=1.1),
-             v(codag, f_reg, f_reg, 5, 43, t=t_yde - .35, dur=1.1, margen=.025),
-             v(codag, f_reg, f_reg, c_com - 15, 70, t=t_cambia - .5, dur=1.2)],
-        resaltes=[(t_del + .15, t_cond - .1, codag.caja_de('"modelo"', desde=f_cond), .4),
-                  (t_cond, t_si - .1, codag.caja_de("g.add_conditional_edges("), .4),
-                  (t_si, t_sino - .1, codag.caja_de('"tools": "herramientas"'), .45),
-                  (t_sino, t_yde - .25, codag.caja_de("END: END"), .45),
-                  (t_yde + .2, t_cambia - .15, codag.caja_de('g.add_edge("herramientas", "modelo")'), .4),
-                  (t_cambia + .3, t_dib - .05, codag.caja_de("# la flecha que regresa"), .5)])
-P.rotulo(t_cond, t_si - .25, "Una flecha con condición.", "con condición")
-P.rotulo(t_si, t_sino - .25, "¿Pidió una herramienta? Va para allá.", "Va para allá", chico=True)
-P.rotulo(t_sino, t_yde - .25, "Si no, termina.", "termina")
-P.acento(t_sino + .3, "rechazo")
-P.plano(t_dib, t_esa, ag, etiqueta=E_AG, fondo=BLANCO,
-        cam=[foto(ag, VUELTA, margen=.1), foto(ag, une(FLECHA, NA["modelo"]), margen=.14, t=t_dib + .1, dur=2.2)],
-        resaltes=[(t_dib + .15, t_esa - .15, FLECHA, VELO)])
-P.rotulo(t_sale, t_esa - .25, "La flecha que lo cambia todo.", "lo cambia todo")
-P.acento(t_dib + .25, "ok")
-
-# ------------------------------------------------------------------ 9 · esa flecha es el ciclo: modelo, herramientas, modelo
-c_q, c_m1, c_h, c_m2 = P.aparece(corag, "» ¿Cuántos"), P.aparece(corag, "[modelo]"), P.aparece(corag, "[herramientas]"), P.aparece(corag, "[modelo]", 1)
-fm1, fh = corag.busca("[modelo]")[0], corag.busca("[herramientas]")[0]
-fm2 = corag.busca("[modelo]", desde=fh)[0]
-ffa = max(i for i, l in enumerate(corag._pantalla()) if l.strip() and not l.startswith("agentes $"))
-assert c_q < c_m1 < c_h < c_m2 and fm1 < fh < fm2
-t_mismo, t_para = T("el mismo while").s, T("y para qué dibujarlo").s
-t_a, t_b, t_c = t_esa + .3, t_esa + 1.05, t_esa + 1.8                    # modelo, herramientas, modelo: una vuelta completa
-P.plano(t_esa, t_para, corag, etiqueta=E_RUNAG,
-        tmap=[(t_esa, c_q + .02), (t_a - .1, c_m1 - .02), (t_a, c_m1 + .02), (t_b - .1, c_h - .02), (t_b, c_h + .02),
-              (t_c - .1, c_m2 - .02), (t_c, c_m2 + .02), (t_para, corag.dur)],
-        cam=[v(corag, fm1 - 2, fm1 + 2, 0, 38), v(corag, fm1, fm2 + 1, 0, 38, t=t_a, dur=1.6), v(corag, fm1 - 1, ffa, 0, 41, t=t_mismo - .1, dur=2.8)],
-        resaltes=[(t_a + .05, t_b, corag.caja_de("[modelo]"), .35),
-                  (t_b + .05, t_c, corag.caja_de("[herramientas]"), .35),
-                  (t_c + .05, t_mismo - .1, corag.caja_de("[modelo]", desde=fm2), .35),
-                  # las tres etiquetas a la vez, sin apagar lo demás: esa es la vuelta del while
-                  (t_mismo + .1, t_para - .2, corag.caja_de("[modelo]"), .13), (t_mismo + .3, t_para - .2, corag.caja_de("[herramientas]"), .13),
-                  (t_mismo + .5, t_para - .2, corag.caja_de("[modelo]", desde=fm2), .13)])
-P.rotulo(t_a, t_mismo - .25, "Modelo, herramientas, modelo.", "modelo.")
-P.rotulo(t_mismo, t_para - .25, "El mismo while, pero dibujado.", "while")
-
-# ------------------------------------------------------------------ 10 · para qué dibujarlo: se puede pausar, guardar y retomar
-t_det, t_gua, t_ret, t_con, t_wf = T("detener en un").s, T("guardarse a la").s, T("retomarse después").s, T("con eso se construyen").s, T("un workflow es un grafo").s
-t_ag = T("un agente es un grafo").s
-P.plano(t_para, t_wf, ag, etiqueta=E_AG, fondo=BLANCO,
-        cam=[foto(ag, TODO_AG, margen=.0),
-             foto(ag, NA["herramientas"], margen=.16, t=t_para + .8, dur=1.5),
-             foto(ag, NA["herramientas"], margen=.06, t=t_gua - .3, dur=1.4),
-             foto(ag, une(FLECHA, NA["modelo"]), margen=.14, t=t_ret - .45, dur=1.3),
-             foto(ag, DOS, margen=.06, t=t_con - .1, dur=4.4)],
-        resaltes=[(t_det, t_ret - .15, NA["herramientas"], VELO), (t_ret, t_con - .1, FLECHA, VELO)])
-P.rotulo(t_para, t_det - .5, "¿Y para qué dibujarlo?", "dibujarlo")
-P.rotulo(t_det, t_con - .25, "Pausar. Guardar. Retomar.", "Retomar.")
-P.rotulo(t_con + .2, t_wf - .25, "Así se hacen la memoria y los permisos.", "la memoria y los permisos", chico=True)
-P.acento(t_ret + .1, "ok")
-
-# ------------------------------------------------------------------ 11 · cierre: va derecho; una flecha que regresa
-P.plano(t_wf, t_ag, wf, etiqueta=E_WF, fondo=BLANCO,
-        cam=[foto(wf, une(NW["__start__"], NW["lista"]), margen=.6), foto(wf, une(NW["redacta"], NW["__end__"]), margen=.6, t=t_wf + .1, dur=2.8)])
-P.rotulo(t_wf + .2, t_ag - .25, "Un workflow va derecho.", "va derecho")
-t_freg = T("flecha que regresa", desde=T("un agente es un grafo").i).s
-P.plano(t_ag, P.dur, ag, etiqueta=E_AG, fondo=BLANCO,
-        cam=[foto(ag, DOS, margen=.1), foto(ag, VUELTA, margen=.1, t=t_ag + .2, dur=2.8)],
-        resaltes=[(t_freg, P.dur - .9, FLECHA, VELO)])
-P.rotulo(t_ag + .2, P.dur - 1.2, "Un agente: una flecha que regresa.", "que regresa", chico=True)
-P.acento(t_freg + .1, "dato")
+# ------------------------------------------------------------------ C · los dos grafos, y la respuesta en el teléfono de Sofía
+P.grafico(t_C, P.dur, "anim", etiqueta=DIBUJO,
+          sonidos={"vuelos": [M["derecho"], M["vuelta_c"], M["sale"]], "burbujas": [round(M["sale"] + 1.3, 3)]}, **COMUN)
 P.guarda()
+dur_anim = t_b + (P.dur - t_C)
+print(f"A: 0 → {t_b:.2f} · B: {t_b:.2f} → {t_C:.2f} · C: {t_C:.2f} → {P.dur:.2f} · animación {dur_anim:.1f} s de {P.dur:.1f} ({dur_anim / P.dur:.0%})")

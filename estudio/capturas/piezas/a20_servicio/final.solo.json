@@ -1,0 +1,58 @@
+{
+  "que_entendi_en_una_frase": "Cómo conectar un bot de inteligencia artificial que solo funcionaba en una computadora local a internet para que conteste mensajes de clientes reales, asegurándose de que pase pruebas antes y pida permiso a un humano antes de devolver dinero.",
+  "el_problema_del_principio": {
+    "cual_es": "Un cliente escribe al WhatsApp de una pastelería, pero el agente de IA no puede ver ni responder el mensaje porque solo vive encerrado en la terminal de una computadora.",
+    "en_que_segundo_lo_entendi": 14
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:28",
+      "termino": "evals",
+      "por_que": "Lo menciona en inglés y dice que son '12 mensajes de clientes con las herramientas que Miga debe usar', pero no queda claro en qué se diferencia de una prueba normal ni qué significa la palabra."
+    },
+    {
+      "t": "00:44",
+      "termino": "@app.post y vigila(m.hilo)",
+      "por_que": "Muestra código en pantalla y subraya `vigila(m.hilo)`. Explica qué es un 'hilo' abajo en letras chiquitas, pero no qué hace esa función `vigila` ni de dónde sale `Command(resume=...)` más abajo."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:00",
+      "que": "Arriba a la derecha dice '20 / 20', lo que indica que este es el último episodio de una serie de veinte videos."
+    },
+    {
+      "t": "00:30",
+      "que": "Habla de 'las herramientas que Miga debe usar' y luego en el minuto 00:58 se ve que usa una herramienta llamada `reembolsa`, suponiendo que yo ya sé cómo se programaron esas herramientas por dentro y cómo el agente sabe precios y disponibilidad de pasteles."
+    },
+    {
+      "t": "00:43",
+      "que": "Muestra unas líneas de código (`agente.invoke`, `Command(resume=...)`) asumiendo que ya conozco la librería o framework que están usando desde videos anteriores."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:56",
+      "quien": "Sofía (se menciona en el mensaje de Lucía diciendo que canceló con tres días y hay que devolverle su anticipo, sin más contexto, aunque se entiende que es otra clienta)."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al final (01:32), la puerta del servidor ya está abierta, el mensaje de WhatsApp de Memo logra entrar y el agente Miga le responde al celular confirmando que sí hay lugar para el viernes y dándole el precio del pastel."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:33",
+      "por_que": "Pasa de una animación muy clara de una puerta a una pantalla negra llena de código bash (`${PIPESTATUS[0]}`, `2>&1 | tail -1 | sed...`) durante 5 segundos. Es imposible leer ese código a esa velocidad si no sabes programar en terminal."
+    },
+    {
+      "t": "00:43",
+      "por_que": "De nuevo salta a código real en Python (`miga/api.py`). Apenas da tiempo de leer la definición de la primera función y la segunda función con `Command(resume=...)` pasa sin que la narradora explique cómo funciona esa pausa en el código."
+    },
+    {
+      "t": "01:04",
+      "por_que": "Dice 'así pasó en la corrida real' y muestra comandos `curl` larguísimos en la terminal en lugar de mostrar cómo se conecta realmente a WhatsApp, que era el ejemplo visual del principio y del final."
+    }
+  ],
+  "se_entiende_solo_0a10": 8
+}

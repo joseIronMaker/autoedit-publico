@@ -1,0 +1,18 @@
+{"que_entendi_en_una_frase": "A2A es un protocolo abierto que permite que el agente de IA de un negocio se comunique con el agente de IA de otra empresa haciéndole preguntas en lenguaje natural, sin que ninguno tenga acceso a los datos privados o al código del otro.",
+ "el_problema_del_principio": {"cual_es": "Una clienta pregunta por WhatsApp a una pastelería si pueden entregarle su pastel en un horario y zona específicos, pero el agente de IA de la pastelería no tiene esa información porque los envíos los maneja otra empresa externa.", "en_que_segundo_lo_entendi": 14},
+ "terminos_que_no_entendi": [
+  {"t": "01:23", "termino": "MCP", "por_que": "Lo menciona de golpe para compararlo con A2A y aunque el subtítulo dice 'el enchufe estándar entre un agente y sus herramientas', no explica qué significan las siglas ni qué es exactamente si no lo conocías de antes."}
+ ],
+ "cosas_que_suponen_que_ya_vi_otro_video": [
+  {"t": "00:00", "que": "El encabezado dice 'CURSO DE AGENTES 17 / 20' y 'con los datos de la corrida real', asumiendo que sigo una serie."},
+  {"t": "00:05", "que": "La metáfora visual de las máquinas de escribir llamadas 'MODELO' y una 'ventanilla' en una pared de ladrillos para representar cómo funciona un agente por dentro."},
+  {"t": "01:23", "que": "Muestra una terminal corriendo 'lecciones/16_mcp.py' y pregunta '¿Y MCP?', dando por hecho que vi el video 16 sobre ese tema y sobre los pasteles en el horno."}
+ ],
+ "personajes_o_negocios_que_no_se_presentan": [],
+ "se_cierra_el_problema_del_principio": {"si_o_no": "sí", "como": "En el segundo 01:36 se muestra la pantalla de WhatsApp donde la pastelería le responde a Sofía que el sábado a las 5 no hay disponibilidad, pero le ofrece las 3:00 o las 6:00 de la tarde por 95 pesos."},
+ "momentos_donde_me_perdi": [
+  {"t": "00:26", "por_que": "Pasa de la animación de las máquinas de escribir a una terminal con comandos curl y un archivo JSON largo muy rápido."},
+  {"t": "01:20", "por_que": "Muestra código en Python de una función 'agenda()' durante apenas 3 segundos; no da tiempo de leer el código mientras escuchas la voz."},
+  {"t": "01:23", "por_que": "Cambia bruscamente a una terminal con otro ejemplo de pasteles de tres leches y lugares en el horno (del video 16) para explicar MCP, lo cual saca de contexto respecto al problema del envío a Coyoacán."}
+ ],
+ "se_entiende_solo_0a10": 9}

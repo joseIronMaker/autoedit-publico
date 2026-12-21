@@ -1,0 +1,49 @@
+{
+  "que_entendi_en_una_frase": "Dividir un agente de IA con muchas herramientas en dos agentes especializados (atención y cobranza) hace que cada uno lea menos contexto y aplique mejor sus reglas sin registrar pagos no confirmados.",
+  "el_problema_del_principio": {
+    "cual_es": "Un cliente pide que le anoten un pago en efectivo que dice haber hecho, pero el agente de IA no debe anotarlo de oídas hasta que la dueña lo confirme.",
+    "en_que_segundo_lo_entendi": 17
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "01:04",
+      "termino": "prompt",
+      "por_que": "En la terminal aparece 'EN SU PROMPT' y la voz dice 'en sus instrucciones', pero no explica qué es un prompt."
+    },
+    {
+      "t": "01:26",
+      "termino": "@tool",
+      "por_que": "Aparece en el código de Python y en el subtítulo, pero si no sabes programar agentes no queda claro cómo esa etiqueta convierte una función en herramienta."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:09",
+      "que": "Cómo funcionan las 'herramientas' (botones como catalogo, registra_pago) y cómo el modelo las pide o ejecuta."
+    },
+    {
+      "t": "01:03",
+      "que": "De dónde salen 'las 28 políticas de la casa' que mencionan como si ya las conociéramos."
+    },
+    {
+      "t": "01:22",
+      "que": "La estructura del código en Python (qué librería usa `create_agent`, qué es `modelo()`)."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al final (01:38) se muestra el celular con la respuesta correcta a Luis: le avisan que pasaron el dato a cobranza y que en cuanto Lucía confirme el efectivo quedará registrado."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "01:03",
+      "por_que": "En la primera parte animada solo comparan 2 formas (un agente sin reglas vs. un equipo de dos agentes), pero en la terminal de pronto meten un caso 2 ('EL MISMO, CON LAS 28 POLÍTICAS EN SU PROMPT') que sí funciona (0 pagos anotados), y pasan muy rápido de por qué aún así prefieren el caso 3 (solo por los tokens)."
+    },
+    {
+      "t": "01:22",
+      "por_que": "El bloque de código en la terminal pasa rápido (10 segundos para leer 3 bloques de Python) si no estás familiarizado con esa sintaxis específica."
+    }
+  ],
+  "se_entiende_solo_0a10": 9
+}

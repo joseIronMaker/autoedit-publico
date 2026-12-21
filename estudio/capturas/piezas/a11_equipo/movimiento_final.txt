@@ -1,1 +1,1 @@
-estudio/capturas/piezas/a11_equipo/final.mp4: parados 13.7% | mediana 1.18 | primeros 3 s 4.29 | tramo parado máx 5.4 s
+estudio/capturas/piezas/a11_equipo/final.mp4: parados 20.9% | mediana 0.71 | primeros 3 s 1.84 | tramo parado máx 3.3 s

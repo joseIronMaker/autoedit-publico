@@ -1,0 +1,76 @@
+{
+ "que_entendi_en_una_frase": "Para que una IA no invente políticas de un negocio, se usa RAG para que busque en el documento de reglas, y funciona mejor si busca con la pregunta completa del cliente en vez de con una sola palabra.",
+ "el_problema_del_principio": {
+  "cual_es": "Un cliente pregunta por WhatsApp si le devuelven su dinero al cancelar con 30 horas, y la IA inventa una regla de 48 horas que es falsa porque nunca leyó las políticas reales de la pastelería.",
+  "en_que_segundo_lo_entendi": 21
+ },
+ "terminos_que_no_entendi": [
+  {
+   "t": "00:23",
+   "termino": "RAG / Retrieval-Augmented Generation",
+   "por_que": "Ponen la sigla en inglés en pantalla y dicen 'que busque antes de contestar', pero no explican qué significa literalmente 'generación aumentada por recuperación'."
+  },
+  {
+   "t": "00:46",
+   "termino": "contexto",
+   "por_que": "Dice 'y solo esos entran al contexto', sin explicar qué es el contexto de un modelo de IA."
+  },
+  {
+   "t": "00:49",
+   "termino": "la herramienta / @tool",
+   "por_que": "Habla de 'la herramienta' y en el código aparece '@tool(parse_docstring=True)', pero no explica qué es una herramienta en este sistema ni cómo el modelo decide usarla."
+  },
+  {
+   "t": "00:54",
+   "termino": "parecido 0.72 / 0.70 / 0.77",
+   "por_que": "Aparecen esos decimales en las tarjetas y dice 'qué tan cerca quedan los dos vectores', pero no explica la escala (¿de 0 a 1?) ni qué significa 'calculado aparte, con el mismo modelo'."
+  }
+ ],
+ "cosas_que_suponen_que_ya_vi_otro_video": [
+  {
+   "t": "00:00",
+   "que": "Arriba dice 'CURSO DE AGENTES 19 / 20', así que claramente es la penúltima clase de una serie."
+  },
+  {
+   "t": "00:24",
+   "que": "En la terminal usa un comando llamado 'ver lecciones/19_rag.py 21 28' que no es un comando estándar y no se explica."
+  },
+  {
+   "t": "00:48",
+   "que": "Da por hecho que ya sé cómo una IA llama a una función o 'herramienta' en Python usando decoradores como '@tool' y leyendo su docstring."
+  },
+  {
+   "t": "01:13",
+   "que": "En el código que corre en la terminal ya existe un agente configurado que sabe pedir búsquedas dos veces seguidas si la primera no le sirve, pero ese código del agente nunca se muestra en el video."
+  }
+ ],
+ "personajes_o_negocios_que_no_se_presentan": [
+  {
+   "t": "00:12",
+   "quien": "Lucía (la IA inventa 'le pregunto a Lucía', no sé si es un personaje real del curso o parte de la alucinación)."
+  },
+  {
+   "t": "00:56",
+   "quien": "Rayo Envíos (aparece en la regla 13 y en los cajones como '17 Rayo espera', parece otra empresa o servicio del universo del curso que no presentan)."
+  }
+ ],
+ "se_cierra_el_problema_del_principio": {
+  "si_o_no": "sí",
+  "como": "Al final (01:36), el WhatsApp de la pastelería responde a la pregunta de las 30 horas con el dato real de la regla 10: que entre 24 y 48 horas sí se devuelve la mitad del anticipo en un vale válido por 60 días."
+ },
+ "momentos_donde_me_perdi": [
+  {
+   "t": "00:28",
+   "por_que": "El código de Python `if p[:1].isdigit()` pasa muy rápido; el subtítulo dice que parte el texto en cada renglón vacío, pero no explica esa condición extra de los dígitos."
+  },
+  {
+   "t": "00:47",
+   "por_que": "Muestra dos funciones (`trae` y `busca`) una tras otra en el código y no queda claro de inmediato por qué hacen falta dos funciones si una solo llama a la otra."
+  },
+  {
+   "t": "01:18",
+   "por_que": "En la corrida real de 'BUSCANDO CON UNA PALABRA', el sistema busca primero 'cancelacion' y luego solito vuelve a buscar 'anticipo'. En la animación del minuto 00:52 solo habían mostrado que buscaba 'cancelación' y fallaba, no explicaron que el agente podía reintentar por su cuenta."
+  }
+ ],
+ "se_entiende_solo_0a10": 8
+}

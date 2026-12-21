@@ -1,12 +1,15 @@
-Esta herramienta no está en el código de Capi.
-Vive en otro programa. Y Capi la usa igual.
-Hasta ahora, cada herramienta era una función dentro del mismo programa que el agente. Eso tiene un límite: si otro agente la quiere, hay que copiarla. Y si está en otro lenguaje, reescribirla.
-MCP resuelve eso. Es un protocolo abierto, que publicó Anthropic: un enchufe estándar entre agentes y herramientas.
-De un lado, un servidor. Este mide dieciocho renglones: dos funciones normales, y una línea que las publica.
-Del otro, un cliente. A Capi solo se le dice dónde está el servidor. Y al conectarse, pregunta: ¿qué ofreces?
-El servidor contesta con la lista: el nombre de cada herramienta, su descripción, y sus parámetros. Sí: las mismas tres cosas de la clase tres.
-Y con eso, Capi ya las puede usar. Pide quiénes van. Pide armar los equipos. Las dos corrieron en el otro programa.
-¿Qué ganas? Que la herramienta se escribe una sola vez. Ese mismo servidor lo puede usar Capi, o cualquier otro agente que hable MCP, sin tocarle una línea.
-¿Y qué arriesgas? Que estás metiendo a tu agente descripciones y código de alguien más. Un servidor que no escribiste se revisa como cualquier dependencia.
-MCP no hace más listo a tu agente.
-Le da un enchufe.
+¿Qué pasteles tienen para veinte personas? ¿Queda lugar el viernes?
+Se lo preguntan al agente de la tienda en línea de la pastelería.
+Pero el catálogo y la agenda del horno son herramientas de Miga, el agente del WhatsApp. Viven en su programa.
+Podrías copiarlas, y mantener dos copias. Y si la tienda está en otro lenguaje, reescribirlas.
+Para eso existe MCP: un protocolo abierto, que publicó Anthropic. Un enchufe estándar entre agentes y herramientas.
+De un lado, un servidor. Este archivo toma las mismas dos funciones de Miga, y las publica.
+Del otro, el agente de la tienda. Solo sabe dónde está el servidor. Y al conectarse, le pregunta: ¿qué ofreces?
+El servidor le da su lista: el nombre de cada herramienta, su descripción y sus parámetros.
+Con la pregunta del cliente, la tienda pide las dos de una vez. Viajan por el cable, y corren en el servidor, no en la tienda.
+Regresa el catálogo, y que el viernes quedan dos lugares de seis.
+Así pasó en la corrida real: dos herramientas, dos llamadas de una vez, y la respuesta: tres leches en seiscientos noventa, chocolate en setecientos veinte, zanahoria con nuez en setecientos ochenta.
+Y esto es todo lo que la tienda sabe del servidor: cómo arrancarlo. Podría estar en otra máquina.
+¿Qué ganas? La herramienta se escribe una vez, y la usa cualquier agente que hable MCP.
+¿Qué arriesgas? Le metes a tu agente descripciones y código de alguien más. Un servidor ajeno se revisa como cualquier dependencia.
+MCP no hace más listo a tu agente. Le da un enchufe.
