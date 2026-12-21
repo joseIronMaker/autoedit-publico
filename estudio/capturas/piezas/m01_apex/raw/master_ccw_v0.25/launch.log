@@ -1,0 +1,1020 @@
+[INFO] [launch]: All log files can be found below /home/josec/.ros/log/2026-12-07-12-48-12-948257-jose-88062
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [88095]
+[INFO] [robot_state_publisher-2]: process started with pid [88097]
+[INFO] [create-3]: process started with pid [88098]
+[INFO] [parameter_bridge-4]: process started with pid [88101]
+[INFO] [python-5]: process started with pid [88103]
+[create-3] [INFO] [1796669293.202051953] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[robot_state_publisher-2] [INFO] [1796669293.222556085] [robot_state_publisher]: Robot initialized
+[python-5] [INFO] [1796669293.660397491] [actuator_model]: actuador: retardo 80 ms, τv 0.15 s, τδ 0.06 s, sesgo 0.020 rad, asimetría 0.08
+[create-3] [INFO] [1796669293.917354080] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 88098]
+[parameter_bridge-4] [INFO] [1796669294.248404377] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.249708603] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/apex/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.251847112] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ascamera_hp60c/camera_publisher/rgb0/image (gz.msgs.Image) -> /ascamera_hp60c/camera_publisher/rgb0/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.254443230] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ascamera_hp60c/camera_publisher/rgb0/camera_info (gz.msgs.CameraInfo) -> /ascamera_hp60c/camera_publisher/rgb0/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.256701876] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.258682291] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu/data_raw (gz.msgs.IMU) -> /imu/data_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.259710680] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/apex/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.260543682] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/apex/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.266506859] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/apex/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796669294.268879761] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/apex/ground_truth (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="apex"]/link[@name="base_footprint"]/sensor[@name="hp60c_rgb"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="apex"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="apex"]/link[@name="base_footprint"]/sensor[@name="c1_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[gz-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[parameter_bridge-4] [INFO] [1796669296.959907063] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[INFO] [lane_metrics.py-6]: process started with pid [88845]
+[INFO] [image_subscriber-7]: process started with pid [88846]
+[INFO] [master-8]: process started with pid [88847]
+[master-8] [INFO] [1796669299.326055272] [master_control]: Master v2: kp_cte=1.70 kp_head=0.35 kff=0.00 speed=0.25 bias=0.000
+[image_subscriber-7] [INFO] [1796669300.405740928] [line_detection]: Frame size: 480x640 -> processing at 240x320
+[image_subscriber-7] [INFO] [1796669300.442003248] [line_detection]: [FPS]: 22 
+[image_subscriber-7] [INFO] [1796669300.701563671] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669300.896927206] [line_detection]: [FPS]: 69 
+[lane_metrics.py-6] [INFO] [1796669300.994887006] [lane_metrics]: pista 53.62 m | sentido CCW | carril right (d_ref=-0.20 m) | umbral parcial 0.098 m, total 0.302 m | salida -> /home/josec/tiktok/autoedit-publico/estudio/capturas/piezas/m01_apex/raw/master_ccw_v0.25
+[image_subscriber-7] [INFO] [1796669302.039457206] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669302.273001680] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669303.043736342] [line_detection]: [FPS]: 54 
+[image_subscriber-7] [INFO] [1796669304.098437031] [line_detection]: [FPS]: 93 
+[image_subscriber-7] [INFO] [1796669304.527852333] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669304.803297028] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669305.087374927] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669305.308078898] [line_detection]: [FPS]: 18 
+[image_subscriber-7] [INFO] [1796669305.829948818] [line_detection]: [FPS]: 38 
+[image_subscriber-7] [INFO] [1796669307.302559728] [line_detection]: [FPS]: 97 
+[image_subscriber-7] [INFO] [1796669309.000167443] [line_detection]: [FPS]: 31 
+[image_subscriber-7] [INFO] [1796669309.330441145] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669310.352318871] [line_detection]: [FPS]: 106 
+[image_subscriber-7] [INFO] [1796669310.590868066] [line_detection]: [FPS]: 50 
+[image_subscriber-7] [INFO] [1796669311.627764480] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669312.238723358] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669312.794492421] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669313.783534754] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669314.281039505] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669314.555636996] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669314.780782679] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669315.148380164] [line_detection]: [FPS]: 36 
+[image_subscriber-7] [INFO] [1796669316.020635290] [line_detection]: [FPS]: 79 
+[image_subscriber-7] [INFO] [1796669316.946111637] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669318.554133816] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669320.418565682] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669321.436954469] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=33 R_bot=272
+[master-8] [INFO] [1796669321.438394871] [master_control]: [CTRL] cte=0.01(w0.65) head=0.03(w1.15) curv=-0.02(w0.90) -> az=0.014 vx=0.196 conf=0.6 state=3
+[image_subscriber-7] [INFO] [1796669321.442466921] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669322.075654198] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669322.198268982] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669322.498403259] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669322.792913539] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669323.277411305] [line_detection]: [FPS]: 50 
+[image_subscriber-7] [INFO] [1796669324.174542883] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669324.928135684] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669325.377123410] [line_detection]: [FPS]: 112 
+[image_subscriber-7] [INFO] [1796669325.989090099] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669326.605059008] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669327.963653396] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669328.217481421] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669328.448673599] [line_detection]: [FPS]: 51 
+[image_subscriber-7] [INFO] [1796669328.984840856] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669329.273886074] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669329.633669729] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669330.726743454] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669331.768952543] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669331.974751577] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669333.090434387] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669333.605826054] [line_detection]: [FPS]: 56 
+[image_subscriber-7] [INFO] [1796669333.833974483] [line_detection]: [FPS]: 105 
+[image_subscriber-7] [INFO] [1796669334.339810024] [line_detection]: [FPS]: 29 
+[image_subscriber-7] [INFO] [1796669335.522857493] [line_detection]: [FPS]: 26 
+[image_subscriber-7] [INFO] [1796669334.168492377] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669334.471173353] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669334.695270485] [line_detection]: [FPS]: 145 
+[image_subscriber-7] [INFO] [1796669335.282123942] [line_detection]: [FPS]: 38 
+[image_subscriber-7] [INFO] [1796669335.723702433] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669336.316300851] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=60 R_bot=298
+[master-8] [INFO] [1796669336.317248582] [master_control]: [CTRL] cte=-0.21(w0.65) head=0.11(w1.15) curv=0.07(w0.90) -> az=-0.101 vx=0.189 conf=0.6 state=3
+[image_subscriber-7] [INFO] [1796669336.330379180] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669337.538224745] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669337.867310552] [line_detection]: [FPS]: 66 
+[image_subscriber-7] [INFO] [1796669338.174799335] [line_detection]: [FPS]: 44 
+[image_subscriber-7] [INFO] [1796669339.016057058] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669339.558363158] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669339.855300210] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669340.040658442] [line_detection]: [FPS]: 66 
+[image_subscriber-7] [INFO] [1796669340.312648685] [line_detection]: [FPS]: 91 
+[image_subscriber-7] [INFO] [1796669340.567580029] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669340.790360588] [line_detection]: [FPS]: 30 
+[image_subscriber-7] [INFO] [1796669341.125549458] [line_detection]: [FPS]: 35 
+[image_subscriber-7] [INFO] [1796669341.290694208] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669343.014230522] [line_detection]: [FPS]: 41 
+[image_subscriber-7] [INFO] [1796669343.597823380] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669344.142524728] [line_detection]: [FPS]: 86 
+[image_subscriber-7] [INFO] [1796669344.602981671] [line_detection]: [FPS]: 101 
+[image_subscriber-7] [INFO] [1796669345.800611512] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669347.740005111] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669348.577462583] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669349.206573450] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669350.089616765] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669350.587455938] [line_detection]: [FPS]: 26 
+[image_subscriber-7] [INFO] [1796669350.931118829] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669351.784111265] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669351.937791478] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669352.289391940] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669352.479285545] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669352.729504786] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669353.228136230] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669353.772041216] [line_detection]: [DIAG] L_pts=696 R_pts=138 L_ok=1 R_ok=0 L_bot=86 R_bot=325
+[master-8] [INFO] [1796669353.772724954] [master_control]: [CTRL] cte=-0.35(w0.65) head=0.09(w1.15) curv=-0.01(w0.90) -> az=-0.297 vx=0.198 conf=0.9 state=3
+[image_subscriber-7] [INFO] [1796669353.783110211] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669354.617589103] [line_detection]: [FPS]: 62 
+[image_subscriber-7] [INFO] [1796669354.835401629] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669355.116384437] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669355.637063494] [line_detection]: [FPS]: 56 
+[image_subscriber-7] [INFO] [1796669356.334152712] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669356.980265832] [line_detection]: [FPS]: 25 
+[image_subscriber-7] [INFO] [1796669357.469867012] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669358.297244845] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669358.491153058] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669359.286164584] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669360.018541919] [line_detection]: [FPS]: 86 
+[image_subscriber-7] [INFO] [1796669360.540530284] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669361.355186910] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669362.170049685] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669362.869453793] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669363.133943590] [line_detection]: [FPS]: 125 
+[image_subscriber-7] [INFO] [1796669363.624032449] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669364.246722668] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669364.492077174] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669365.030059778] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669365.767337321] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669364.966470831] [line_detection]: [FPS]: 112 
+[image_subscriber-7] [INFO] [1796669365.291145163] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669367.349735665] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669367.656214678] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669367.813338812] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669368.168025175] [line_detection]: [FPS]: 46 
+[image_subscriber-7] [INFO] [1796669368.423636224] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669368.900654512] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669369.423521433] [line_detection]: [DIAG] L_pts=696 R_pts=0 L_ok=1 R_ok=0 L_bot=71 R_bot=281
+[master-8] [INFO] [1796669369.424246029] [master_control]: [CTRL] cte=-0.26(w0.55) head=-0.33(w1.50) curv=-0.11(w1.00) -> az=-0.248 vx=0.226 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669369.428884736] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669369.732868892] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669370.015231685] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669370.176887008] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669370.768224573] [line_detection]: [FPS]: 151 
+[image_subscriber-7] [INFO] [1796669370.940743752] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669371.240689594] [line_detection]: [FPS]: 147 
+[image_subscriber-7] [INFO] [1796669371.658163138] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669371.974459292] [line_detection]: [FPS]: 168 
+[image_subscriber-7] [INFO] [1796669372.969106959] [line_detection]: [FPS]: 144 
+[image_subscriber-7] [INFO] [1796669373.606302472] [line_detection]: [FPS]: 94 
+[image_subscriber-7] [INFO] [1796669374.984501794] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669375.697810995] [line_detection]: [FPS]: 138 
+[image_subscriber-7] [INFO] [1796669376.020831107] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669376.743322649] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669378.305342584] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669379.124020657] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669379.655653240] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669380.514164571] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669381.025941507] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669381.887226934] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669382.782356588] [line_detection]: [FPS]: 143 
+[image_subscriber-7] [INFO] [1796669383.038757033] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669383.224257595] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669383.503941331] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669384.707737172] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669385.453859987] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669385.974827462] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669386.266754913] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669386.452528497] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669387.549171706] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=8 R_bot=234
+[master-8] [INFO] [1796669387.549794928] [master_control]: [CTRL] cte=0.39(w0.55) head=0.05(w1.50) curv=0.03(w1.00) -> az=0.234 vx=0.244 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669387.554632340] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669387.821542527] [line_detection]: [FPS]: 125 
+[image_subscriber-7] [INFO] [1796669388.113170552] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669388.362049400] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669388.557035671] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669388.879857326] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669389.909314750] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669390.105189993] [line_detection]: [FPS]: 121 
+[image_subscriber-7] [INFO] [1796669391.138670093] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669391.613408936] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669392.391939175] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669393.862618898] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669394.137862730] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669394.280172555] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669394.570926678] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669394.878257193] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669395.032639911] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669395.604881397] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669395.766443082] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669396.318439856] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669397.063946928] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669395.545547708] [line_detection]: [FPS]: 105 
+[image_subscriber-7] [INFO] [1796669396.246619552] [line_detection]: [FPS]: 131 
+[image_subscriber-7] [INFO] [1796669396.405593896] [line_detection]: [FPS]: 74 
+[image_subscriber-7] [INFO] [1796669397.434414068] [line_detection]: [FPS]: 124 
+[image_subscriber-7] [INFO] [1796669397.729743174] [line_detection]: [FPS]: 40 
+[image_subscriber-7] [INFO] [1796669398.580048362] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669398.857538817] [line_detection]: [FPS]: 142 
+[image_subscriber-7] [INFO] [1796669399.148441001] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669399.331313798] [line_detection]: [FPS]: 66 
+[image_subscriber-7] [INFO] [1796669400.040515448] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=36 R_bot=233
+[master-8] [INFO] [1796669400.043718147] [master_control]: [CTRL] cte=0.37(w0.55) head=0.26(w1.50) curv=0.03(w1.00) -> az=0.286 vx=0.243 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669400.047773257] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669401.285006215] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669401.543026642] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669401.815900944] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669402.014962346] [line_detection]: [FPS]: 115 
+[image_subscriber-7] [INFO] [1796669402.260278172] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669402.560653609] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669403.269202011] [line_detection]: [FPS]: 93 
+[image_subscriber-7] [INFO] [1796669403.499284419] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669404.003186425] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669404.220509780] [line_detection]: [FPS]: 27 
+[image_subscriber-7] [INFO] [1796669404.954849432] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669405.392523792] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669405.653866570] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669405.885266068] [line_detection]: [FPS]: 54 
+[image_subscriber-7] [INFO] [1796669406.319969684] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669406.567983729] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669407.480691457] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669407.760056973] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669408.019481588] [line_detection]: [FPS]: 85 
+[image_subscriber-7] [INFO] [1796669408.435375550] [line_detection]: [FPS]: 93 
+[image_subscriber-7] [INFO] [1796669408.889637364] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669409.169158832] [line_detection]: [FPS]: 37 
+[image_subscriber-7] [INFO] [1796669409.442215415] [line_detection]: [FPS]: 97 
+[image_subscriber-7] [INFO] [1796669409.893646143] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669410.336165864] [line_detection]: [FPS]: 91 
+[image_subscriber-7] [INFO] [1796669410.590014883] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669411.354427586] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669411.841672105] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669412.322104943] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669412.570707852] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=70 R_bot=311
+[master-8] [INFO] [1796669412.571890663] [master_control]: [CTRL] cte=-0.27(w1.00) head=0.17(w1.00) curv=0.04(w1.00) -> az=-0.397 vx=0.242 conf=1.0 state=0
+[image_subscriber-7] [INFO] [1796669412.575236020] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669413.012509141] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669413.548807260] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669413.737054302] [line_detection]: [FPS]: 135 
+[image_subscriber-7] [INFO] [1796669413.998345457] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669414.470468595] [line_detection]: [FPS]: 93 
+[image_subscriber-7] [INFO] [1796669415.430354221] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669416.067478692] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669416.205124959] [line_detection]: [FPS]: 150 
+[image_subscriber-7] [INFO] [1796669416.726796385] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669417.152169482] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669417.559849451] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669418.177470290] [line_detection]: [FPS]: 140 
+[image_subscriber-7] [INFO] [1796669418.305821587] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669418.579295157] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669418.974758788] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669419.656857224] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669420.752152936] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669420.974749233] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669421.237715886] [line_detection]: [FPS]: 158 
+[image_subscriber-7] [INFO] [1796669421.623757799] [line_detection]: [FPS]: 94 
+[image_subscriber-7] [INFO] [1796669421.867108534] [line_detection]: [FPS]: 151 
+[image_subscriber-7] [INFO] [1796669422.597726688] [line_detection]: [FPS]: 137 
+[image_subscriber-7] [INFO] [1796669422.835626855] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669423.234433199] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669423.468132538] [line_detection]: [FPS]: 131 
+[image_subscriber-7] [INFO] [1796669423.623462162] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669424.217110934] [line_detection]: [FPS]: 26 
+[image_subscriber-7] [INFO] [1796669424.395225239] [line_detection]: [FPS]: 143 
+[image_subscriber-7] [INFO] [1796669424.758012483] [line_detection]: [FPS]: 93 
+[image_subscriber-7] [INFO] [1796669424.975043582] [line_detection]: [DIAG] L_pts=696 R_pts=312 L_ok=1 R_ok=1 L_bot=82 R_bot=324
+[master-8] [INFO] [1796669424.976702111] [master_control]: [CTRL] cte=-0.33(w0.65) head=0.14(w1.15) curv=0.05(w0.90) -> az=-0.219 vx=0.192 conf=0.7 state=3
+[image_subscriber-7] [INFO] [1796669424.981658184] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669425.583212153] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669425.802988928] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669426.149302737] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669426.361511369] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669426.520111106] [line_detection]: [FPS]: 164 
+[image_subscriber-7] [INFO] [1796669426.746525511] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669427.145869159] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669427.335628191] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669425.608838501] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669426.027720515] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669426.187125856] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669426.402728588] [line_detection]: [FPS]: 137 
+[image_subscriber-7] [INFO] [1796669427.044124804] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669427.285851976] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669427.454094826] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669427.922014202] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669428.638161753] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669429.461709779] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669429.642475036] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669429.812925246] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669430.234705778] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669430.638803599] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669430.836261285] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669431.236285298] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669431.429618888] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669431.575397863] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669431.842203540] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669432.015857098] [line_detection]: [FPS]: 174 
+[image_subscriber-7] [INFO] [1796669432.606635693] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669432.761814663] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=54 R_bot=214
+[master-8] [INFO] [1796669432.763737612] [master_control]: [CTRL] cte=0.59(w0.55) head=0.33(w1.50) curv=0.08(w1.00) -> az=0.435 vx=0.234 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669432.766124105] [line_detection]: [FPS]: 137 
+[image_subscriber-7] [INFO] [1796669432.994417566] [line_detection]: [FPS]: 167 
+[image_subscriber-7] [INFO] [1796669433.339871765] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669433.562759050] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669433.932967916] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669434.160175405] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669434.742359582] [line_detection]: [FPS]: 41 
+[image_subscriber-7] [INFO] [1796669434.848077900] [line_detection]: [FPS]: 149 
+[image_subscriber-7] [INFO] [1796669435.362890303] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669435.461174203] [line_detection]: [FPS]: 142 
+[image_subscriber-7] [INFO] [1796669435.952104642] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669436.510824094] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669436.646065324] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669436.883539177] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669437.099043596] [line_detection]: [FPS]: 139 
+[image_subscriber-7] [INFO] [1796669437.226744353] [line_detection]: [FPS]: 163 
+[image_subscriber-7] [INFO] [1796669438.072152434] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669438.179670592] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669438.642698570] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669438.756380717] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669439.331267171] [line_detection]: [FPS]: 148 
+[image_subscriber-7] [INFO] [1796669439.549642688] [line_detection]: [FPS]: 105 
+[image_subscriber-7] [INFO] [1796669440.125267398] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669440.352633144] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669440.722656022] [line_detection]: [FPS]: 139 
+[image_subscriber-7] [INFO] [1796669440.988102262] [line_detection]: [FPS]: 148 
+[image_subscriber-7] [INFO] [1796669441.135321293] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669441.932908808] [line_detection]: [FPS]: 142 
+[image_subscriber-7] [INFO] [1796669442.123816652] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669443.769595182] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669443.943539931] [line_detection]: [DIAG] L_pts=696 R_pts=0 L_ok=1 R_ok=0 L_bot=82 R_bot=309
+[master-8] [INFO] [1796669443.944120237] [master_control]: [CTRL] cte=-0.44(w0.55) head=0.03(w1.50) curv=-0.01(w1.00) -> az=-0.235 vx=0.247 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669443.947537497] [line_detection]: [FPS]: 151 
+[image_subscriber-7] [INFO] [1796669444.165327809] [line_detection]: [FPS]: 112 
+[image_subscriber-7] [INFO] [1796669444.404439114] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669444.558255806] [line_detection]: [FPS]: 147 
+[image_subscriber-7] [INFO] [1796669445.003397177] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669445.161709645] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669445.540054298] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669445.770194691] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669446.128509218] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669446.379446484] [line_detection]: [FPS]: 115 
+[image_subscriber-7] [INFO] [1796669446.583837065] [line_detection]: [FPS]: 145 
+[image_subscriber-7] [INFO] [1796669446.735976418] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669447.005455408] [line_detection]: [FPS]: 126 
+[image_subscriber-7] [INFO] [1796669447.209007637] [line_detection]: [FPS]: 152 
+[image_subscriber-7] [INFO] [1796669447.365745992] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669448.410220582] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669448.560576388] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669448.758389040] [line_detection]: [FPS]: 138 
+[image_subscriber-7] [INFO] [1796669448.998220762] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669449.163960210] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669449.943280693] [line_detection]: [FPS]: 136 
+[image_subscriber-7] [INFO] [1796669450.104060858] [line_detection]: [FPS]: 137 
+[image_subscriber-7] [INFO] [1796669450.350959340] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669450.715478509] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669451.188292887] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669451.841396773] [line_detection]: [FPS]: 91 
+[image_subscriber-7] [INFO] [1796669452.250716663] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669452.458620766] [line_detection]: [FPS]: 143 
+[image_subscriber-7] [INFO] [1796669452.642428124] [line_detection]: [FPS]: 56 
+[image_subscriber-7] [INFO] [1796669453.043476310] [line_detection]: [FPS]: 132 
+[image_subscriber-7] [INFO] [1796669453.195818571] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=54 R_bot=291
+[master-8] [INFO] [1796669453.196409619] [master_control]: [CTRL] cte=-0.08(w0.65) head=-0.01(w1.15) curv=-0.01(w0.90) -> az=-0.068 vx=0.199 conf=0.8 state=3
+[image_subscriber-7] [INFO] [1796669453.204234831] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669453.441807553] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669453.567522935] [line_detection]: [FPS]: 125 
+[image_subscriber-7] [INFO] [1796669454.020797060] [line_detection]: [FPS]: 86 
+[image_subscriber-7] [INFO] [1796669454.159332460] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669454.395147966] [line_detection]: [FPS]: 91 
+[image_subscriber-7] [INFO] [1796669454.748521994] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669455.231610247] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669455.585792817] [line_detection]: [FPS]: 139 
+[image_subscriber-7] [INFO] [1796669455.801844094] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669456.189235882] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669456.424289425] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669456.554938874] [line_detection]: [FPS]: 146 
+[image_subscriber-7] [INFO] [1796669457.385080938] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669457.517157802] [line_detection]: [FPS]: 79 
+[image_subscriber-7] [INFO] [1796669457.719319984] [line_detection]: [FPS]: 131 
+[image_subscriber-7] [INFO] [1796669457.944064595] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669458.051339926] [line_detection]: [FPS]: 140 
+[image_subscriber-7] [INFO] [1796669456.482675816] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669456.841715733] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669457.071838041] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669457.383800240] [line_detection]: [FPS]: 162 
+[image_subscriber-7] [INFO] [1796669458.154643465] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669458.377254440] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669458.503390898] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669459.084605282] [line_detection]: [FPS]: 132 
+[image_subscriber-7] [INFO] [1796669459.643285665] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669459.879488662] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669460.027251038] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669460.222670806] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669460.440576081] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=24 R_bot=260
+[master-8] [INFO] [1796669460.441348128] [master_control]: [CTRL] cte=0.13(w1.00) head=0.04(w1.00) curv=-0.00(w1.00) -> az=0.243 vx=0.250 conf=1.0 state=0
+[image_subscriber-7] [INFO] [1796669460.444665196] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669460.780385486] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669461.318290254] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669461.699949805] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669461.890438552] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669462.246629661] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669462.657271181] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669463.014860594] [line_detection]: [FPS]: 115 
+[image_subscriber-7] [INFO] [1796669463.124834456] [line_detection]: [FPS]: 115 
+[image_subscriber-7] [INFO] [1796669464.114128746] [line_detection]: [FPS]: 151 
+[image_subscriber-7] [INFO] [1796669464.702028435] [line_detection]: [FPS]: 131 
+[image_subscriber-7] [INFO] [1796669465.258803995] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669465.406662801] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669465.610678942] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669465.848912519] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669465.990148560] [line_detection]: [FPS]: 167 
+[image_subscriber-7] [INFO] [1796669466.602681415] [line_detection]: [FPS]: 97 
+[image_subscriber-7] [INFO] [1796669466.819417600] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669467.179485119] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669467.393310369] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669467.562801686] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669468.816158870] [line_detection]: [FPS]: 101 
+[image_subscriber-7] [INFO] [1796669469.293848943] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669469.735796528] [line_detection]: [FPS]: 142 
+[image_subscriber-7] [INFO] [1796669470.003281945] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669470.631374801] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669470.791379314] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669471.696710174] [line_detection]: [FPS]: 97 
+[image_subscriber-7] [INFO] [1796669471.822126744] [line_detection]: [FPS]: 138 
+[image_subscriber-7] [INFO] [1796669472.327360680] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669472.452979634] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=33 R_bot=272
+[master-8] [INFO] [1796669472.455315314] [master_control]: [CTRL] cte=0.04(w0.65) head=0.05(w1.15) curv=0.01(w0.90) -> az=0.045 vx=0.198 conf=0.7 state=3
+[image_subscriber-7] [INFO] [1796669472.459851275] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669472.725920179] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669472.971765810] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669473.353572500] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669473.592215032] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669474.207946769] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669474.329808108] [line_detection]: [FPS]: 94 
+[image_subscriber-7] [INFO] [1796669475.921067872] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669476.342070995] [line_detection]: [FPS]: 27 
+[image_subscriber-7] [INFO] [1796669476.578266096] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669476.960760247] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669477.932887575] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669479.031048481] [line_detection]: [FPS]: 121 
+[image_subscriber-7] [INFO] [1796669479.319745696] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669479.445913644] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669479.915916654] [line_detection]: [FPS]: 54 
+[image_subscriber-7] [INFO] [1796669480.118660461] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669481.232891947] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669482.160710798] [line_detection]: [FPS]: 62 
+[image_subscriber-7] [INFO] [1796669483.519891413] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669483.751942459] [line_detection]: [FPS]: 41 
+[image_subscriber-7] [INFO] [1796669484.336866471] [line_detection]: [FPS]: 36 
+[image_subscriber-7] [INFO] [1796669485.230475835] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669485.853000402] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669486.083060145] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669486.257719925] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669486.488087236] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669486.730919507] [line_detection]: [FPS]: 154 
+[image_subscriber-7] [INFO] [1796669487.343406601] [line_detection]: [FPS]: 86 
+[image_subscriber-7] [INFO] [1796669487.737633684] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669487.985206753] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=37 R_bot=234
+[master-8] [INFO] [1796669487.985960662] [master_control]: [CTRL] cte=0.34(w0.55) head=0.29(w1.50) curv=0.04(w1.00) -> az=0.276 vx=0.241 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669487.991195840] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669488.154173473] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669486.964930099] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669488.428560734] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669490.460635836] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669490.581749030] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669490.812130780] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669491.050018033] [line_detection]: [FPS]: 121 
+[image_subscriber-7] [INFO] [1796669491.662057442] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669492.416959626] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669492.673284719] [line_detection]: [FPS]: 29 
+[image_subscriber-7] [INFO] [1796669493.037797221] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669493.262258311] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669493.625321455] [line_detection]: [FPS]: 143 
+[image_subscriber-7] [INFO] [1796669494.070354662] [line_detection]: [FPS]: 131 
+[image_subscriber-7] [INFO] [1796669494.203607733] [line_detection]: [FPS]: 135 
+[image_subscriber-7] [INFO] [1796669494.575383125] [line_detection]: [FPS]: 66 
+[image_subscriber-7] [INFO] [1796669494.769363663] [line_detection]: [FPS]: 115 
+[image_subscriber-7] [INFO] [1796669495.346640427] [line_detection]: [FPS]: 85 
+[image_subscriber-7] [INFO] [1796669495.695415452] [line_detection]: [FPS]: 159 
+[image_subscriber-7] [INFO] [1796669495.929628068] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669496.136899616] [line_detection]: [FPS]: 149 
+[image_subscriber-7] [INFO] [1796669497.426110927] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669498.014690691] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669498.433137726] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669498.864461063] [line_detection]: [FPS]: 112 
+[image_subscriber-7] [INFO] [1796669499.652667786] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669500.094934054] [line_detection]: [FPS]: 142 
+[image_subscriber-7] [INFO] [1796669500.460859873] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669500.819249529] [line_detection]: [FPS]: 94 
+[image_subscriber-7] [INFO] [1796669501.031094451] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=45 R_bot=284
+[master-8] [INFO] [1796669501.033460805] [master_control]: [CTRL] cte=-0.07(w0.55) head=0.23(w1.50) curv=0.04(w1.00) -> az=0.032 vx=0.241 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669501.038753054] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669501.424941218] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669502.039429579] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669502.267221867] [line_detection]: [FPS]: 42 
+[image_subscriber-7] [INFO] [1796669502.622623074] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669503.010792825] [line_detection]: [FPS]: 144 
+[image_subscriber-7] [INFO] [1796669503.489187685] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669504.129735655] [line_detection]: [FPS]: 149 
+[image_subscriber-7] [INFO] [1796669505.939166651] [line_detection]: [FPS]: 134 
+[image_subscriber-7] [INFO] [1796669506.794150499] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669507.059550071] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669507.293809106] [line_detection]: [FPS]: 137 
+[image_subscriber-7] [INFO] [1796669507.967060658] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669508.119933702] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669508.365679535] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669509.736383850] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669510.709554744] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669510.903069236] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669511.326227303] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669511.560124100] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669512.265710229] [line_detection]: [FPS]: 26 
+[image_subscriber-7] [INFO] [1796669512.485594855] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669512.627252692] [line_detection]: [FPS]: 106 
+[image_subscriber-7] [INFO] [1796669513.157149353] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669513.292208034] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669513.797750395] [line_detection]: [FPS]: 41 
+[image_subscriber-7] [INFO] [1796669513.915758502] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669514.167971779] [line_detection]: [FPS]: 158 
+[image_subscriber-7] [INFO] [1796669514.783403977] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669515.011979593] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669515.384649216] [line_detection]: [DIAG] L_pts=696 R_pts=0 L_ok=1 R_ok=0 L_bot=95 R_bot=314
+[master-8] [INFO] [1796669515.385482909] [master_control]: [CTRL] cte=-0.44(w0.55) head=0.04(w1.50) curv=-0.01(w1.00) -> az=-0.234 vx=0.248 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669515.389368244] [line_detection]: [FPS]: 126 
+[image_subscriber-7] [INFO] [1796669515.758139746] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669516.154354563] [line_detection]: [FPS]: 147 
+[image_subscriber-7] [INFO] [1796669516.642888071] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669517.000071953] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669517.238531618] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669517.372617294] [line_detection]: [FPS]: 106 
+[image_subscriber-7] [INFO] [1796669517.615619618] [line_detection]: [FPS]: 145 
+[image_subscriber-7] [INFO] [1796669517.847580658] [line_detection]: [FPS]: 161 
+[image_subscriber-7] [INFO] [1796669517.984371457] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669517.026977978] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669517.386635186] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669517.775325417] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669518.158778571] [line_detection]: [FPS]: 145 
+[image_subscriber-7] [INFO] [1796669518.320468416] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669519.071002026] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669519.285057784] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669519.452728900] [line_detection]: [FPS]: 121 
+[image_subscriber-7] [INFO] [1796669519.631609500] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669519.860477032] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669520.009710272] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669520.573357262] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669521.035244857] [line_detection]: [FPS]: 37 
+[image_subscriber-7] [INFO] [1796669521.195357743] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669521.420177688] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669521.566438696] [line_detection]: [FPS]: 124 
+[image_subscriber-7] [INFO] [1796669521.808259395] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669522.004238953] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669522.171309841] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669522.623213817] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669522.765043712] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=21 R_bot=262
+[master-8] [INFO] [1796669522.765854640] [master_control]: [CTRL] cte=0.16(w0.65) head=0.06(w1.15) curv=0.03(w0.90) -> az=0.131 vx=0.194 conf=0.6 state=3
+[image_subscriber-7] [INFO] [1796669522.768613177] [line_detection]: [FPS]: 157 
+[image_subscriber-7] [INFO] [1796669523.395689511] [line_detection]: [FPS]: 156 
+[image_subscriber-7] [INFO] [1796669523.820502445] [line_detection]: [FPS]: 131 
+[image_subscriber-7] [INFO] [1796669523.976406612] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669524.197841162] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669524.647806713] [line_detection]: [FPS]: 40 
+[image_subscriber-7] [INFO] [1796669524.886979915] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669526.029286927] [line_detection]: [FPS]: 40 
+[image_subscriber-7] [INFO] [1796669526.457905403] [line_detection]: [FPS]: 91 
+[image_subscriber-7] [INFO] [1796669527.024029257] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669527.786396595] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669528.002464445] [line_detection]: [FPS]: 137 
+[image_subscriber-7] [INFO] [1796669528.285068428] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669528.520815518] [line_detection]: [FPS]: 79 
+[image_subscriber-7] [INFO] [1796669528.741996845] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669529.382539370] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669529.630303107] [line_detection]: [FPS]: 43 
+[image_subscriber-7] [INFO] [1796669529.868839645] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669530.066232289] [line_detection]: [FPS]: 151 
+[image_subscriber-7] [INFO] [1796669530.743410398] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669531.406583153] [line_detection]: [FPS]: 158 
+[image_subscriber-7] [INFO] [1796669531.670625948] [line_detection]: [FPS]: 147 
+[image_subscriber-7] [INFO] [1796669532.309697890] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669532.420360045] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669532.948191232] [line_detection]: [FPS]: 48 
+[image_subscriber-7] [INFO] [1796669533.074420042] [line_detection]: [FPS]: 126 
+[image_subscriber-7] [INFO] [1796669533.345605158] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669534.231219916] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669534.375726470] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669534.773126013] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669535.024773755] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=24 R_bot=256
+[master-8] [INFO] [1796669535.026001985] [master_control]: [CTRL] cte=0.19(w0.55) head=0.14(w1.50) curv=0.04(w1.00) -> az=0.148 vx=0.241 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669535.030332082] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669535.293967798] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669535.431477652] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669535.689520713] [line_detection]: [FPS]: 74 
+[image_subscriber-7] [INFO] [1796669536.088020493] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669536.333817340] [line_detection]: [FPS]: 66 
+[image_subscriber-7] [INFO] [1796669536.733144258] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669536.945040453] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669538.478459526] [line_detection]: [FPS]: 101 
+[image_subscriber-7] [INFO] [1796669538.610469893] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669539.244118808] [line_detection]: [FPS]: 94 
+[image_subscriber-7] [INFO] [1796669539.485768907] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669539.904909349] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669540.126651079] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669540.324566165] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669540.511046448] [line_detection]: [FPS]: 132 
+[image_subscriber-7] [INFO] [1796669540.760233460] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669540.978804191] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669541.456564870] [line_detection]: [FPS]: 107 
+[image_subscriber-7] [INFO] [1796669541.896546682] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669543.993588478] [line_detection]: [FPS]: 24 
+[image_subscriber-7] [INFO] [1796669544.389465273] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669544.636229294] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669544.790030587] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669547.201850287] [line_detection]: [FPS]: 144 
+[image_subscriber-7] [INFO] [1796669547.412155030] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669547.827109300] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669548.569804792] [line_detection]: [FPS]: 97 
+[image_subscriber-7] [INFO] [1796669548.843025695] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669549.088910868] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669549.275984456] [line_detection]: [DIAG] L_pts=540 R_pts=696 L_ok=1 R_ok=1 L_bot=39 R_bot=286
+[master-8] [INFO] [1796669549.276528647] [master_control]: [CTRL] cte=-0.03(w1.00) head=0.22(w1.00) curv=0.05(w1.00) -> az=0.030 vx=0.239 conf=1.0 state=0
+[image_subscriber-7] [INFO] [1796669549.281449755] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669548.110048522] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669548.413347238] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669548.673815882] [line_detection]: [FPS]: 36 
+[image_subscriber-7] [INFO] [1796669548.830743085] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669550.103549938] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669550.292072335] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669551.295097997] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669552.054397659] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669552.207449001] [line_detection]: [FPS]: 101 
+[image_subscriber-7] [INFO] [1796669552.884846298] [line_detection]: [FPS]: 42 
+[image_subscriber-7] [INFO] [1796669553.055726155] [line_detection]: [FPS]: 51 
+[image_subscriber-7] [INFO] [1796669555.089139633] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669555.373810799] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669555.795202952] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669556.462686849] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669557.224676079] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669557.646885055] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669558.370829691] [line_detection]: [FPS]: 30 
+[image_subscriber-7] [INFO] [1796669558.925475866] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669559.606752969] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669560.229249244] [line_detection]: [FPS]: 93 
+[image_subscriber-7] [INFO] [1796669561.758665333] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669561.993747564] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669562.279872629] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669563.701557464] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669564.171752204] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669564.963249557] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669565.699281088] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669565.902868782] [line_detection]: [FPS]: 35 
+[image_subscriber-7] [INFO] [1796669566.405843939] [line_detection]: [DIAG] L_pts=477 R_pts=696 L_ok=1 R_ok=1 L_bot=48 R_bot=292
+[image_subscriber-7] [INFO] [1796669566.410786011] [line_detection]: [FPS]: 102 
+[master-8] [INFO] [1796669566.411044203] [master_control]: [CTRL] cte=-0.08(w0.65) head=0.17(w1.15) curv=-0.16(w0.90) -> az=-0.022 vx=0.172 conf=0.8 state=3
+[image_subscriber-7] [INFO] [1796669566.858435967] [line_detection]: [FPS]: 147 
+[image_subscriber-7] [INFO] [1796669567.317490428] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669568.372261774] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669569.173678293] [line_detection]: [FPS]: 112 
+[image_subscriber-7] [INFO] [1796669570.213955556] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669570.510605545] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669570.791522580] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669570.989738225] [line_detection]: [FPS]: 81 
+[image_subscriber-7] [INFO] [1796669571.592513540] [line_detection]: [FPS]: 102 
+[image_subscriber-7] [INFO] [1796669573.026727688] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669573.529619031] [line_detection]: [FPS]: 50 
+[image_subscriber-7] [INFO] [1796669573.737724980] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669575.079064561] [line_detection]: [FPS]: 100 
+[image_subscriber-7] [INFO] [1796669575.935787344] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669576.541983803] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669577.064671668] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669577.332670889] [line_detection]: [FPS]: 62 
+[image_subscriber-7] [INFO] [1796669578.347224797] [line_detection]: [FPS]: 130 
+[image_subscriber-7] [INFO] [1796669578.706923407] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669578.978569153] [line_detection]: [FPS]: 121 
+[image_subscriber-7] [INFO] [1796669579.456068037] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669577.812991460] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669578.436531725] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669578.720051600] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669580.219179480] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669580.649400768] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669581.239019990] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669582.522503246] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669583.314281550] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669583.486757548] [line_detection]: [DIAG] L_pts=624 R_pts=0 L_ok=1 R_ok=0 L_bot=112 R_bot=306
+[master-8] [INFO] [1796669583.489361191] [master_control]: [CTRL] cte=-0.99(w0.55) head=-0.05(w1.50) curv=0.00(w1.00) -> az=-0.563 vx=0.249 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669583.495267842] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669584.759902227] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669584.983456060] [line_detection]: [FPS]: 115 
+[image_subscriber-7] [INFO] [1796669586.000987593] [line_detection]: [FPS]: 101 
+[image_subscriber-7] [INFO] [1796669586.514148661] [line_detection]: [FPS]: 94 
+[image_subscriber-7] [INFO] [1796669587.242893683] [line_detection]: [FPS]: 51 
+[image_subscriber-7] [INFO] [1796669588.588794770] [line_detection]: [FPS]: 56 
+[image_subscriber-7] [INFO] [1796669588.863336710] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669589.692736952] [line_detection]: [FPS]: 103 
+[image_subscriber-7] [INFO] [1796669590.353233904] [line_detection]: [FPS]: 29 
+[image_subscriber-7] [INFO] [1796669592.452825178] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669593.588080732] [line_detection]: [FPS]: 125 
+[image_subscriber-7] [INFO] [1796669593.814807534] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669594.379464165] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669594.673683305] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669595.498922206] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669595.718780266] [line_detection]: [FPS]: 37 
+[image_subscriber-7] [INFO] [1796669596.027746661] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669597.067445384] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669597.844485188] [line_detection]: [FPS]: 86 
+[image_subscriber-7] [INFO] [1796669598.055436097] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669599.089742831] [line_detection]: [FPS]: 105 
+[image_subscriber-7] [INFO] [1796669599.249064565] [line_detection]: [FPS]: 44 
+[image_subscriber-7] [INFO] [1796669600.255886328] [line_detection]: [FPS]: 144 
+[image_subscriber-7] [INFO] [1796669600.690663295] [line_detection]: [FPS]: 135 
+[image_subscriber-7] [INFO] [1796669600.968371860] [line_detection]: [FPS]: 146 
+[image_subscriber-7] [INFO] [1796669601.249327591] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669602.824152300] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669604.202154337] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669604.467928436] [line_detection]: [FPS]: 85 
+[image_subscriber-7] [INFO] [1796669605.661866383] [line_detection]: [DIAG] L_pts=696 R_pts=639 L_ok=1 R_ok=1 L_bot=75 R_bot=312
+[master-8] [INFO] [1796669605.663370298] [master_control]: [CTRL] cte=-0.38(w0.55) head=0.10(w1.50) curv=0.05(w1.00) -> az=-0.178 vx=0.240 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669605.673967227] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669606.010511914] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669606.846817970] [line_detection]: [FPS]: 74 
+[image_subscriber-7] [INFO] [1796669608.416794328] [line_detection]: [FPS]: 48 
+[image_subscriber-7] [INFO] [1796669608.857609207] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669608.368216915] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669608.543397449] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669608.782436514] [line_detection]: [FPS]: 147 
+[image_subscriber-7] [INFO] [1796669609.499985703] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669610.805522451] [line_detection]: [FPS]: 129 
+[image_subscriber-7] [INFO] [1796669611.115003675] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669611.682763127] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669612.141155174] [line_detection]: [FPS]: 175 
+[image_subscriber-7] [INFO] [1796669612.411112249] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669612.680059972] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669613.378327883] [line_detection]: [FPS]: 110 
+[image_subscriber-7] [INFO] [1796669614.081930562] [line_detection]: [FPS]: 35 
+[image_subscriber-7] [INFO] [1796669614.972479041] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669615.491191255] [line_detection]: [FPS]: 74 
+[image_subscriber-7] [INFO] [1796669615.973344662] [line_detection]: [FPS]: 50 
+[image_subscriber-7] [INFO] [1796669616.313009122] [line_detection]: [FPS]: 51 
+[image_subscriber-7] [INFO] [1796669616.539716427] [line_detection]: [FPS]: 91 
+[image_subscriber-7] [INFO] [1796669616.795962548] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669616.985698581] [line_detection]: [FPS]: 106 
+[image_subscriber-7] [INFO] [1796669618.163568971] [line_detection]: [FPS]: 77 
+[image_subscriber-7] [INFO] [1796669618.660869297] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669619.280608981] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669619.449378368] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669619.769205855] [line_detection]: [FPS]: 139 
+[image_subscriber-7] [INFO] [1796669620.207286406] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669620.943825687] [line_detection]: [DIAG] L_pts=696 R_pts=0 L_ok=1 R_ok=0 L_bot=100 R_bot=316
+[master-8] [INFO] [1796669620.944498176] [master_control]: [CTRL] cte=-0.53(w0.55) head=0.14(w1.50) curv=0.05(w1.00) -> az=-0.254 vx=0.240 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669620.948258925] [line_detection]: [FPS]: 146 
+[image_subscriber-7] [INFO] [1796669621.435057155] [line_detection]: [FPS]: 121 
+[image_subscriber-7] [INFO] [1796669622.746461769] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669623.207207468] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669623.912492393] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669624.226551222] [line_detection]: [FPS]: 104 
+[image_subscriber-7] [INFO] [1796669624.371113315] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669625.185610726] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669625.499020163] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669625.784427801] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669627.188956320] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669627.447313933] [line_detection]: [FPS]: 142 
+[image_subscriber-7] [INFO] [1796669627.873936684] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669628.157538082] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669629.132058737] [line_detection]: [FPS]: 149 
+[image_subscriber-7] [INFO] [1796669629.547993571] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669630.049695605] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669630.600493093] [line_detection]: [FPS]: 108 
+[image_subscriber-7] [INFO] [1796669631.173563419] [line_detection]: [FPS]: 40 
+[image_subscriber-7] [INFO] [1796669633.484980266] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669633.944238500] [line_detection]: [FPS]: 128 
+[image_subscriber-7] [INFO] [1796669634.212771758] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669634.429867164] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669634.664866284] [line_detection]: [FPS]: 149 
+[image_subscriber-7] [INFO] [1796669635.120899136] [line_detection]: [FPS]: 168 
+[image_subscriber-7] [INFO] [1796669635.387444511] [line_detection]: [FPS]: 97 
+[image_subscriber-7] [INFO] [1796669635.957595822] [line_detection]: [FPS]: 73 
+[image_subscriber-7] [INFO] [1796669637.041652794] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669638.030780306] [line_detection]: [FPS]: 85 
+[image_subscriber-7] [INFO] [1796669639.028927710] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669640.364651097] [line_detection]: [DIAG] L_pts=0 R_pts=0 L_ok=0 R_ok=0 L_bot=44 R_bot=217
+[master-8] [INFO] [1796669640.365133455] [master_control]: [CTRL] cte=0.50(w0.15) head=0.33(w1.00) curv=0.03(w0.50) -> az=0.073 vx=0.147 conf=0.1 state=2
+[image_subscriber-7] [INFO] [1796669640.369567643] [line_detection]: [FPS]: 116 
+[image_subscriber-7] [INFO] [1796669638.928340894] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669639.174526479] [line_detection]: [FPS]: 148 
+[image_subscriber-7] [INFO] [1796669640.364947320] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669641.853894214] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669642.371771195] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669643.268918232] [line_detection]: [FPS]: 141 
+[image_subscriber-7] [INFO] [1796669644.454515059] [line_detection]: [FPS]: 122 
+[image_subscriber-7] [INFO] [1796669645.038129292] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669645.271037721] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669645.603438307] [line_detection]: [FPS]: 138 
+[image_subscriber-7] [INFO] [1796669645.920877215] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669647.029698362] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669648.025010836] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669648.486478415] [line_detection]: [FPS]: 112 
+[image_subscriber-7] [INFO] [1796669650.388469475] [line_detection]: [FPS]: 27 
+[image_subscriber-7] [INFO] [1796669650.653230049] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669651.075981551] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669651.397190225] [line_detection]: [FPS]: 135 
+[image_subscriber-7] [INFO] [1796669651.600834064] [line_detection]: [FPS]: 72 
+[image_subscriber-7] [INFO] [1796669652.327274439] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669652.943102302] [line_detection]: [FPS]: 87 
+[image_subscriber-7] [INFO] [1796669653.772267815] [line_detection]: [FPS]: 46 
+[image_subscriber-7] [INFO] [1796669654.032192540] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669654.316226598] [line_detection]: [FPS]: 111 
+[image_subscriber-7] [INFO] [1796669654.430268361] [line_detection]: [FPS]: 117 
+[image_subscriber-7] [INFO] [1796669654.708402725] [line_detection]: [FPS]: 154 
+[image_subscriber-7] [INFO] [1796669654.932992784] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669655.185092349] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669655.490269669] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669656.445062008] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=37 R_bot=265
+[master-8] [INFO] [1796669656.445693795] [master_control]: [CTRL] cte=0.15(w0.55) head=0.25(w1.50) curv=0.03(w1.00) -> az=0.164 vx=0.244 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669656.458681866] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669656.690543295] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669657.756334352] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669658.985833658] [line_detection]: [FPS]: 96 
+[image_subscriber-7] [INFO] [1796669659.281038113] [line_detection]: [FPS]: 133 
+[image_subscriber-7] [INFO] [1796669659.736519944] [line_detection]: [FPS]: 132 
+[image_subscriber-7] [INFO] [1796669661.324899561] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669662.073144215] [line_detection]: [FPS]: 113 
+[image_subscriber-7] [INFO] [1796669662.464261474] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669662.772269092] [line_detection]: [FPS]: 58 
+[image_subscriber-7] [INFO] [1796669663.726965472] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669663.983342540] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669665.676026630] [line_detection]: [FPS]: 92 
+[image_subscriber-7] [INFO] [1796669666.981235924] [line_detection]: [FPS]: 88 
+[image_subscriber-7] [INFO] [1796669668.563298914] [line_detection]: [FPS]: 37 
+[image_subscriber-7] [INFO] [1796669668.792006102] [line_detection]: [FPS]: 95 
+[image_subscriber-7] [INFO] [1796669669.073601300] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669669.507075809] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669669.821535401] [line_detection]: [FPS]: 79 
+[image_subscriber-7] [INFO] [1796669669.428373990] [line_detection]: [FPS]: 83 
+[image_subscriber-7] [INFO] [1796669670.201278714] [line_detection]: [FPS]: 123 
+[image_subscriber-7] [INFO] [1796669670.979200094] [line_detection]: [FPS]: 118 
+[image_subscriber-7] [INFO] [1796669672.876932193] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669673.680434529] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669675.858201015] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669676.137928471] [line_detection]: [FPS]: 143 
+[image_subscriber-7] [INFO] [1796669676.869669648] [line_detection]: [FPS]: 106 
+[image_subscriber-7] [INFO] [1796669678.153844522] [line_detection]: [FPS]: 119 
+[image_subscriber-7] [INFO] [1796669679.652218215] [line_detection]: [FPS]: 40 
+[image_subscriber-7] [INFO] [1796669679.942514804] [line_detection]: [FPS]: 82 
+[image_subscriber-7] [INFO] [1796669680.555001269] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=38 R_bot=260
+[master-8] [INFO] [1796669680.560263190] [master_control]: [CTRL] cte=0.22(w0.55) head=0.26(w1.50) curv=0.04(w1.00) -> az=0.203 vx=0.241 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669680.560373198] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669680.784892522] [line_detection]: [FPS]: 50 
+[image_subscriber-7] [INFO] [1796669682.375431039] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669683.495442905] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669684.390972785] [line_detection]: [FPS]: 18 
+[image_subscriber-7] [INFO] [1796669684.903173747] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669685.395451785] [line_detection]: [FPS]: 63 
+[image_subscriber-7] [INFO] [1796669686.633691974] [line_detection]: [FPS]: 33 
+[image_subscriber-7] [INFO] [1796669686.858543295] [line_detection]: [FPS]: 98 
+[image_subscriber-7] [INFO] [1796669687.317681259] [line_detection]: [FPS]: 90 
+[image_subscriber-7] [INFO] [1796669687.546238684] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669688.471280901] [line_detection]: [FPS]: 109 
+[image_subscriber-7] [INFO] [1796669689.278771369] [line_detection]: [FPS]: 43 
+[image_subscriber-7] [INFO] [1796669689.853043050] [line_detection]: [FPS]: 84 
+[image_subscriber-7] [INFO] [1796669690.031253537] [line_detection]: [FPS]: 114 
+[image_subscriber-7] [INFO] [1796669690.353522138] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669690.618970925] [line_detection]: [FPS]: 127 
+[image_subscriber-7] [INFO] [1796669691.065997078] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669691.875805508] [line_detection]: [FPS]: 40 
+[image_subscriber-7] [INFO] [1796669692.876949341] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669693.071156980] [line_detection]: [FPS]: 89 
+[image_subscriber-7] [INFO] [1796669694.058009853] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669694.173272584] [line_detection]: [FPS]: 78 
+[image_subscriber-7] [INFO] [1796669695.943411583] [line_detection]: [FPS]: 80 
+[image_subscriber-7] [INFO] [1796669696.826721318] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669697.665061940] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669698.594850546] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669699.710771307] [line_detection]: [FPS]: 36 
+[image_subscriber-7] [INFO] [1796669700.050028306] [line_detection]: [FPS]: 47 
+[image_subscriber-7] [INFO] [1796669700.630120695] [line_detection]: [FPS]: 37 
+[image_subscriber-7] [INFO] [1796669701.495348395] [line_detection]: [DIAG] L_pts=0 R_pts=696 L_ok=0 R_ok=1 L_bot=41 R_bot=271
+[master-8] [INFO] [1796669701.503794289] [master_control]: [CTRL] cte=0.17(w0.55) head=0.23(w1.50) curv=0.04(w1.00) -> az=0.164 vx=0.241 conf=0.6 state=1
+[image_subscriber-7] [INFO] [1796669701.506434800] [line_detection]: [FPS]: 69 
+[image_subscriber-7] [INFO] [1796669702.453295107] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669702.812834999] [line_detection]: [FPS]: 64 
+[image_subscriber-7] [INFO] [1796669704.184042061] [line_detection]: [FPS]: 79 
+[image_subscriber-7] [INFO] [1796669704.536127676] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669705.228018750] [line_detection]: [FPS]: 25 
+[image_subscriber-7] [INFO] [1796669707.403869116] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669707.803376016] [line_detection]: [FPS]: 99 
+[image_subscriber-7] [INFO] [1796669708.363785908] [line_detection]: [FPS]: 32 
+[image_subscriber-7] [INFO] [1796669709.234306511] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669709.927081543] [line_detection]: [FPS]: 120 
+[image_subscriber-7] [INFO] [1796669711.327094883] [line_detection]: [FPS]: 27 
+[image_subscriber-7] [INFO] [1796669711.556588743] [line_detection]: [FPS]: 29 
+[image_subscriber-7] [INFO] [1796669712.786907684] [line_detection]: [FPS]: 67 
+[image_subscriber-7] [INFO] [1796669713.168076828] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669716.477361655] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669717.256768455] [line_detection]: [FPS]: 36 
+[image_subscriber-7] [INFO] [1796669718.206787804] [line_detection]: [FPS]: 31 
+[image_subscriber-7] [INFO] [1796669718.487429145] [line_detection]: [FPS]: 42 
+[image_subscriber-7] [INFO] [1796669719.102820879] [line_detection]: [FPS]: 46 
+[image_subscriber-7] [INFO] [1796669721.098551314] [line_detection]: [FPS]: 68 
+[image_subscriber-7] [INFO] [1796669724.123540284] [line_detection]: [FPS]: 30 
+[image_subscriber-7] [INFO] [1796669724.403673126] [line_detection]: [FPS]: 35 
+[image_subscriber-7] [INFO] [1796669724.702205859] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669726.272796098] [line_detection]: [FPS]: 18 
+[image_subscriber-7] [INFO] [1796669726.792020957] [line_detection]: [FPS]: 32 
+[image_subscriber-7] [INFO] [1796669727.479675900] [line_detection]: [FPS]: 71 
+[image_subscriber-7] [INFO] [1796669727.653886272] [line_detection]: [FPS]: 60 
+[image_subscriber-7] [INFO] [1796669728.249798837] [line_detection]: [FPS]: 55 
+[image_subscriber-7] [INFO] [1796669728.956860054] [line_detection]: [FPS]: 33 
+[image_subscriber-7] [INFO] [1796669730.353099287] [line_detection]: [DIAG] L_pts=696 R_pts=696 L_ok=1 R_ok=1 L_bot=67 R_bot=306
+[master-8] [INFO] [1796669730.354937266] [master_control]: [CTRL] cte=-0.13(w0.65) head=0.10(w1.15) curv=-0.00(w0.90) -> az=-0.065 vx=0.200 conf=0.6 state=3
+[image_subscriber-7] [INFO] [1796669730.372616199] [line_detection]: [FPS]: 39 
+[image_subscriber-7] [INFO] [1796669729.679314017] [line_detection]: [FPS]: 0 
+[image_subscriber-7] [INFO] [1796669732.107383582] [line_detection]: [FPS]: 35 
+[image_subscriber-7] [INFO] [1796669734.348615998] [line_detection]: [FPS]: 45 
+[image_subscriber-7] [INFO] [1796669735.345831342] [line_detection]: [FPS]: 22 
+[image_subscriber-7] [INFO] [1796669736.291093215] [line_detection]: [FPS]: 21 
+[image_subscriber-7] [INFO] [1796669736.871454165] [line_detection]: [FPS]: 59 
+[image_subscriber-7] [INFO] [1796669737.212427046] [line_detection]: [FPS]: 16 
+[image_subscriber-7] [INFO] [1796669737.538593100] [line_detection]: [FPS]: 27 
+[image_subscriber-7] [INFO] [1796669739.451476611] [line_detection]: [FPS]: 48 
+[image_subscriber-7] [INFO] [1796669739.962064151] [line_detection]: [FPS]: 34 
+[image_subscriber-7] [INFO] [1796669740.638647531] [line_detection]: [FPS]: 49 
+[image_subscriber-7] [INFO] [1796669740.939172980] [line_detection]: [FPS]: 25 
+[image_subscriber-7] [INFO] [1796669741.670010264] [line_detection]: [FPS]: 30 
+[image_subscriber-7] [INFO] [1796669742.583922168] [line_detection]: [FPS]: 76 
+[image_subscriber-7] [INFO] [1796669742.830051468] [line_detection]: [FPS]: 36 
+[image_subscriber-7] [INFO] [1796669743.166832683] [line_detection]: [FPS]: 22 
+[image_subscriber-7] [INFO] [1796669748.185888783] [line_detection]: [FPS]: 52 
+[image_subscriber-7] [INFO] [1796669748.447148816] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669748.828777879] [line_detection]: [FPS]: 37 
+[image_subscriber-7] [INFO] [1796669750.743387321] [line_detection]: [FPS]: 35 
+[image_subscriber-7] [INFO] [1796669750.900255314] [line_detection]: [FPS]: 57 
+[image_subscriber-7] [INFO] [1796669751.537378772] [line_detection]: [FPS]: 43 
+[image_subscriber-7] [INFO] [1796669751.707605935] [line_detection]: [FPS]: 38 
+[image_subscriber-7] [INFO] [1796669752.061750063] [line_detection]: [FPS]: 70 
+[image_subscriber-7] [INFO] [1796669755.709698073] [line_detection]: [FPS]: 28 
+[image_subscriber-7] [INFO] [1796669756.910467751] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669758.754740514] [line_detection]: [FPS]: 66 
+[image_subscriber-7] [INFO] [1796669759.853045606] [line_detection]: [FPS]: 61 
+[image_subscriber-7] [INFO] [1796669761.351391301] [line_detection]: [FPS]: 75 
+[image_subscriber-7] [INFO] [1796669761.770548337] [line_detection]: [DIAG] L_pts=0 R_pts=0 L_ok=0 R_ok=0 L_bot=62 R_bot=280
+[master-8] [INFO] [1796669761.777302728] [master_control]: [CTRL] cte=0.14(w0.15) head=0.04(w1.00) curv=-0.01(w0.50) -> az=0.014 vx=0.149 conf=0.1 state=2
+[image_subscriber-7] [INFO] [1796669761.808859645] [line_detection]: [FPS]: 23 
+[image_subscriber-7] [INFO] [1796669760.867886439] [line_detection]: [FPS]: 20 
+[image_subscriber-7] [INFO] [1796669761.220130663] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669761.953572636] [line_detection]: [FPS]: 65 
+[image_subscriber-7] [INFO] [1796669762.796260516] [line_detection]: [FPS]: 20 
+[image_subscriber-7] [INFO] [1796669763.739290454] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669765.703031300] [line_detection]: [FPS]: 11 
+[image_subscriber-7] [INFO] [1796669766.130754161] [line_detection]: [FPS]: 24 
+[image_subscriber-7] [INFO] [1796669767.574989372] [line_detection]: [FPS]: 19 
+[image_subscriber-7] [INFO] [1796669769.343948715] [line_detection]: [FPS]: 13 
+[image_subscriber-7] [INFO] [1796669771.603660933] [line_detection]: [FPS]: 20 
+[image_subscriber-7] [INFO] [1796669771.855176652] [line_detection]: [FPS]: 38 
+[image_subscriber-7] [INFO] [1796669773.214543074] [line_detection]: [FPS]: 41 
+[image_subscriber-7] [INFO] [1796669774.961122245] [line_detection]: [FPS]: 17 
+[image_subscriber-7] [INFO] [1796669777.206989018] [line_detection]: [FPS]: 53 
+[image_subscriber-7] [INFO] [1796669777.927407425] [line_detection]: [FPS]: 56 
+[image_subscriber-7] [INFO] [1796669778.623584797] [line_detection]: [FPS]: 18 
+[image_subscriber-7] [INFO] [1796669779.023682726] [line_detection]: [FPS]: 63 
+[lane_metrics.py-6] [WARN] [1796669780.276276794] [lane_metrics]: SALIDA TOTAL a 28.36 m de avance (s = 8.25 m)
+[lane_metrics.py-6] [INFO] [1796669780.402072276] [lane_metrics]: RESUMEN -> /home/josec/tiktok/autoedit-publico/estudio/capturas/piezas/m01_apex/raw/master_ccw_v0.25/summary.json: {"laps_completed": 0, "ey_rms": 0.05687705753780714, "ey_max": 0.3029171746268021, "partial_exits": 1, "total_exits": 1}
+[image_subscriber-7] [INFO] [1796669780.975307748] [line_detection]: [FPS]: 24 
+[INFO] [lane_metrics.py-6]: process has finished cleanly [pid 88845]
+[INFO] [master-8]: sending signal 'SIGINT' to process[master-8]
+[INFO] [image_subscriber-7]: sending signal 'SIGINT' to process[image_subscriber-7]
+[INFO] [python-5]: sending signal 'SIGINT' to process[python-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[master-8] [INFO] [1796669782.916527367] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[master-8] [INFO] [1796669782.932380916] [master_control]: Shutting down — stop command sent
+[image_subscriber-7] [INFO] [1796669782.941518215] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1796669782.965321094] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1796669782.989418143] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [master-8]: process has finished cleanly [pid 88847]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 88097]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 88101]
+[INFO] [image_subscriber-7]: process has finished cleanly [pid 88846]
+[python-5] Traceback (most recent call last):
+[python-5]   File "/home/josec/APEX/simulation/neural/nodes/actuator_model.py", line 112, in <module>
+[python-5]     main()
+[python-5]   File "/home/josec/APEX/simulation/neural/nodes/actuator_model.py", line 101, in main
+[python-5]     rclpy.spin(n)
+[python-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python-5]     executor.spin_once()
+[python-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python-5]     self._spin_once_impl(timeout_sec)
+[python-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[python-5]     handler, entity, node = self.wait_for_ready_callbacks(
+[python-5]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[python-5]     return next(self._cb_iter)
+[python-5]            ^^^^^^^^^^^^^^^^^^^
+[python-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+[python-5]     raise ExternalShutdownException()
+[python-5] rclpy.executors.ExternalShutdownException
+[ERROR] [python-5]: process has died [pid 88103, exit code 1, cmd '/home/josec/.venvs/apex-nn/bin/python /home/josec/APEX/simulation/neural/nodes/actuator_model.py --ros-args -p use_sim_time:=true -p latency:=0.08 -p delta_bias:=0.02'].
+[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [gz-1]: sending signal 'SIGTERM' to process[gz-1]
+[INFO] [gz-1]: process has finished cleanly [pid 88095]

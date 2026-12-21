@@ -1,0 +1,19 @@
+Toda IA que programa te dice lo mismo: «listo, ya quedó». En mi fábrica de software nadie le cree; se le pide la foto.
+
+Una fábrica de software es una línea de producción de agentes de IA: entra una petición escrita en español y sale el cambio hecho, probado y revisado. En el video sigo una petición real de cuatro palabras, «Pide nombre y celular», para el sitio de eventos de una escuela de negocios que los mismos agentes construyeron:
+
+• Recepción la clasifica: datos de personas, riesgo alto.
+• Otro agente la convierte en metas que se pueden comprobar, y lo de negocio me lo pregunta a mí.
+• Un solo puesto escribe código.
+• La puerta no es un agente, es un script: 3,331 pruebas en verde.
+• Después llegan los que no escribieron nada. El verificador abre el sitio en un navegador de verdad, lo usa y le toma fotos.
+
+Ahí dio doble clic. El segundo cayó en un botón que acababa de aparecer en el mismo lugar, y la persona quedó inscrita sin revisar sus datos. Con todas las pruebas en verde.
+
+A la quinta ronda ningún revisor encontró nada. Y por ser datos de personas, la última palabra no fue de una IA: fue mía.
+
+Son 16 agentes: uno construye, seis lo revisan y otro revisa a los revisores. Las fotos del video son reales: las tomaron ellos, y en este proyecto llevan 6,025.
+
+¿Tú qué le pides a tu IA antes de creerle que ya quedó?
+
+#ClaudeCode #AgentesDeIA #IngenieriaDeSoftware #IA

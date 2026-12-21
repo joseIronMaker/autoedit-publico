@@ -1,0 +1,86 @@
+{
+  "que_entendi_en_una_frase": "Un sistema automatizado de agentes de IA que programan cambios en una página web y obligan a un agente verificador a usar el sitio en un navegador real y tomar capturas de pantalla para demostrar que el cambio realmente funciona sin errores de interfaz.",
+  "el_problema_del_principio": {
+    "cual_es": "Las IAs que programan siempre dicen que ya terminaron y que las pruebas pasaron, pero no se puede confiar en su palabra sin evidencia visual.",
+    "en_que_segundo_lo_entendi": 8
+  },
+  "terminos_que_no_entendi": [
+    {
+      "t": "00:02",
+      "termino": "Pruebas: en verde",
+      "por_que": "Es jerga de programación (unit tests/CI). Si no eres desarrollador, no sabes qué significa que una prueba esté 'en verde'."
+    },
+    {
+      "t": "00:28",
+      "termino": "jobs $ grep -o 'Sus palabras: «[^»]*»' 012*/request.md",
+      "por_que": "Aparece un comando de consola complejo con expresiones regulares sin explicar qué es una terminal ni qué hace ese comando."
+    },
+    {
+      "t": "00:51",
+      "termino": "script / checks.sh",
+      "por_que": "Dice 'la puerta no es un agente, es un script', pero para alguien fuera de tecnología la diferencia entre un agente de IA y un script (.sh) no es clara."
+    },
+    {
+      "t": "01:03",
+      "termino": "localhost:5223/eventos",
+      "por_que": "En el navegador se ve esa dirección técnica en lugar de un sitio web normal (.com), lo que puede confundir sobre si el sitio es real o no."
+    },
+    {
+      "t": "01:22",
+      "termino": "Contra su spec: lo que dice su grafo / refutación",
+      "por_que": "En la pantalla del tablero aparecen términos como 'spec', 'grafo' y 'refutación' que nunca se mencionan ni explican en el audio."
+    },
+    {
+      "t": "01:41",
+      "termino": ".claude/agents/ y archivos .md",
+      "por_que": "Se muestra una lista de archivos `.md` en una carpeta `.claude` asumiendo que el espectador sabe que los agentes se configuran con archivos Markdown en Claude."
+    }
+  ],
+  "cosas_que_suponen_que_ya_vi_otro_video": [
+    {
+      "t": "00:05",
+      "que": "Dice 'En mi fábrica de software' asumiendo que ya sabemos qué es ese proyecto, quién la construyó o cómo funciona."
+    },
+    {
+      "t": "00:22",
+      "que": "Muestra 'PETICIÓN N° 012' y 'el archivo de la petición 012', dando por sentado que es parte de una serie o historial previo de 11 peticiones."
+    },
+    {
+      "t": "01:33",
+      "que": "Muestra el mapa de 'La fábrica entera' con 18 bloques (Piso de riesgo, Grafo, Repaso, Entrenador, Vigías) en menos de 7 segundos, imposible de leer si no conoces la arquitectura de antemano."
+    }
+  ],
+  "personajes_o_negocios_que_no_se_presentan": [
+    {
+      "t": "00:00",
+      "quien": "ANGEL (en el encabezado 'SOFTWARE FACTORY BY ANGEL'). Nunca se presenta quién es Ángel ni cuál es su rol, más aún cuando la voz que narra es de mujer."
+    },
+    {
+      "t": "00:11",
+      "quien": "UO Business School / Comunidad UOBS. Se dice genéricamente 'una escuela de negocios', pero sus logos y siglas aparecen en todas las capturas sin contexto."
+    }
+  ],
+  "se_cierra_el_problema_del_principio": {
+    "si_o_no": "sí",
+    "como": "Al final (01:53) se muestra el reporte de 'Listo, ya quedó', pero esta vez acompañado de la captura de pantalla real tomada en la ronda 5 tras corregir el bug del doble clic, validando el lema 'Foto, o no pasó'."
+  },
+  "momentos_donde_me_perdi": [
+    {
+      "t": "00:18",
+      "por_que": "El paneo horizontal por la banda transportadora va demasiado rápido (del 00:18 al 00:21) y pasa por encima de estaciones y archivos .md que no da tiempo de leer."
+    },
+    {
+      "t": "01:08",
+      "por_que": "La explicación del error del doble clic ocurre muy rápido: cuesta entender visualmente en primera instancia que el botón rojo 'Quiero unirme' apareció exactamente en la misma coordenada donde estaba el botón azul 'Leí y acepto'."
+    },
+    {
+      "t": "01:21",
+      "por_que": "El cambio brusco de la animación ilustrada (máquinas de escribir) a una tabla blanca llena de columnas y datos ('tablero real') rompe el ritmo visual y tiene demasiada información en pantalla para 4 segundos."
+    },
+    {
+      "t": "01:31",
+      "por_que": "El plano completo de la fábrica tiene 18 cajas con texto explicativo que aparecen y se panea en 8 segundos; es imposible leer 'Lo que la cuida' y 'Lo que recuerda' a esa velocidad."
+    }
+  ],
+  "se_entiende_solo_0a10": 8
+}

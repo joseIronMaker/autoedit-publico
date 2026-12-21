@@ -29,7 +29,7 @@ type Plano = {
   fondo?: string; corte?: "seco" | "funde"; tapas?: { x0: number; y0: number; x1: number; y1: number; color: string }[];
 };
 type Rotulo = { t0: number; t1: number; txt: string; acento?: string; chico?: boolean };
-type Guion = { dur: number; serie: string; cap: string; titulo: string; planos: Plano[]; rotulos: Rotulo[]; graficos?: Grafico[] };
+type Guion = { dur: number; serie: string; cap: string; titulo: string; planos: Plano[]; rotulos: Rotulo[]; graficos?: Grafico[]; pie?: string[] };
 
 /** Tiempo de la captura que toca en el tiempo t del video: tramos lineales, quieto fuera de ellos. */
 function tiempoCaptura(tmap: [number, number][], t: number) {
@@ -131,7 +131,9 @@ export const ApexJugador: React.FC<{ guion: Guion }> = ({ guion }) => {
         ) : null}
         {activos.map((p, i) => <Ventana key={p.t0 + "-" + i} p={p} t={t} />)}
         <div style={{ position: "absolute", left: 1250, top: 942, width: 600, fontFamily: MONO, fontSize: 21, lineHeight: 1.55, color: GRIS }}>
-          Maestría en Inteligencia Artificial<br />Instituto Tecnológico Superior de Atlixco<br />Proyecto final · Control Neuronal
+          {/* el pie es de m01 (la entrega de clase); otra pieza horizontal trae el suyo en `pie` */}
+          {(guion.pie ?? ["Maestría en Inteligencia Artificial", "Instituto Tecnológico Superior de Atlixco", "Proyecto final · Control Neuronal"])
+            .map((l, i) => <React.Fragment key={i}>{i ? <br /> : null}{l}</React.Fragment>)}
         </div>
         {/* la palabra que se queda */}
         {guion.rotulos.map((r, i) => {

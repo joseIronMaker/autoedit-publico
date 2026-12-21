@@ -1,0 +1,10 @@
+¿Le darías a una inteligencia artificial una terminal, y la dejarías atacar tus sistemas sola?
+Esto es Angel ARTEX: un pentester autónomo. No un escáner que repite una lista de fallas conocidas.
+Lee el objetivo, propone una hipótesis de ataque, la prueba, y escribe cada paso de su razonamiento en un grafo.
+Le di una tienda de prueba, vulnerable a propósito, y lo solté.
+Solo, encontró y confirmó dos fallas: una inyección SQL crítica, y un acceso sin permiso a los recibos de todos los clientes.
+No las adivinó: las probó. Severidad crítica, CWE ochenta y nueve, con los pasos para reproducirla.
+Pero darle una terminal a un modelo de lenguaje es peligroso. Por eso lo blindamos.
+Antes de cada comando, una regla decide. Borrar o destruir: prohibido. Salirse del objetivo: pide permiso a un humano.
+Y más candados: no se sale de su alcance, ignora instrucciones escondidas en lo que lee, y cada prueba corre en una caja que se destruye al terminar.
+No lo hicimos más listo. Lo hicimos disciplinado: prueba de verdad, deja evidencia, y pide permiso para lo peligroso.

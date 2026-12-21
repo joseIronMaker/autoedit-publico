@@ -1,0 +1,19 @@
+¿Tu IA ya te dijo listo, ya quedó, y cuando lo abriste no había quedado?
+Muchas veces no es que te mienta: sus pruebas pasaron. Lo que no hizo fue usarlo.
+A mí me pasaba igual, hasta que empecé a pedirle la foto.
+Estas son reales: las tomaron agentes de IA, del sitio de eventos que ellos mismos le construyeron a una escuela de negocios.
+Trabajan en fila, y a esa fila se le llama fábrica de software: entra una petición escrita en español, y sale el cambio hecho, probado y revisado.
+Sigue conmigo una petición real: pide nombre y celular.
+Recepción la clasifica: datos de personas, riesgo alto.
+Otro agente la convierte en metas que se pueden comprobar. Y lo de negocio me lo pregunta: ¿la persona revisa sus datos antes de unirse? Sí, con un resumen.
+Construcción: el único puesto que escribe código.
+La puerta no es un agente: es un script. Más de tres mil pruebas, en verde.
+Aquí es donde tú y yo habríamos dado el cambio por bueno.
+Pero faltan los que no escribieron nada. Uno busca errores; otro, huecos de seguridad. Y el verificador abre el sitio en un navegador de verdad, lo usa, y le toma fotos.
+Y da doble clic. El segundo cae en un botón que acaba de aparecer ahí mismo, y la persona queda inscrita sin revisar sus datos.
+¿Quién da doble clic? Cualquiera con prisa. Tú, yo, todos.
+De vuelta a construcción. Cinco rondas, hasta que ningún revisor encontró nada.
+Y por ser datos de personas, la última palabra no fue de una IA: fue mía.
+Aquí son dieciséis agentes. Uno construye. Seis lo revisan. Y otro revisa a los revisores.
+En este proyecto tomaron más de seis mil fotos.
+Tú no necesitas dieciséis. Necesitas una costumbre: cuando tu IA te diga que ya quedó, pídele que lo abra, lo use, y te enseñe la foto.

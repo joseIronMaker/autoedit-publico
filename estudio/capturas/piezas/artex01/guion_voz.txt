@@ -1,0 +1,14 @@
+¿Le darías a una inteligencia artificial una terminal, y la dejarías atacar tus sistemas sola?
+Si dudaste, haces bien: con una terminal puede borrar lo que no debe.
+Mira cómo se le puede dar, con candados. Esto es Angel Ártex, un pentester autónomo: busca fallas de seguridad como lo haría un atacante, para que se arreglen antes.
+No repite una lista de fallas conocidas. Lee el objetivo, propone una hipótesis de ataque, la prueba, y escribe cada paso de su razonamiento en un grafo.
+Le di una tienda de prueba, vulnerable a propósito.
+Solo, encontró y confirmó dos fallas: una inyección ese-cu-ele crítica, y un acceso sin permiso a los recibos de todos los clientes.
+No las adivinó: las probó. Severidad crítica, ce doble u e, ochenta y nueve, con los pasos para reproducirla.
+Ahora los candados. Te sirven para cualquier agente al que le des una terminal.
+Uno. Antes de cada comando, una regla decide: borrar o destruir, prohibido.
+Dos. Salirse del objetivo: pide permiso a un humano.
+Tres. Cada prueba corre en una caja que se destruye al terminar.
+Y uno más: lo que lee de afuera va marcado como datos, para no obedecer instrucciones escondidas.
+No hizo falta hacerlo más listo. Hizo falta hacerlo disciplinado.
+Antes de soltar a tu agente, hazte tres preguntas: ¿qué tiene prohibido?, ¿a quién le pide permiso?, ¿y dónde corre?

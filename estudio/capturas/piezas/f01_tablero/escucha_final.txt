@@ -1,0 +1,1 @@
+f01_tablero {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": []}

@@ -1,0 +1,1 @@
+artex01 {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": [{"t": "00:30", "que": "La voz se ralentiza artificialmente y se distorsiona de forma brusca en las palabras «en un grafo».", "pasada": "tal cual"}]}

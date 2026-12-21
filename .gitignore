@@ -51,3 +51,14 @@ estudio/capturas/piezas/p07_reta/tablero/
 # texto copiado de una página del Langfuse local (trae su llave pública) y una foto no usada con caras de terceros
 estudio/capturas/piezas/a12_trazas/web/lista.txt
 estudio/capturas/piezas/a17_a2a/web/a2a_que_es.png
+# f01: las capturas crudas del tablero con los datos del producto de eventos (páginas enteras: traen costos y texto de
+# hallazgos que el video encuadra fuera): no se publican. El video sale de ellas; la receta (c01_capturas.mjs) sí se guarda.
+estudio/capturas/piezas/f01_tablero/web/
+estudio/remotion/src/pordentro/f01*/
+# f02: las fotos que tomaron los agentes del producto de eventos (pantallas del sitio con la persona de prueba), la captura
+# cruda del tablero (trae costos que el video encuadra fuera) y la terminal dentro de `factory/jobs` del producto: no se
+# publican. Tampoco las tomas de voz. La receta (c01, c02, escena.py, partitura.py) sí se guarda.
+estudio/capturas/piezas/f02_foto/web/
+estudio/capturas/piezas/f02_foto/cast/02_eventos.cast
+estudio/capturas/piezas/f02_foto/toma*/
+estudio/remotion/src/pordentro/f02*/

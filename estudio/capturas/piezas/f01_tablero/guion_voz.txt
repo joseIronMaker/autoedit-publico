@@ -1,0 +1,16 @@
+Este cambio pasó todas sus pruebas. Nueve veces.
+Y siete de esas nueve, lo regresaron.
+Es el tablero de mi fábrica de software. Corre en mi máquina, y se entra con contraseña.
+Adentro, agentes de Claude Code construyen un producto real: el sitio de eventos de una escuela de negocios.
+Cada petición recorre la misma línea: recepción, spec, construcción, puerta, revisión y aprobación.
+La puerta son las pruebas. Las corre un script, sin agentes.
+Pero pasar la puerta no es terminar.
+Después vienen cinco revisores que no escribieron el código. Uno verifica cada meta. Otro intenta demostrar que está mal.
+En la ronda dos encontraron cinco fallas reales. Se arreglaron las cinco.
+Y en la ronda tres, una meta que ya pasaba dejó de pasar.
+Son noventa metas. Cada una se revisa de nuevo en cada ronda.
+Y nada se pierde: todo queda unido en un grafo de mil novecientos ocho nodos.
+Cada hallazgo, con quién lo encontró y el arreglo que salió de él.
+Diez rondas después: doce hallazgos reales, los doce atendidos. Y entonces sí, fusionado.
+Las pruebas en verde dicen que funciona. No dicen que esté bien.
+Por eso aquí, quien construye nunca tiene la última palabra.

@@ -1,0 +1,1 @@
+f02_foto {"cortes": [], "tapa_la_voz": [], "limpio": true, "descartado_por_frontera": []}
