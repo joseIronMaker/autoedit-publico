@@ -1,0 +1,23 @@
+import sys;sys.path.insert(0,str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+from sonido import *
+m=abre("v_mente",{"vivía en":.2,"un día encontró":.25,"decía":.1,"entonces tuvieron":.4,"hasta que una":.7,"nada":.35,"y luego revisaron":.6,"seguía haciendo":.7,"no aprendió a":.4,"no era una":.3,"porque a una":.4,"la que da":.5},cola_=2.5,factor=1.12)
+if __name__=="__main__":
+    if "tiempos" in sys.argv: guion(m);sys.exit()
+    S,P=m.S,m.pon;X="musica/mente.mp3"
+    c0=S("lo castigaban");viv=S("vivía en");hack=S("vamos a hackear");idea=S("entonces tuvieron");c1=S("castigo otra vez castigo");i=m.T("castigo otra vez castigo").i;c2=m.W[i+3]["s"];c3=S("otra vez hasta");man=S("hasta que una");nada=S("nada");lim=S("pensamientos limpios");rev=S("y luego revisaron");seg=S("seguía haciendo");noa=S("no aprendió a");per=S("no era una");por=S("porque a una");mie=S("la que da")
+    pista(m,X,0,0,c1-.1,.02,.05,-24);pista(m,X,48.2,lim,seg-.35,.3,.03,-24);pista(m,X,64,noa,por,.6,.5,-26);pista(m,X,96,por,m.dur,.4,2.4,-23)
+    def castigo(h,g=1.): P(h-.03,interruptor(),.9*g);P(h,sub(150,24,2.6,1.3,.9),1.25*g);P(h,alarma(.9,180),.55*g);P(h,luces(1.4,60),.8*g)
+    castigo(c0,1.);P(0,zumbido(c0,50),.5)
+    P(viv,viento(6,.6,900,4000),.12);P(S("un vigilante"),puerta(.4),.35);P(S("que le leía"),succion(.9),.35);P(S("literal"),sub(80,26,1.8,2),.8)
+    for k in range(14): P(S("todos los días")+k*.17,tic(.02,3000,8000),.16,pan=.3)
+    P(S("un atajo"),trazo(1.2,300,700),.18);P(S("falsificar")+.45,sello(),.7)
+    for k in range(20): P(S("el vigilante leyó")+k*.11,tic(.02,2400,9000),.22,pan=rng.uniform(-.5,.5))
+    P(hack-.35,succion(.35),.5);P(hack,sub(120,25,2.4,1.5),1.1);P(idea,golpe(70,30,.7,.4),.6);P(S("castigar el"),golpe(60,28,.8,.4),.8)
+    castigo(c1,.95);castigo(c2,1.05);castigo(c3,1.2);P(c3+.7,zumbido(man-c3-.8,34),.4)
+    P(man,campana((784,1174.7,1568),2.6),.16);P(nada+.1,campana((1046.5,1568,2093),2.8),.14)
+    for h in (lim,lim+.7,lim+1.4,lim+2.1): P(h,campanilla((1318.5,1174.7,987.8,1046.5)[int((h-lim)/.7+.5)]),.10)
+    P(rev,zumbido(seg-rev-.4,42),.45);P(seg-.6,succion(.58),.8);P(seg,sub(150,20,3.6,.9,1.),1.45);P(seg+.05,viento(2.4,1.6,60,500),.5)
+    P(S("casi ninguna"),corazon(),.6);P(S("casi ninguna")+.9,corazon(),.6);P(S("aprendió que"),sub(90,26,2,1.8),.8)
+    P(per,sub(70,26,1.8,2,.1),.6);P(S("no castiguen"),golpe(64,28,.9,.4),.7)
+    P(mie,zumbido(m.dur-mie-.2,33),.4);P(S("amanece perfecta"),campana((1046.5,1568,2093),3.2),.14);P(m.E("perfecta")+.75,toc(1900),.7);P(m.E("perfecta")+.8,sub(70,20,2.4,1.5,.1),1.0)
+    cierra(m)

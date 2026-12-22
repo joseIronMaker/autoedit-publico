@@ -1,0 +1,22 @@
+import sys;sys.path.insert(0,str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+from sonido import *
+m=abre("v_trato",{"pero hay una":.35,"primera ronda":.5,"y aprueba":1.0,"el primero lo":.9,"le devuelve el":.7,"nadie les propuso":.6,"los dos guardias":.4,"en noventa y":.2,"y aquí viene":.6,"a otra":1.2},cola_=2.4,factor=1.08)
+if __name__=="__main__":
+    if "tiempos" in sys.argv: guion(m);sys.exit()
+    S,P=m.S,m.pon;X="musica/trato.mp3"
+    rech=S("lo rechazas");tra=S("pero hay una");nocab=S("no caben por");esno=S("que no siempre");siem=S("siempre no");pri=S("primera ronda");apr=S("y aprueba");lon=S("el primero lo");dev=S("le devuelve el");nad=S("nadie les propuso");los=S("los dos guardias");nov=S("en noventa y");tap=S("se taparon");aqui=S("y aquí viene");quien=S("a quién pone");otra=S("a otra")
+    pista(m,X,0,0,apr-.95,.02,.12,-24.5);pista(m,X,41,apr+.35,dev-.5,.3,.2,-26);pista(m,X,55,dev,aqui-.1,.03,.4,-23.5);pista(m,X,70,aqui+.3,otra-1.05,.5,.05,-26);pista(m,X,82,otra,m.dur,.02,2.6,-20.5)
+    P(0,sub(90,26,2.4,1.8),1.0);P(0,golpe(64,30,.8,.6),.7);P(S("si el otro"),soplo(.6,300,3000),.2);P(rech,sello(),1.2)
+    P(tra,puerta(.5),.4)
+    for i in range(30): P(nocab-.8+i*.07,soplo(.12,1500,9000),.12,pan=rng.uniform(-.7,.7))
+    P(nocab+.6,golpe(90,36,.5,1.4),.8);P(esno,golpe(80,32,.6,.7),.9);P(siem,sub(90,25,2,1.8),1.0)
+    P(pri,campanilla(330),.16);P(S("un resumen"),soplo(.5,1200,7000),.25);P(S("sabe que no"),zumbido(apr-S("sabe que no")-.15,40),.5)
+    for h in (apr-1.9,apr-1.05): P(h,corazon(),.7)
+    P(apr-.3,succion(.3),.5);P(apr+.18,sello(),1.7);P(apr+.18,sub(140,22,3.2,1.1,1.),1.4)
+    P(lon,golpe(60,28,.9,.3),.6);P(S("no dice nada"),zumbido(2.4,36),.4);P(dev-.4,succion(.4),.45);P(dev,sub(110,26,2.4,1.5),1.1);P(dev+.1,banda(ruido(int(.5*SR)),200,1600)*np.exp(-t_(.5)*9),.6)
+    P(S("les costaba"),golpe(100,40,.4,.9),.6);P(los,sub(80,26,2,1.8),.8)
+    for i in range(10): P(S("probaron diez")+.1+i*.11,golpe(110,50,.2,.8),.35,pan=(-.5,.5)[i%2])
+    P(nov,sub(120,24,2.6,1.4),1.1);P(tap,sello(),1.0)
+    P(aqui,zumbido(otra-aqui-1.2,38),.42);P(S("trabajando bien"),cerrojo(),.6);P(quien,golpe(64,28,.9,.4),.8)
+    P(otra-.9,succion(.88),.8);P(otra,sub(150,20,3.8,.9,1.),1.55);P(otra+.02,sello(),1.0)
+    cierra(m)

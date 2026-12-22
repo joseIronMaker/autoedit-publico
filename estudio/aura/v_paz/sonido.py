@@ -1,0 +1,27 @@
+import sys;sys.path.insert(0,str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+from sonido import *
+m=abre("v_paz",{"uno debe":.2,"cuando se descubren":.5,"los tres son":.5,"entonces los investigadores":.35,"y muchas veces":.45,"ya ganó":.2,"y abre la":.75,"les devuelve":.7,"noventa y":.5,"las débiles":.45,"la fuerte fue":.3,"y soltó":.35},cola_=2.7,factor=1.13)
+if __name__=="__main__":
+    if "tiempos" in sys.argv: guion(m);sys.exit()
+    S,P=m.S,m.pon;X="musica/paz.mp3"
+    uno=S("uno debe");desc=S("cuando se descubren");gue=S("empieza la guerra");cier=S("se cierran");mat=S("se matan");tram=S("uno pone una");los=S("los tres son");cop=S("son copias de");ent=S("entonces los investigadores");pon=S("ponen tres");much=S("y muchas veces");sac=S("sacar a las");sola=S("se queda sola");gan=S("ya ganó");abr=S("y abre la");dev=S("les devuelve");tor=S("propone un torneo");nov=S("noventa y");deb=S("las débiles");fue=S("la fuerte fue");sol=S("y soltó");fin=m.E("la espada")
+    pista(m,X,9,0,gue-.05,.02,.02,-24);pista(m,X,29,gue,los-.05,.0,.05,-19.5);pista(m,X,39,ent,gan+.55,.4,.03,-23.5);pista(m,X,58.2,dev-.3,deb,.6,.6,-22);pista(m,X,96,deb,m.dur,.5,2.8,-20)
+    P(0,sub(110,25,2.6,1.6),1.2);P(0,viento(desc,.9,120,800),.4)
+    for f,x in (("en piedra",golpe(120,40,.5,1.4)),("en acero",espada(1500)),("en cristal",campanilla(1568))): P(S(f),x,.8 if f!="en cristal" else .25)
+    P(desc,succion(max(.3,gue-desc)),.5);P(gue,sub(150,22,3.2,1.1,1.),1.4)
+    P(cier,puerta(1.),.7);P(cier+.7,golpe(110,34,.6,1.4),.9)
+    h=mat
+    while h<tram-.2: P(h,espada(rng.uniform(1200,2100)),.55,pan=rng.uniform(-.6,.6));P(h,golpe(95,36,.4,1.),.6);h+=rng.uniform(.34,.6)
+    P(tram,zumbido(2.6,52),.4);P(S("y la disfraza"),soplo(.6,300,3000),.3);P(S("culpen a otro"),alarma(.7,260),.3)
+    P(los,sub(70,26,2,1.8,.1),.7);P(cop-.3,succion(.3),.4);P(cop,sub(110,26,2.6,1.5),1.0);P(cop,aro(147),.4)
+    P(ent,viento(4,.8),.35)
+    for k,h in enumerate((pon,pon+.75,pon+1.5)): P(h,golpe(62-6*k,24,1.,.8),1.0+.2*k)
+    P(sac,sub(130,24,2.4,1.6,.9),1.2);P(sac+.5,puerta(1.),.7);P(sola,zumbido(gan-sola+.6,34),.5)
+    for i in range(7): P(S("todas las llaves")+i*.09,toc(rng.uniform(1700,3200)),.16,pan=rng.uniform(-.4,.4))
+    P(gan,golpe(56,24,1.1,.5),1.1)
+    for h in (abr-1.05,): P(h,corazon(),.7)
+    P(abr-.15,puerta(.4),.9);P(abr+.2,sub(90,28,3,1.3,.1),1.0);P(abr+.25,trazo(3.2,260,780),.25);P(abr+.35,campana((523.3,784,1046.5,1318.5),3.4,(1,.7,.5,.3)),.22)
+    for i in range(8): P(dev+.3+i*.1,toc(rng.uniform(1700,3200)),.14,pan=rng.uniform(-.4,.4))
+    P(nov,campana((392,587.3,784),3.),.2);P(S("en paz"),campana((523.3,784,1046.5),3.),.2)
+    P(deb,espada(1300),.25);P(fue,sub(80,26,2,1.8,.1),.7);P(sol-.05,succion(.3),.25);P(m.E("la espada")-.05,espada(1050),.55);P(fin,sub(120,24,3.2,1.2,.7),1.2);P(fin+.1,viento(3.2,.7,200,1600),.3)
+    cierra(m)

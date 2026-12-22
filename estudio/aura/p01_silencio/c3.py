@@ -1,0 +1,7 @@
+from arte import *
+S="Still from an original premium anime film, 2D cel-shaded with painterly backgrounds, crisp line art, dramatic cinematic lighting, vivid palette. Vertical 9:16 full-bleed. No text, no letters, no logos, no watermark. "
+lote([
+(imagen,"k07b","Edit this image: keep the character, composition and lighting identical, but remove every glyph, symbol and scribble from the floating glass cards so each card is a clean blank glowing turquoise-white glass rectangle with a sharp bright edge. Slightly more desaturated and darker background, colder light.",("k07",)),
+(imagen,"k19",S+"Use the man from the first reference (white shirt, short beard) and the girl from the second reference (two black braids, colorful folklorico dress). Emotional climax: seen from behind the man, slightly out of breath, standing in the doorway of the dark school auditorium with his bag, looking at the bright stage where the little girl dances spinning her huge colorful ruffled skirt and has just seen him, smiling with all her face. Warm golden light flooding toward the camera, a few marigold petals in the air.",("k05","k14")),
+(clip,"v01","His eyes snap OPEN almost immediately, revealing glowing golden irises with concentric aperture rings that contract and focus straight at the viewer; hair whips across the face in the wind, petals rush past the lens. Very slow push-in. Rest of the face absolutely still.","k01",3),
+],4)

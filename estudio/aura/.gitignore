@@ -1,0 +1,11 @@
+motor/node_modules/
+motor/salida/
+modelos/
+finales/
+rev/
+arte/
+*.wav
+*.mp4
+*.log
+gasto.jsonl
+__pycache__/

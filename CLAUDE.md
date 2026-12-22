@@ -79,6 +79,16 @@ van el marco, un rótulo de procedencia, el resalte y una frase. Método y tramp
   los trabajos pesados si C: baja de 2.5 GB. Antes de paralelizar, mirar `~/.local/state/guardia_wsl.log`. Borrar dentro de
   WSL no le devuelve espacio a Windows hasta compactar el VHDX (`wsl --shutdown` + `diskpart` → `compact vdisk`).
 
+## Rama aura: `estudio/aura/` (22-dic-2026)
+
+Cine corto con imágenes + código. José vio «Siete minutos» terminado y le encantó; aprobó la serie completa.
+Es la vara para historias con personaje. Ocho videos sobre agentes de IA, cada uno de otro género, a ~0.80 USD cada uno.
+- Método, piezas y trampas: `estudio/aura/README.md`. Reglas de historia, fuentes y opción Omni: `estudio/aura/SERIE.md`. Skill: `aura-cine`.
+- «Aura» es: el poderoso quieto, ojos en primer plano, escala enorme, graves y silencio.
+- Historia antes que imagen: peligro en la primera frase, giro al final, caso real, sin explicación que sobre. Sus primeras
+  versiones las rechazó por "aburridas" y "sin sentido".
+- Clips de video (Omni) solo con el costo aprobado por José.
+
 ## Rama Blender del estudio: `estudio/blender/` (21-nov-2026)
 
 **ESTILO RECHAZADO por José el mismo día** ("lo tuyo está horrible"): la pieza r01 era gráfica minimalista
