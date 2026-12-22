@@ -12,7 +12,7 @@ else { const [a = 0, b = dur, s = 6] = resto.map(Number); job = {modo, W, H, fps
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', salida], {stdio: ['pipe', 'inherit', 'inherit']}); }
 job.va = process.env.VA || 'eco';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aura-tira-')); const puerto = 8800 + Math.floor(Math.random() * 150); let pid;
-const cierra = ok => { try { execFileSync('powershell.exe', ['-NoProfile', '-Command', `Stop-Process -Id ${pid} -Force; Start-Sleep -Milliseconds 900; Remove-Item -LiteralPath "$env:TEMP\\motor-aura-${puerto}" -Recurse -Force -ErrorAction SilentlyContinue`], {stdio: 'ignore'}); } catch {} process.exit(ok ? 0 : 1); };
+const cierra = ok => { try { execFileSync('powershell.exe', ['-NoProfile', '-Command', `Stop-Process -Id ${pid} -Force; $c="$env:TEMP\\motor-aura-${puerto}"; foreach($i in 1..12){Start-Sleep -Milliseconds 600; Remove-Item -LiteralPath $c -Recurse -Force -ErrorAction SilentlyContinue; if(-not (Test-Path -LiteralPath $c)){break}}`], {stdio: 'ignore'}); } catch {} process.exit(ok ? 0 : 1); };
 const srv = http.createServer((q, r) => { const D = []; q.on('data', d => D.push(d)).on('end', async () => { const b = Buffer.concat(D);
   if (q.url === '/job') return r.end(JSON.stringify(job));
   if (q.url === '/m.js') { r.setHeader('content-type', 'text/javascript'); return r.end(js); }
